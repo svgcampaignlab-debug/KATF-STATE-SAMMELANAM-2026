@@ -918,6 +918,21 @@ td.gcell{text-align:center}
 .vacts{display:grid;gap:10px;margin-top:16px}
 .vacts .btn{min-height:50px;white-space:normal}
 @media(max-width:900px){.locwrap{grid-template-columns:minmax(0,1fr)}.mapcard{aspect-ratio:4/3}}
+/* smaller admin button */
+.adminrow{max-width:240px;margin-left:auto;margin-right:auto}
+.adminrow .tile.wide{min-height:38px;padding:5px 12px;gap:8px;border-radius:12px}
+.adminrow .tile.wide b{font-size:8px;letter-spacing:.12em}
+.adminrow .tile.wide small{font-size:10px}
+.adminrow .tile.wide .ic{width:24px;height:24px;border-radius:8px}
+.adminrow .tile.wide .ic svg{width:14px;height:14px}
+.adminrow .tile.wide .glow{display:none}
+
+/* admin: small icon-only button */
+.adminrow{display:flex!important;justify-content:center;margin-top:12px}
+.adminrow .tile.wide{grid-column:auto;width:auto;min-height:0;padding:7px;border-radius:16px;gap:0}
+.adminrow .tile.wide b,.adminrow .tile.wide small,.adminrow .tile.wide .glow{display:none}
+.adminrow .tile.wide .ic{width:36px;height:36px;margin:0}
+.adminrow .tile.wide .ic svg{width:20px;height:20px}
 
 </style>
 </head>
@@ -1010,7 +1025,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
     <div class="slogan" aria-hidden="true"><div id="marq"></div></div>
 
     <div class="tiles adminrow">
-      <a class="tile wide" href="#admin" style="--a:#8fa8ff;--i:6"><span class="glow"></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>ADMIN</b><small>അഡ്മിൻ</small></a>
+      <a class="tile wide" href="#admin" aria-label="അഡ്മിൻ" title="അഡ്മിൻ" style="--a:#8fa8ff;--i:6"><span class="glow"></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>ADMIN</b><small>അഡ്മിൻ</small></a>
     </div>
 
   </section>
@@ -1485,7 +1500,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
    KATF 69-ആം സംസ്ഥാന സമ്മേളനം — വെബ് ആപ്പ്
    SETTINGS — Code.gs Deploy ചെയ്ത് ലഭിക്കുന്ന Web App URL (…/exec) താഴെ നൽകുക
    ===================================================================== */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxTqrmiXCOh7y5iuFQXIrTcllIZiZoep2uI5bHgvSuG28mSakFW7Aak5nBhNamoXGu3/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4QY1Q-UMcTBggx1fl3-1lo0j4xfcwE35kU5g2Jz52EpHJLwRf1cUHA3FKliijO22w/exec';
 const SHEET_URL  = 'https://docs.google.com/spreadsheets/d/1SEXycZrj6BHrj7l7SOaP5CvgC4ZFB8jlqggYfcVCZ_I/edit';
 const ADMIN_PIN  = '8827';   // ഡെമോ മോഡിൽ മാത്രം; ലൈവ് മോഡിൽ പാസ്‌വേഡ് സെർവർ പരിശോധിക്കും
 const OLD_APP_API = 'https://script.google.com/macros/s/AKfycbzOjl0EM8HPAXYjss5ZLLXRlZd3eqaLRiZsVN1YBMj7YozNKn4br6YjSHGTNU8ec3qSEQ/exec';
