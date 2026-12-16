@@ -2213,8 +2213,13 @@ async function defaultOverlay(){
   x.font=`900 118px ${COOP}`;x.lineWidth=14;x.strokeStyle='#fff';x.strokeText('KATF',590,132);
   x.fillStyle='#7a0a14';x.fillText('KATF',590,139);x.fillStyle='#e3141f';x.fillText('KATF',590,132);
   fitText(x,'കേരള അറബിക് ടീച്ചേഴ്സ് ഫെഡറേഷൻ',s=>`800 ${s}px ${MLF}`,38,600);x.fillStyle='#ffd93b';x.fillText('കേരള അറബിക് ടീച്ചേഴ്സ് ഫെഡറേഷൻ',590,186);
-  {const t1='69',t2='-ആം സംസ്ഥാന സമ്മേളനം';x.font=`900 46px Outfit, KPop, sans-serif`;const w1=x.measureText(t1).width;let s2=fitText(x,t2,s=>`800 ${s}px ${MLF}`,46,600-w1);const w2=x.measureText(t2).width,sx=590-(w1+w2)/2;
-    x.textAlign='left';x.font=`900 46px Outfit, KPop, sans-serif`;x.fillStyle='#ffd93b';x.fillText(t1,sx,242);x.font=`800 ${s2}px ${MLF}`;x.fillStyle='#fff';x.fillText(t2,sx+w1,242);x.textAlign='center'}
+  {/* "69ാം" — ാം ഫോണ്ടിൽ നിന്നെടുത്ത ആകൃതിയായി വരയ്ക്കുന്നു (അക്കത്തിന് ശേഷം ◌ വരാതിരിക്കാൻ) */
+    const t1='69',t2=' സംസ്ഥാന സമ്മേളനം',MP=new Path2D(MATRA_SVG.match(/ d="([^"]+)"/)[1]);
+    x.font=`900 46px Outfit, KPop, sans-serif`;const w1=x.measureText(t1).width;
+    let s2=46,wm,w2;do{x.font=`800 ${s2}px ${MLF}`;wm=1902*s2/2000;w2=x.measureText(t2).width;if(w1+wm+w2<=600)break;s2--}while(s2>20);
+    const sx=590-(w1+wm+w2)/2;x.textAlign='left';x.font=`900 46px Outfit, KPop, sans-serif`;x.fillStyle='#ffd93b';x.fillText(t1,sx,242);
+    const k=s2/2000;x.save();x.translate(sx+w1+s2*.04,242-2035*k);x.scale(k,k);x.fillStyle='#fff';x.fill(MP);x.restore();
+    x.font=`800 ${s2}px ${MLF}`;x.fillStyle='#fff';x.fillText(t2,sx+w1+wm,242);x.textAlign='center'}
   stripe(x,0,HEAD-8,SW,8);
   /* footer */
   paintPosterBg(x,0,FOOT,SW,SH-FOOT,23);
