@@ -897,6 +897,28 @@ td.gcell{text-align:center}
 .ftr .credit small{font-size:7.5px;letter-spacing:.22em}
 .ftr .credit b{font-size:10.5px;letter-spacing:.02em}
 
+/* 7 option tiles: last one spans the row */
+#tiles .tile:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;min-height:60px;gap:12px}
+#tiles .tile:last-child:nth-child(3n+1) .ic{margin:0}
+@media(min-width:900px){#tiles{grid-template-columns:repeat(6,minmax(0,1fr))}#tiles .tile:last-child:nth-child(3n+1){grid-column:auto;flex-direction:column;min-height:94px;gap:1px}}
+/* location */
+.locwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.mapcard{overflow:hidden;padding:0;aspect-ratio:4/3.4}
+.mapcard iframe{width:100%;height:100%;border:0;display:block}
+.venue{position:relative;padding:22px 18px 18px;text-align:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M0 .5H22M.5 0V22' fill='none' stroke='%2378c6ec' stroke-width='1' stroke-dasharray='3 2.5' opacity='.6'/%3E%3C/svg%3E") 0 0/22px 22px,#eeeef2}
+.vpin{width:58px;height:58px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,#ff6b5f,#d6102a);box-shadow:0 5px 0 #8f0a1c,0 12px 22px rgba(214,16,42,.35);animation:bob 2.4s ease-in-out infinite}
+.vpin svg{width:30px;height:30px}
+.vtag{display:inline-block;padding:3px 12px;border-radius:99px;background:#3a0d5c;color:#ffd93b;font-weight:800;font-size:13px}
+.venue h3{margin:6px 0 0;font-size:30px;line-height:1.1;color:#1f3c78}
+.vname{margin:4px 0 0;font-weight:800;font-size:18px;color:#6a2c7c}
+.vaddr{margin:8px 0 0;font-weight:600;color:var(--ink2)}
+.ven{margin:4px 0 0;font-family:var(--en);font-weight:600;font-size:13px;color:var(--muted)}
+.vdate{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-weight:800;color:#1f3c78}
+.vdate .dd i{width:34px;font-size:14px;border-width:2px}
+.vacts{display:grid;gap:10px;margin-top:16px}
+.vacts .btn{min-height:50px;white-space:normal}
+@media(max-width:900px){.locwrap{grid-template-columns:minmax(0,1fr)}.mapcard{aspect-ratio:4/3}}
+
 </style>
 </head>
 <body>
@@ -978,10 +1000,10 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
     
     <div class="tiles" id="tiles">
       <a class="tile" href="#register" style="--a:#22c3e6;--i:0"><span class="glow"></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="18" rx="2.5"/><path d="M9 3.5v2h6v-2M9 11h6M9 15h4"/></svg></span><b>REGISTRATION</b><small>രജിസ്ട്രേഷൻ</small></a>
+      <a class="tile" href="#location" style="--a:#ff5a4f;--i:1"><span class="glow"></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.6"/></svg></span><b>LOCATION</b><small>സമ്മേളന നഗരി</small></a>
       <a class="tile" href="#selfie" style="--a:#ffd93b;--i:1"><span class="glow"></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.6"/></svg></span><b>SELFIE POINT</b><small>സെൽഫി പോയിന്റ്</small></a>
-      <a class="tile" href="#reels" style="--a:#ff4d6d;--i:2"><span class="glow"></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 12v5l4.5-2.5z" fill="currentColor"/></svg></span><b>REELS VIDEO</b><small>റീൽസ് വീഡിയോ</small></a>
+      <a class="tile" href="#reels" style="--a:#ff4d6d;--i:2"><span class="glow"></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 12v5l4.5-2.5z" fill="currentColor"/></svg></span><b>REELS VIDEO</b><small>റീൽസ് · ബൈറ്റ്സ്</small></a>
       <a class="tile" href="#gallery" style="--a:#3ddc84;--i:3"><span class="glow"></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><b>PHOTO GALLERY</b><small>ഫോട്ടോ ഗ്യാലറി</small></a>
-      <a class="tile" href="#bytes" style="--a:#ff9f43;--i:4"><span class="glow"></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></svg></span><b>BYTES</b><small>നേതാക്കളുടെ ബൈറ്റുകൾ</small></a>
       <a class="tile" href="#campaign" style="--a:#ff6ad5;--i:5"><span class="glow"></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/><path d="M16 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><b>CAMPAIGN POSTER</b><small>ക്യാമ്പയിൻ പോസ്റ്റർ</small></a>
     </div>
 
@@ -1091,6 +1113,29 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
     <div class="sres" id="sRes"></div>
   </section>
 
+
+  <!-- ============================ LOCATION ============================ -->
+  <section class="screen" id="s-location" aria-label="സമ്മേളന നഗരി">
+    <div class="ph"><h2><span>LOCATION</span>സമ്മേളന നഗരി</h2></div>
+    <div class="locwrap">
+      <div class="card mapcard"><iframe id="mapFrame" title="സമ്മേളന നഗരി മാപ്പ്" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="card venue">
+        <span class="vpin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.6"/></svg></span>
+        <small class="vtag">സമ്മേളന നഗരി</small>
+        <h3>സി.എച്ച് നഗർ</h3>
+        <p class="vname">കാലിക്കറ്റ് ട്രേഡ് സെന്റർ, കോഴിക്കോട്</p>
+        <p class="vaddr">മിനി ബൈപാസ് റോഡ്, സരോവരം ബയോ പാർക്കിന് സമീപം, എരഞ്ഞിപ്പാലം, കോഴിക്കോട് – 673020</p>
+        <p class="ven">Calicut Trade Centre, Mini Bypass Road, Near Sarovaram Bio Park, Eranhipalam, Kozhikode, Kerala 673020</p>
+        <div class="vdate"><b>2027 ജനുവരി</b><span class="dd"><i class="r">10</i><i class="p">11</i><i class="g">12</i></span></div>
+        <div class="vacts">
+          <a class="btn yel" id="locDir" target="_blank" rel="noopener">🧭 വഴി കാണിക്കുക (Directions)</a>
+          <a class="btn pri" id="locOpen" target="_blank" rel="noopener" style="--c:#2f56c9">🗺 Google Maps-ൽ തുറക്കുക</a>
+          <button class="btn pri" type="button" id="locShare" style="--c:#21a149">📤 ലൊക്കേഷൻ ഷെയർ ചെയ്യുക</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================ SELFIE ============================ -->
   <section class="screen" id="s-selfie" aria-label="സെൽഫി പോയിന്റ്">
     <div class="ph"><h2><span>SELFIE POINT</span>സെൽഫി പോയിന്റ്</h2></div>
@@ -1101,6 +1146,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
   <!-- ============================ REELS ============================ -->
   <section class="screen" id="s-reels" aria-label="റീൽസ്">
     <div class="ph"><h2><span>REELS VIDEO</span>സമ്മേളന റീൽസ്</h2><button class="btn pri sm" type="button" data-admin hidden data-add="reels" style="--c:#e3141f">＋ റീൽ ചേർക്കുക</button></div>
+    <div class="seg" role="tablist"><a href="#reels" role="tab" class="on">🎬 റീൽസ് വീഡിയോ</a><a href="#bytes" role="tab">🎤 നേതാക്കളുടെ ബൈറ്റുകൾ</a></div>
     <div class="reelgrid" id="reelGrid"></div>
   </section>
 
@@ -1113,7 +1159,8 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
 
   <!-- ============================ BYTES ============================ -->
   <section class="screen" id="s-bytes" aria-label="ബൈറ്റ്സ്">
-    <div class="ph"><h2><span>BYTES</span>നേതാക്കളുടെ ബൈറ്റുകൾ</h2><button class="btn pri sm" type="button" data-admin hidden data-add="bytes" style="--c:#f08c2e">＋ ബൈറ്റ് ചേർക്കുക</button></div>
+    <div class="ph"><h2><span>REELS VIDEO</span>നേതാക്കളുടെ ബൈറ്റുകൾ</h2><button class="btn pri sm" type="button" data-admin hidden data-add="bytes" style="--c:#f08c2e">＋ ബൈറ്റ് ചേർക്കുക</button></div>
+    <div class="seg" role="tablist"><a href="#reels" role="tab">🎬 റീൽസ് വീഡിയോ</a><a href="#bytes" role="tab" class="on">🎤 നേതാക്കളുടെ ബൈറ്റുകൾ</a></div>
     <p class="phs">സമ്മേളനവുമായി ബന്ധപ്പെട്ട് നേതാക്കൾ സംസാരിക്കുന്നു.</p>
     <div class="bytegrid" id="byteGrid"></div>
   </section>
@@ -1337,6 +1384,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
         <form class="card setform" id="setForm">
           <label>സ്ക്രോൾ ചെയ്യുന്ന വരികൾ <small>(ഹോം പേജ് · ഓരോ വരിയും | ചിഹ്നം കൊണ്ട് വേർതിരിക്കുക)</small><textarea id="setMarq" rows="3"></textarea></label>
           <label>കൗണ്ട് ഡൗൺ സമയം <small>(സമ്മേളനം തുടങ്ങുന്ന തീയതിയും സമയവും)</small><input id="setEvent" type="datetime-local"></label>
+          <label>സമ്മേളന നഗരി ലൊക്കേഷൻ ലിങ്ക് <small>(Google Maps ലിങ്ക് · ഒഴിച്ചിട്ടാൽ കാലിക്കറ്റ് ട്രേഡ് സെന്റർ)</small><input id="setMap" type="url" placeholder="https://maps.app.goo.gl/…"></label>
           <label>അറിയിപ്പ് <small>(ഹോം പേജിൽ മുകളിൽ കാണിക്കും · ആവശ്യമില്ലെങ്കിൽ ഒഴിച്ചിടുക)</small><input id="setNotice" type="text" maxlength="200"></label>
           <label>പുതിയ അഡ്മിൻ പാസ്‌വേഡ് <small>(4 അക്കം · മാറ്റണമെങ്കിൽ മാത്രം)</small><input id="setPin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></label>
           <div class="tacts" style="justify-content:flex-start"><button class="btn yel" type="submit">💾 സേവ് ചെയ്യുക</button></div>
@@ -1626,12 +1674,14 @@ function applyStatus(open){
 applyStatus(true);
 
 /* countdown */
-function tick(){const d=Math.max(0,EVENT-Date.now()),p=n=>String(n).padStart(2,'0');$('cdD').textContent=Math.floor(d/864e5);$('cdH').textContent=p(Math.floor(d/36e5)%24);$('cdM').textContent=p(Math.floor(d/6e4)%60);$('cdS').textContent=p(Math.floor(d/1e3)%60)}
+/* ദിവസം: ഇന്നും സമ്മേളന ദിവസവും ഉൾപ്പെടെ എണ്ണുന്നു (IST കലണ്ടർ ദിവസങ്ങൾ) */
+const istDay=t=>Math.floor((t+19800000)/864e5);
+function tick(){const now=Date.now(),d=Math.max(0,EVENT-now),p=n=>String(n).padStart(2,'0');$('cdD').textContent=d>0?istDay(EVENT.getTime())-istDay(now)+1:0;$('cdH').textContent=p(Math.floor(d/36e5)%24);$('cdM').textContent=p(Math.floor(d/6e4)%60);$('cdS').textContent=p(Math.floor(d/1e3)%60)}
 tick();setInterval(tick,1000);
 
 /* ============================== router ============================== */
-const PAGES={home:['KATF','69-ആം സംസ്ഥാന സമ്മേളനം'],register:['REGISTRATION','സംസ്ഥാന സമ്മേളന രജിസ്ട്രേഷൻ'],done:['REGISTRATION','രജിസ്ട്രേഷൻ പൂർത്തിയായി'],search:['SEARCH REGISTRATION','സെർച്ച് രജിസ്ട്രേഷൻ'],
-  selfie:['SELFIE POINT','സെൽഫി പോയിന്റ്'],reels:['REELS VIDEO','റീൽസ് വീഡിയോ'],gallery:['PHOTO GALLERY','ഫോട്ടോ ഗ്യാലറി'],bytes:['BYTES','നേതാക്കളുടെ ബൈറ്റുകൾ'],
+const PAGES={home:['KATF','69-ആം സംസ്ഥാന സമ്മേളനം'],register:['REGISTRATION','സംസ്ഥാന സമ്മേളന രജിസ്ട്രേഷൻ'],location:['LOCATION','സമ്മേളന നഗരി · ട്രേഡ് സെന്റർ'],done:['REGISTRATION','രജിസ്ട്രേഷൻ പൂർത്തിയായി'],search:['SEARCH REGISTRATION','സെർച്ച് രജിസ്ട്രേഷൻ'],
+  selfie:['SELFIE POINT','സെൽഫി പോയിന്റ്'],reels:['REELS VIDEO','റീൽസ് വീഡിയോ'],gallery:['PHOTO GALLERY','ഫോട്ടോ ഗ്യാലറി'],bytes:['REELS VIDEO','നേതാക്കളുടെ ബൈറ്റുകൾ'],
   campaign:['CAMPAIGN POSTER','ക്യാമ്പയിൻ പോസ്റ്റർ'],dp:['PROFILE PICTURE','പ്രൊഫൈൽ ഫോട്ടോ ഫ്രെയിം'],poster:['I WILL PARTICIPATE','ഞാനും പങ്കെടുക്കും'],admin:['ADMIN PANEL','അഡ്മിൻ']};
 const PARENT={done:'register',search:'register',dp:'campaign',poster:'campaign'};
 let cur='';
@@ -1649,7 +1699,7 @@ function route(){
   $('segNew').classList.toggle('on',id==='register');
   cur=id;try{window.scrollTo({top:0,behavior:'instant'})}catch(_){window.scrollTo(0,0)}
   document.title=(id==='home'?'':en+' · ')+'KATF 69-ആം സംസ്ഥാന സമ്മേളനം';
-  if(id==='poster')enterPoster();if(id==='admin')enterAdmin();if(id==='register')validate(false);if(id==='dp')dpEnter();
+  if(id==='poster')enterPoster();if(id==='admin')enterAdmin();if(id==='register')validate(false);if(id==='dp')dpEnter();if(id==='location')enterLocation();
 }
 window.addEventListener('hashchange',route);
 $('backBtn').addEventListener('click',()=>{location.hash='#'+(PARENT[cur]==='campaign'?'campaign':PARENT[cur]||'home')});
@@ -1747,6 +1797,19 @@ $('regForm').addEventListener('submit',async e=>{
       :/email/.test(m)?'ഇമെയിൽ വിലാസം ശരിയല്ല.':'സമർപ്പിക്കാനായില്ല — വീണ്ടും ശ്രമിക്കുക. ('+m+')';
   }finally{busy=false;btn.disabled=false;$('submitT').textContent='രജിസ്റ്റർ ചെയ്യുക'}
 });
+
+
+/* ============================== location (സമ്മേളന നഗരി) ============================== */
+const VENUE_Q='Calicut Trade Centre, Mini Bypass Road, Eranhipalam, Kozhikode, Kerala 673020';
+function venueLinks(){const custom=String(CT.settings.venueMap||'').trim();
+  return {open:custom||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(VENUE_Q),
+    dir:'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(VENUE_Q),
+    share:custom||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(VENUE_Q)}}
+function enterLocation(){const L=venueLinks(),f=$('mapFrame'),src='https://maps.google.com/maps?q='+encodeURIComponent(VENUE_Q)+'&z=16&hl=ml&output=embed';
+  if(f.src!==src)f.src=src;$('locDir').href=L.dir;$('locOpen').href=L.open}
+$('locShare').onclick=async()=>{const L=venueLinks(),text='KATF 69-ആം സംസ്ഥാന സമ്മേളനം · സമ്മേളന നഗരി: സി.എച്ച് നഗർ, കാലിക്കറ്റ് ട്രേഡ് സെന്റർ, കോഴിക്കോട് · 2027 ജനുവരി 10, 11, 12';
+  try{if(navigator.share){await navigator.share({title:'KATF 69 · സമ്മേളന നഗരി',text,url:L.share});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+'\n'+L.share);toast('✓ ലൊക്കേഷൻ ലിങ്ക് കോപ്പി ചെയ്തു')}catch(_){window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+L.share),'_blank','noopener')}};
 
 /* ============================== QR + ticket ============================== */
 function qrMatrix(text){const q=qrcode(0,'M');q.addData(text);q.make();return q}
@@ -2642,9 +2705,9 @@ $('importBtn').onclick=async()=>{const b=$('importBtn');b.disabled=true;b.innerH
 /* ---------- settings ---------- */
 function fillSettings(){const s=CT.settings||{};$('setMarq').value=s.marquee||'പുതുയുഗം, പുത്തൻ പ്രതീക്ഷകൾ | KATF 69-ആം സംസ്ഥാന സമ്മേളനം | 2027 ജനുവരി 10, 11, 12 · സി.എച്ച് നഗർ, ട്രേഡ് സെന്റർ, കോഴിക്കോട്';
   const d=EVENT,p=n=>String(n).padStart(2,'0');const ist=new Date(d.getTime()+(330+d.getTimezoneOffset())*6e4);$('setEvent').value=`${ist.getFullYear()}-${p(ist.getMonth()+1)}-${p(ist.getDate())}T${p(ist.getHours())}:${p(ist.getMinutes())}`;
-  $('setNotice').value=s.notice||'';$('setPin').value='';$('setMsg').textContent=''}
+  $('setNotice').value=s.notice||'';$('setMap').value=s.venueMap||'';$('setPin').value='';$('setMsg').textContent=''}
 $('setForm').addEventListener('submit',async e=>{e.preventDefault();const pin=$('setPin').value.trim();if(pin&&!/^\d{4}$/.test(pin)){$('setMsg').textContent='പാസ്‌വേഡ് 4 അക്കം ആയിരിക്കണം';return}
-  const ev=$('setEvent').value;const s={marquee:$('setMarq').value.replace(/\n+/g,' | ').trim(),eventAt:ev?ev+':00+05:30':'',notice:$('setNotice').value.trim()};if(pin)s.newPin=pin;
+  const ev=$('setEvent').value;const s={marquee:$('setMarq').value.replace(/\n+/g,' | ').trim(),eventAt:ev?ev+':00+05:30':'',notice:$('setNotice').value.trim(),venueMap:$('setMap').value.trim()};if(pin)s.newPin=pin;
   $('setMsg').textContent='⏳ സേവ് ചെയ്യുന്നു…';
   try{const r=await API.saveSettings(s);CT.settings={...CT.settings,...(r.settings||s)};delete CT.settings.newPin;if(s.eventAt){const t=new Date(s.eventAt);if(!isNaN(t))EVENT=t}tick();renderMarquee();renderNotice();
     if(pin)SS.set('katf_key',pin);$('setMsg').textContent='✓ സേവ് ചെയ്തു';toast('✓ ക്രമീകരണങ്ങൾ സേവ് ചെയ്തു');$('setPin').value='';if(API.ok){const c=LS.get('katf_boot',{});LS.set('katf_boot',{...c,settings:CT.settings})}}
