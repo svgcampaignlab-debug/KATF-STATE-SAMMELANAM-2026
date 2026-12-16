@@ -934,6 +934,25 @@ td.gcell{text-align:center}
 .adminrow .tile.wide .ic{width:36px;height:36px;margin:0}
 .adminrow .tile.wide .ic svg{width:20px;height:20px}
 
+/* 69ാം glyph in marquee */
+.m69 svg{display:inline-block;height:1.4325em;width:.951em;vertical-align:-.415em;margin-left:.04em}
+/* map tabs + 3D */
+.mapside{display:grid;gap:10px}
+.mtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.mtabs button{border:0;border-radius:12px;padding:10px 6px;font-weight:800;font-size:14.5px;cursor:pointer;background:transparent;color:var(--ink2);transition:.2s}
+.mtabs button[aria-pressed="true"]{background:linear-gradient(140deg,#6a1b9a,#3a0d5c);color:#fff;box-shadow:0 6px 14px rgba(58,13,92,.3)}
+.mapcard{position:relative}
+#map3d{position:absolute;inset:0}
+.m3dmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-weight:700;color:var(--ink2);background:#eeeef2}
+.m3dmsg a{color:#6a1b9a}
+.m3dctl{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;z-index:2}
+.m3dctl button{border:0;border-radius:99px;padding:7px 12px;font-weight:800;font-size:13px;background:rgba(255,255,255,.92);color:var(--deep);box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer}
+.m3dctl button.on{background:#3a0d5c;color:#ffd93b}
+.m3pin{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));animation:bob 2.4s ease-in-out infinite}
+.m3pin span{font-size:38px;line-height:1}
+.m3pin b{margin-top:-4px;padding:3px 10px;border-radius:99px;background:#d6102a;color:#fff;font-weight:800;font-size:13px;white-space:nowrap}
+.earth{width:100%;min-height:46px}
+
 </style>
 </head>
 <body>
@@ -1133,7 +1152,12 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
   <section class="screen" id="s-location" aria-label="സമ്മേളന നഗരി">
     <div class="ph"><h2><span>LOCATION</span>സമ്മേളന നഗരി</h2></div>
     <div class="locwrap">
-      <div class="card mapcard"><iframe id="mapFrame" title="സമ്മേളന നഗരി മാപ്പ്" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="mapside">
+        <div class="mtabs" role="tablist"><button type="button" data-m="map" aria-pressed="true">🗺 മാപ്പ്</button><button type="button" data-m="sat" aria-pressed="false">🛰 സാറ്റലൈറ്റ്</button><button type="button" data-m="3d" aria-pressed="false">🧊 3D മാപ്പ്</button></div>
+        <div class="card mapcard"><iframe id="mapFrame" title="സമ്മേളന നഗരി മാപ്പ്" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div id="map3d" hidden></div><div class="m3dmsg" id="m3dMsg" hidden></div>
+          <div class="m3dctl" id="m3dCtl" hidden><button type="button" id="m3dSpin" aria-label="കറക്കം">⟳ കറക്കുക</button><button type="button" id="m3dReset">📍 നഗരി</button></div></div>
+        <a class="btn ghost earth" id="locEarth" target="_blank" rel="noopener">🌍 Google Earth 3D-ൽ കാണുക</a>
+      </div>
       <div class="card venue">
         <span class="vpin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.6"/></svg></span>
         <small class="vtag">സമ്മേളന നഗരി</small>
@@ -1671,8 +1695,10 @@ async function loadContent(){
     CT.reels=[...CT.reels,...o.reels.filter(x=>!hv.has(x.video))];CT.gallery=[...CT.gallery,...o.gallery.filter(x=>!hp.has(x.photo))];renderAllContent()}}
 }
 function renderAllContent(){renderReels();renderGallery();renderBytes();renderFrames();if(cur==='admin'&&ATAB==='content')renderCM()}
+const MATRA_SVG='<svg viewBox="0 0 1902 2865" aria-hidden="true"><path fill="currentColor" d="M265 1773Q375 1773 430.5 1711.5Q486 1650 486 1519V1385Q486 1253 430.0 1190.5Q374 1128 256 1128Q201 1128 147.5 1140.0Q94 1152 48 1174L79 884Q134 860 200.5 845.0Q267 830 343 830Q588 830 707.0 964.0Q826 1098 826 1376V1529Q826 1804 709.5 1938.0Q593 2072 353 2072Q268 2072 199.5 2056.0Q131 2040 75 2013L45 1713Q90 1740 147.0 1756.5Q204 1773 265 1773ZM1519 1627Q1519 1559 1490.0 1526.0Q1461 1493 1403 1493Q1345 1493 1316.0 1526.0Q1287 1559 1287 1627V1659Q1287 1727 1316.0 1760.5Q1345 1794 1403 1794Q1461 1794 1490.0 1760.5Q1519 1727 1519 1659ZM967 1626Q967 1424 1077.5 1321.0Q1188 1218 1403 1218Q1618 1218 1728.5 1321.0Q1839 1424 1839 1626V1660Q1839 1862 1728.5 1965.0Q1618 2068 1403 2068Q1188 2068 1077.5 1965.0Q967 1862 967 1660Z"/></svg>';
+const ml69=s=>s.replace(/69\s*-?\s*(?:ആം|ാം)/g,'69<span class="m69">'+MATRA_SVG+'</span>');
 function renderMarquee(){const lines=String(CT.settings.marquee||'പുതുയുഗം, പുത്തൻ പ്രതീക്ഷകൾ|KATF 69-ആം സംസ്ഥാന സമ്മേളനം|2027 ജനുവരി 10, 11, 12 · സി.എച്ച് നഗർ, ട്രേഡ് സെന്റർ, കോഴിക്കോട്').split('|').map(s=>s.trim()).filter(Boolean);
-  const one=lines.map(l=>`<span>${esc(l).replace(/\bKATF\b/g,'<span class="kf">KATF</span>')}</span>`).join('');$('marq').innerHTML=one+one}
+  const one=lines.map(l=>`<span>${ml69(esc(l).replace(/\bKATF\b/g,'<span class="kf">KATF</span>'))}</span>`).join('');$('marq').innerHTML=one+one}
 function renderNotice(){const me=LS.get('katf_reg',null),n=CT.settings.notice;let h='';
   if(n)h+=`<div class="notice">📢 ${esc(n)}</div>`;
   if(me&&me.regNo)h+=`<div class="notice" style="margin-top:8px;background:linear-gradient(90deg,#e6f7ec,#f5ecfb);border-color:#bfe9cd;color:#137a36">✓ നിങ്ങൾ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട് — <b style="font-family:var(--en)">${esc(me.regNo)}</b> · <a href="#search" style="color:#6a1b9a">QR ടിക്കറ്റ്</a></div>`;
@@ -1820,8 +1846,39 @@ function venueLinks(){const custom=String(CT.settings.venueMap||'').trim();
   return {open:custom||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(VENUE_Q),
     dir:'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(VENUE_Q),
     share:custom||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(VENUE_Q)}}
-function enterLocation(){const L=venueLinks(),f=$('mapFrame'),src='https://maps.google.com/maps?q='+encodeURIComponent(VENUE_Q)+'&z=16&hl=ml&output=embed';
-  if(f.src!==src)f.src=src;$('locDir').href=L.dir;$('locOpen').href=L.open}
+let MAPMODE='map',MAP3=null,M3SPIN=true;
+const VENUE_FALLBACK=[75.7858,11.2752];   /* Eranhipalam, Kozhikode (approx) — refined by geocoding below */
+function enterLocation(){const L=venueLinks();$('locDir').href=L.dir;$('locOpen').href=L.open;$('locEarth').href='https://earth.google.com/web/search/'+encodeURIComponent(VENUE_Q);setMapMode(MAPMODE)}
+function setMapMode(m){MAPMODE=m;$$('.mtabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
+  const f=$('mapFrame'),is3=m==='3d';f.hidden=is3;$('map3d').hidden=!is3;$('m3dCtl').hidden=!is3;if(!is3)$('m3dMsg').hidden=true;
+  if(!is3){const src='https://maps.google.com/maps?q='+encodeURIComponent(VENUE_Q)+'&z='+(m==='sat'?18:16)+'&t='+(m==='sat'?'k':'m')+'&hl=ml&output=embed';if(f.src!==src)f.src=src}
+  else init3D()}
+$$('.mtabs button').forEach(b=>b.onclick=()=>setMapMode(b.dataset.m));
+async function venueLL(){const c=LS.get('katf_venue_ll',null);if(c)return c;
+  try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent('Calicut Trade Centre, Kozhikode'));const j=await r.json();
+    if(j&&j[0]){const ll=[+j[0].lon,+j[0].lat];if(Math.abs(ll[1]-11.27)<.06&&Math.abs(ll[0]-75.79)<.06){LS.set('katf_venue_ll',ll);return ll}}}catch(_){}
+  return VENUE_FALLBACK}
+async function init3D(){
+  if(MAP3){setTimeout(()=>MAP3.resize(),50);return}
+  const msg=$('m3dMsg');msg.hidden=false;msg.textContent='3D മാപ്പ് ലോഡ് ചെയ്യുന്നു…';
+  try{
+    if(!window.maplibregl){const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.appendChild(l);await loadScript('https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js')}
+    const ll=await venueLL();
+    MAP3=new maplibregl.Map({container:'map3d',style:'https://tiles.openfreemap.org/styles/liberty',center:ll,zoom:16.6,pitch:62,bearing:-25,maxPitch:80,antialias:true,attributionControl:{compact:true}});
+    MAP3.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+    const el=document.createElement('div');el.className='m3pin';el.innerHTML='<span>📍</span><b>സമ്മേളന നഗരി</b>';
+    new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(ll).addTo(MAP3);
+    MAP3.on('load',()=>{msg.hidden=true;
+      if(!MAP3.getLayer('building-3d')&&MAP3.getSource('openmaptiles')){try{MAP3.addLayer({id:'k3d',type:'fill-extrusion',source:'openmaptiles','source-layer':'building',minzoom:14,paint:{'fill-extrusion-color':'#d9cfe8','fill-extrusion-height':['coalesce',['get','render_height'],8],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}})}catch(_){}}
+      spin()});
+    const stop=()=>{M3SPIN=false;$('m3dSpin').classList.remove('on')};['dragstart','touchstart','wheel','pitchstart'].forEach(ev=>MAP3.on(ev,e=>{if(e.originalEvent)stop()}));
+    MAP3.on('error',()=>{});
+    $('m3dSpin').classList.add('on');
+  }catch(e){MAP3=null;$('m3dCtl').hidden=true;msg.hidden=false;msg.innerHTML='3D മാപ്പ് ലോഡ് ആയില്ല (ഇന്റർനെറ്റ്?). <a href="'+esc('https://earth.google.com/web/search/'+encodeURIComponent(VENUE_Q))+'" target="_blank" rel="noopener">Google Earth 3D-ൽ തുറക്കുക</a>'}
+}
+function spin(){if(!MAP3||!M3SPIN||MAPMODE!=='3d'||cur!=='location')return;MAP3.easeTo({bearing:MAP3.getBearing()+40,duration:6000,easing:t=>t});MAP3.once('moveend',()=>setTimeout(spin,0))}
+$('m3dSpin').onclick=()=>{M3SPIN=!M3SPIN;$('m3dSpin').classList.toggle('on',M3SPIN);if(M3SPIN)spin();else MAP3&&MAP3.stop()};
+$('m3dReset').onclick=async()=>{if(!MAP3)return;const ll=await venueLL();MAP3.flyTo({center:ll,zoom:16.6,pitch:62,bearing:-25,duration:1800})};
 $('locShare').onclick=async()=>{const L=venueLinks(),text='KATF 69-ആം സംസ്ഥാന സമ്മേളനം · സമ്മേളന നഗരി: സി.എച്ച് നഗർ, കാലിക്കറ്റ് ട്രേഡ് സെന്റർ, കോഴിക്കോട് · 2027 ജനുവരി 10, 11, 12';
   try{if(navigator.share){await navigator.share({title:'KATF 69 · സമ്മേളന നഗരി',text,url:L.share});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+'\n'+L.share);toast('✓ ലൊക്കേഷൻ ലിങ്ക് കോപ്പി ചെയ്തു')}catch(_){window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+L.share),'_blank','noopener')}};
