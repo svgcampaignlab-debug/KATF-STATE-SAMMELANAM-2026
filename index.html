@@ -990,6 +990,11 @@ td.gcell{text-align:center}
 .ugbtn{margin-left:8px;padding:4px 9px;border-radius:99px;border:1px solid #f6c6cd;background:#fdecee;color:#a10f24;font-weight:800;font-size:11.5px;cursor:pointer;vertical-align:middle}
 .ugbtn:hover{background:#fbd5da}
 
+.cardacts{margin:0 0 12px}
+.bigprint{width:100%;min-height:58px;font-size:19px}
+.mhint{margin:8px 2px 0;font-size:13px;font-weight:600;color:var(--muted);line-height:1.4}
+.mhint b{font-family:var(--en);color:var(--deep)}
+
 </style>
 </head>
 <body>
@@ -1369,7 +1374,8 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
           </div>
           <label class="hwopt" id="optPrint"><input type="checkbox" id="autoPrint"> സ്കാൻ ചെയ്താൽ ID കാർഡ് തനിയെ പ്രിന്റ് ചെയ്യുക</label>
           <label class="hwopt" id="optGift" hidden><input type="checkbox" id="autoGift"> സ്കാൻ ചെയ്താൽ തനിയെ "ഗിഫ്റ്റ് നൽകി" എന്ന് രേഖപ്പെടുത്തുക</label>
-          <form class="manual" id="manualForm"><input id="manualId" placeholder="Reg ID / മൊബൈൽ നമ്പർ" aria-label="Reg ID അല്ലെങ്കിൽ മൊബൈൽ"><button class="btn pri" type="submit" style="--c:#6a1b9a">കണ്ടെത്തുക</button></form>
+          <form class="manual" id="manualForm"><input id="manualId" placeholder="ID-യുടെ അവസാന 4 അക്കം (ഉദാ: 0001) / മൊബൈൽ" aria-label="രജിസ്ട്രേഷൻ ID-യുടെ അവസാന 4 അക്കം അല്ലെങ്കിൽ മൊബൈൽ നമ്പർ" inputmode="text" autocomplete="off"><button class="btn pri" type="submit" style="--c:#6a1b9a">🔍 കണ്ടെത്തുക</button></form>
+          <p class="mhint">QR ഇല്ലെങ്കിൽ: രജിസ്ട്രേഷൻ ID-യുടെ അവസാന അക്കങ്ങൾ (ഉദാ: <b>0001</b> → KATF69-0001) അല്ലെങ്കിൽ 10 അക്ക മൊബൈൽ നമ്പർ നൽകി "കണ്ടെത്തുക" അമർത്തുക</p>
         </div>
       </div>
 
@@ -1380,13 +1386,15 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
           <div class="scanslot"></div>
           <div class="card cardout">
             <div id="cardMsg"></div>
-            <div class="cardprev" id="cardPrev"><div class="empty" style="border:0;background:none">QR സ്കാൻ ചെയ്താൽ ID കാർഡ് ഇവിടെ തയ്യാറാകും</div></div>
             <div class="cinfo" id="cardInfo"></div>
-            <div class="tacts" id="cardActs" hidden style="justify-content:flex-start">
-              <button class="btn yel" type="button" id="printBtn">🖨 പ്രിന്റ് ചെയ്യുക</button>
-              <button class="btn ghost" type="button" id="cardDl">⬇ PNG</button>
-              <button class="btn pri" type="button" id="nextScan" style="--c:#e3141f">അടുത്ത സ്കാൻ →</button>
+            <div class="cardacts" id="cardActs" hidden>
+              <button class="btn yel bigprint" type="button" id="printBtn">🖨 ID കാർഡ് പ്രിന്റ് ചെയ്യുക</button>
+              <div class="tacts" style="justify-content:flex-start;margin-top:8px">
+                <button class="btn ghost sm" type="button" id="cardDl">⬇ PNG</button>
+                <button class="btn pri sm" type="button" id="nextScan" style="--c:#e3141f">അടുത്ത സ്കാൻ / തിരയൽ →</button>
+              </div>
             </div>
+            <div class="cardprev" id="cardPrev"><div class="empty" style="border:0;background:none">QR സ്കാൻ ചെയ്താൽ ID കാർഡ് ഇവിടെ തയ്യാറാകും</div></div>
           </div>
         </div>
       </div>
@@ -2204,40 +2212,45 @@ async function defaultOverlay(){
   await fontsReady();
   const c=document.createElement('canvas');c.width=SW;c.height=SH;const x=c.getContext('2d');
   const [emb,conf,flag]=await Promise.all([loadImg(ASSETS.EMBLEM),loadImg(ASSETS.CONF),loadImg(ASSETS.FLAG)]);
+  /* വെള്ള ഹെഡർ, ഫൂട്ടർ; ഫോട്ടോയുടെ ഇടത്-വലത് വശങ്ങളിൽ വെള്ള ബോർഡർ (SIDE) */
+  const SIDE=34;
+  x.fillStyle='#fff';x.fillRect(0,0,SW,SH);
   /* header */
-  paintPosterBg(x,0,0,SW,HEAD,11);
-  x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=18;x.fillStyle='#fff';x.beginPath();x.arc(124,128,98,0,7);x.fill();x.restore();
+  x.save();x.shadowColor='rgba(43,10,74,.22)';x.shadowBlur=14;x.fillStyle='#fff';x.beginPath();x.arc(124,128,98,0,7);x.fill();x.restore();
   x.drawImage(emb,30,34,188,188);
-  x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=18;x.fillStyle='#fff';rr(x,900,30,152,196,22);x.fill();x.restore();
+  x.save();x.shadowColor='rgba(43,10,74,.22)';x.shadowBlur=14;x.fillStyle='#fff';rr(x,900,30,152,196,22);x.fill();x.restore();
   x.drawImage(conf,906,36,140,184);
   /* flag + KATF */
-  x.fillStyle='#d8d8e0';x.fillRect(262,34,7,112);x.fillStyle='#e0b62a';x.beginPath();x.arc(265.5,32,8,0,7);x.fill();
-  x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=10;x.drawImage(flag,269,38,120,80);x.restore();
+  x.fillStyle='#b9b9c4';x.fillRect(262,34,7,112);x.fillStyle='#e0b62a';x.beginPath();x.arc(265.5,32,8,0,7);x.fill();
+  x.save();x.shadowColor='rgba(0,0,0,.22)';x.shadowBlur=8;x.drawImage(flag,269,38,120,80);x.restore();
   x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='round';
-  x.font=`900 118px ${COOP}`;x.lineWidth=14;x.strokeStyle='#fff';x.strokeText('KATF',590,132);
-  x.fillStyle='#7a0a14';x.fillText('KATF',590,139);x.fillStyle='#e3141f';x.fillText('KATF',590,132);
-  fitText(x,'കേരള അറബിക് ടീച്ചേഴ്സ് ഫെഡറേഷൻ',s=>`800 ${s}px ${MLF}`,38,600);x.fillStyle='#ffd93b';x.fillText('കേരള അറബിക് ടീച്ചേഴ്സ് ഫെഡറേഷൻ',590,186);
+  x.font=`900 118px ${COOP}`;x.fillStyle='#7a0a14';x.fillText('KATF',590,139);x.fillStyle='#e3141f';x.fillText('KATF',590,132);
+  fitText(x,'കേരള അറബിക് ടീച്ചേഴ്സ് ഫെഡറേഷൻ',s=>`800 ${s}px ${MLF}`,38,600);x.fillStyle='#6a1b9a';x.fillText('കേരള അറബിക് ടീച്ചേഴ്സ് ഫെഡറേഷൻ',590,186);
   {/* "69ാം" — ാം ഫോണ്ടിൽ നിന്നെടുത്ത ആകൃതിയായി വരയ്ക്കുന്നു (അക്കത്തിന് ശേഷം ◌ വരാതിരിക്കാൻ) */
-    const t1='69',t2=' സംസ്ഥാന സമ്മേളനം',MP=new Path2D(MATRA_SVG.match(/ d="([^"]+)"/)[1]);
+    const t1='69',t2=' സംസ്ഥാന സമ്മേളനം',MP=new Path2D(MATRA_SVG.match(/ d="([^"]+)"/)[1]),ink='#1f3c78';
     x.font=`900 46px Outfit, KPop, sans-serif`;const w1=x.measureText(t1).width;
     let s2=46,wm,w2;do{x.font=`800 ${s2}px ${MLF}`;wm=1902*s2/2000;w2=x.measureText(t2).width;if(w1+wm+w2<=600)break;s2--}while(s2>20);
-    const sx=590-(w1+wm+w2)/2;x.textAlign='left';x.font=`900 46px Outfit, KPop, sans-serif`;x.fillStyle='#ffd93b';x.fillText(t1,sx,242);
-    const k=s2/2000;x.save();x.translate(sx+w1+s2*.04,242-2035*k);x.scale(k,k);x.fillStyle='#fff';x.fill(MP);x.restore();
-    x.font=`800 ${s2}px ${MLF}`;x.fillStyle='#fff';x.fillText(t2,sx+w1+wm,242);x.textAlign='center'}
+    const sx=590-(w1+wm+w2)/2;x.textAlign='left';x.font=`900 46px Outfit, KPop, sans-serif`;x.fillStyle='#e3141f';x.fillText(t1,sx,242);
+    const k=s2/2000;x.save();x.translate(sx+w1+s2*.04,242-2035*k);x.scale(k,k);x.fillStyle=ink;x.fill(MP);x.restore();
+    x.font=`800 ${s2}px ${MLF}`;x.fillStyle=ink;x.fillText(t2,sx+w1+wm,242);x.textAlign='center'}
   stripe(x,0,HEAD-8,SW,8);
   /* footer */
-  paintPosterBg(x,0,FOOT,SW,SH-FOOT,23);
   stripe(x,0,FOOT,SW,8);
   {x.font=`800 40px ${MLF}`;const t='2027 ജനുവരി',tw=x.measureText(t).width,cw=64,gap=12,tot=tw+20+cw*3+gap*2;let sx=SW/2-tot/2;
-    x.textAlign='left';x.fillStyle='#b6ff4a';x.fillText(t,sx,1124);sx+=tw+20;
-    [['10','#d6102a'],['11','#c2338a'],['12','#1e9a45']].forEach(([n,col])=>{const cx=sx+cw/2,cy=1110;x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,cw/2+4,0,7);x.fill();x.fillStyle=col;x.beginPath();x.arc(cx,cy,cw/2-1,0,7);x.fill();x.fillStyle='#fff';x.font='900 30px Outfit, KPop, sans-serif';x.textAlign='center';x.fillText(n,cx,cy+11);x.textAlign='left';sx+=cw+gap})}
-  x.textAlign='center';x.fillStyle='#ffd93b';fitText(x,'സി.എച്ച് നഗർ, ട്രേഡ് സെന്റർ',s=>`800 ${s}px ${MLF}`,38,900);x.fillText('സി.എച്ച് നഗർ, ട്രേഡ് സെന്റർ',SW/2,1192);
-  x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowOffsetY=5;x.fillStyle='#fff';x.font=`800 74px ${MLF}`;x.fillText('കോഴിക്കോട്',SW/2,1268);x.restore();
+    x.textAlign='left';x.fillStyle='#1f3c78';x.fillText(t,sx,1124);sx+=tw+20;
+    [['10','#d6102a'],['11','#c2338a'],['12','#1e9a45']].forEach(([n,col])=>{const cx=sx+cw/2,cy=1110;x.save();x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=8;x.shadowOffsetY=3;x.fillStyle=col;x.beginPath();x.arc(cx,cy,cw/2,0,7);x.fill();x.restore();
+      x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.arc(cx,cy,cw/2-4,0,7);x.stroke();x.fillStyle='#fff';x.font='900 30px Outfit, KPop, sans-serif';x.textAlign='center';x.fillText(n,cx,cy+11);x.textAlign='left';sx+=cw+gap})}
+  x.textAlign='center';x.fillStyle='#6a1b9a';fitText(x,'സി.എച്ച് നഗർ, ട്രേഡ് സെന്റർ',s=>`800 ${s}px ${MLF}`,38,900);x.fillText('സി.എച്ച് നഗർ, ട്രേഡ് സെന്റർ',SW/2,1192);
+  x.save();x.shadowColor='rgba(43,10,74,.18)';x.shadowOffsetY=4;x.fillStyle='#2b0a4a';x.font=`800 74px ${MLF}`;x.fillText('കോഴിക്കോട്',SW/2,1268);x.restore();
   x.fillStyle='#d6102a';x.fillRect(0,SH-62,SW,62);
   {x.font=`900 34px ${COOP}`;const a='KATF ',w1=x.measureText(a).width;x.font=`800 32px ${MLF}`;const b='സംസ്ഥാന കമ്മിറ്റി',w2=x.measureText(b).width,sx=SW/2-(w1+w2)/2;
     x.textAlign='left';x.fillStyle='#fff';x.font=`900 34px ${COOP}`;x.fillText(a,sx,SH-19);x.font=`800 32px ${MLF}`;x.fillText(b,sx+w1,SH-19);
     x.font='800 22px Outfit, sans-serif';x.fillStyle='rgba(255,255,255,.85)';x.fillText('#KATF69',24,SH-22);x.textAlign='right';x.fillText('#പുതുയുഗം',SW-24,SH-22);x.textAlign='center'}
-  DEF_OVERLAY={canvas:c,rect:{x:0,y:HEAD,w:SW,h:FOOT-HEAD},title:'KATF 69 · സംസ്ഥാന സമ്മേളനം'};
+  /* ഫോട്ടോ വരുന്ന ഭാഗം തുറക്കുന്നു */
+  const R={x:SIDE,y:HEAD,w:SW-2*SIDE,h:FOOT-HEAD};
+  x.clearRect(R.x,R.y,R.w,R.h);
+  x.strokeStyle='rgba(43,10,74,.18)';x.lineWidth=2;x.strokeRect(R.x-1,R.y-1,R.w+2,R.h+2);
+  DEF_OVERLAY={canvas:c,rect:R,title:'KATF 69 · സംസ്ഥാന സമ്മേളനം'};
   return DEF_OVERLAY;
 }
 async function frameOverlay(f){
@@ -2739,7 +2752,8 @@ function chime(){tone(880,.1);tone(1320,.16,.12)}
 $('camBtn').addEventListener('click',()=>stream?stopCam():startCam());
 $('camFlip').addEventListener('click',()=>{facing=facing==='environment'?'user':'environment';stopCam();startCam()});
 $('manualForm').addEventListener('submit',e=>{e.preventDefault();const v=$('manualId').value.trim();if(v)lookup(v)});
-const scanId=code=>{const s=String(code).trim().toUpperCase();const m=s.match(/KATF69-?\d+/);if(m)return m[0].replace(/^KATF69-?/,'KATF69-');const d=s.replace(/\D/g,'');return d.length>=10?d.slice(-10):s};
+/* QR / Reg ID / ID-യുടെ അവസാന അക്കങ്ങൾ (ഉദാ: 0001 അല്ലെങ്കിൽ 1) / 10 അക്ക മൊബൈൽ */
+const scanId=code=>{const s=String(code).trim().toUpperCase();const m=s.match(/KATF69-?(\d+)/);if(m)return 'KATF69-'+m[1].padStart(4,'0');const d=s.replace(/\D/g,'');if(d.length>=10)return d.slice(-10);if(d.length>=1&&d.length<=5&&/^[\d\s-]+$/.test(s))return 'KATF69-'+d.slice(-5).padStart(4,'0');return s};
 function lookup(code){return ATAB==='gift'?giftLookup(code):cardLookup(code)}
 let CUR=null,curCanvas=null;
 async function cardLookup(code){
@@ -2757,6 +2771,7 @@ async function cardLookup(code){
     if(!TPL.img){prev.innerHTML='<div class="empty" style="border:0">ID കാർഡ് ടെംപ്ലേറ്റ് ഇല്ല — "ID കാർഡ് ഡിസൈൻ" ടാബിൽ ചേർക്കുക</div>';return}
     if(!photo)msg.innerHTML+='<div class="warnbox">ഫോട്ടോ ലഭ്യമല്ല</div>';
     curCanvas=await renderCard(CUR,photo);prev.innerHTML='';prev.appendChild(curCanvas);$('cardActs').hidden=false;
+    if(matchMedia('(max-width:900px)').matches){const t=$('cardInfo').getBoundingClientRect().top+scrollY-($('hdr').offsetHeight+12);window.scrollTo({top:t,behavior:'smooth'})}
     if(SMODE==='hw'&&$('autoPrint').checked&&!CUR.checkedIn)$('printBtn').click();
   }catch(e){prev.innerHTML=`<div class="empty" style="border:0;color:var(--red)">ലഭിച്ചില്ല: ${esc(e.message)}</div>`;setTimeout(()=>scanBusy=false,1500)}
 }
