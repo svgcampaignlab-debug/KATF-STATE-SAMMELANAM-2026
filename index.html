@@ -985,6 +985,10 @@ td.gcell{text-align:center}
 .vsel button[aria-pressed="true"] b{color:#fff}.vsel button[aria-pressed="true"] small{color:#ffd93b}
 .vsel button[aria-pressed="true"] .vci{background:#fff}
 .vsub{margin:2px 0 0;font-weight:800;font-size:16px;color:#6a2c7c}
+#scanHost{display:none}
+
+.ugbtn{margin-left:8px;padding:4px 9px;border-radius:99px;border:1px solid #f6c6cd;background:#fdecee;color:#a10f24;font-weight:800;font-size:11.5px;cursor:pointer;vertical-align:middle}
+.ugbtn:hover{background:#fbd5da}
 
 </style>
 </head>
@@ -1427,7 +1431,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
         <div class="dwrap">
           <div class="card" style="padding:16px">
             <label class="tplup" for="tplFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span><b>ബ്ലാങ്ക് ID കാർഡ് അപ്‌ലോഡ് ചെയ്യുക</b><br><small style="color:var(--muted);font-weight:600">ഹെഡറും ഫൂട്ടറും ഉള്ള, ഫോട്ടോ/പേര് ഭാഗം ഒഴിഞ്ഞ ചിത്രം (JPG / PNG)</small></span><input type="file" id="tplFile" accept="image/*"></label>
-            <div class="dstage" id="dStage"><div class="empty" style="border:0">ടെംപ്ലേറ്റ് ചേർത്ത ശേഷം ഫോട്ടോ, പേര്, ജില്ല, ഉപജില്ല എന്നീ ബോക്സുകൾ വലിച്ച് ശരിയായ സ്ഥാനത്ത് വെക്കുക</div></div>
+            <div class="dstage" id="dStage"><div class="empty" style="border:0">ടെംപ്ലേറ്റ് ചേർത്ത ശേഷം ഫോട്ടോ, QR, പേര്, സ്കൂൾ, ജില്ല എന്നീ ബോക്സുകൾ വലിച്ച് ശരിയായ സ്ഥാനത്ത് വെക്കുക</div></div>
           </div>
           <div class="card dctl">
             <h4>ബോക്സുകളുടെ ക്രമീകരണം</h4>
@@ -2638,8 +2642,9 @@ async function exportXls(G){
 }
 
 /* ---------- ID card template ---------- */
-const DEF_LAYOUT={photo:{x:.31,y:.30,w:.38,h:.30,shape:'rounded',border:'#ffffff'},name:{x:.06,y:.63,w:.88,h:.06,color:'#2b0a4a',align:'center'},sub:{x:.06,y:.70,w:.88,h:.045,color:'#7b1fa2',align:'center'},district:{x:.06,y:.755,w:.88,h:.045,color:'#e3141f',align:'center'},widthMM:54,paper:'card'};
-const FIELDS=[['photo','PHOTO','#e3141f'],['name','NAME','#7b1fa2'],['sub','SUB DISTRICT','#21a149'],['district','DISTRICT','#f08c2e']];
+const DEF_LAYOUT={photo:{x:.36,y:.30,w:.38,h:.30,shape:'rounded',border:'#ffffff'},qr:{x:.05,y:.36,w:.27,h:.2},name:{x:.06,y:.63,w:.88,h:.06,color:'#2b0a4a',align:'center'},school:{x:.06,y:.70,w:.88,h:.045,color:'#7b1fa2',align:'center'},district:{x:.06,y:.755,w:.88,h:.045,color:'#e3141f',align:'center'},widthMM:54,paper:'card'};
+/* ID കാർഡ്: ഫോട്ടോ, ഫോട്ടോയുടെ ഇടതുവശത്ത് QR, ഫോട്ടോയുടെ താഴെ പേര് → സ്കൂൾ → ജില്ല */
+const FIELDS=[['photo','PHOTO','#e3141f'],['qr','QR CODE','#2f56c9'],['name','NAME','#7b1fa2'],['school','SCHOOL','#21a149'],['district','DISTRICT','#f08c2e']];
 let TPL={image:'',layout:null,version:'',img:null},tplLoading=null,tplNewImage=false;
 async function ensureTemplate(force){
   if(TPL.img&&!force)return TPL;if(tplLoading)return tplLoading;
@@ -2666,18 +2671,20 @@ async function renderCard(data,photo){
     if(P.shape==='circle'){x.beginPath();x.ellipse(px+pw/2,py+ph/2,pw/2,ph/2,0,0,7)}else rr(x,px,py,pw,ph,r);x.clip();
     const k=Math.max(pw/photo.width,ph/photo.height),dw=photo.width*k,dh=photo.height*k;x.imageSmoothingQuality='high';x.drawImage(photo,px+(pw-dw)/2,py+(ph-dh)/2,dw,dh);x.restore();
     if(P.border&&P.border!=='none'){x.save();x.lineWidth=Math.max(2,W*.006);x.strokeStyle=P.border;if(P.shape==='circle'){x.beginPath();x.ellipse(px+pw/2,py+ph/2,pw/2,ph/2,0,0,7)}else rr(x,px,py,pw,ph,r);x.stroke();x.restore()}}
-  [['name',data.name],['sub',data.sub],['district',data.district]].forEach(([k,t])=>{const b=L[k];if(!t)return;t=String(t).toUpperCase();
+  {const Q=L.qr,regNo=data.regNo;if(Q&&regNo){const bw=Q.w*W,bh=Q.h*H,s=Math.min(bw,bh),qx=Q.x*W+(bw-s)/2,qy=Q.y*H+(bh-s)/2;
+    const qc=drawQR(document.createElement('canvas'),regNo,Math.max(200,Math.round(s)));x.save();x.fillStyle='#fff';rr(x,qx,qy,s,s,s*.06);x.fill();x.imageSmoothingEnabled=false;x.drawImage(qc,qx,qy,s,s);x.restore()}}
+  [['name',data.name],['school',data.school],['district',data.district]].forEach(([k,t])=>{const b=L[k];if(!t)return;t=String(t).toUpperCase();
     const bx=b.x*W,by=b.y*H,bw=b.w*W,bh=b.h*H;let s=bh*.8;const wt=k==='name'?800:700;x.font=`${wt} ${s}px KPop, sans-serif`;while(x.measureText(t).width>bw&&s>6){s-=1;x.font=`${wt} ${s}px KPop, sans-serif`}
     x.fillStyle=b.color||'#000';x.textBaseline='middle';x.textAlign=b.align||'center';x.fillText(t,b.align==='left'?bx:b.align==='right'?bx+bw:bx+bw/2,by+bh/2)});
   return c;
 }
 function buildDesigner(){
   const st=$('dStage'),L=TPL.layout;$('dW').value=L.widthMM||54;$('dPaper').value=L.paper||'card';
-  $('dFields').innerHTML=FIELDS.map(([k,lab,col])=>k==='photo'
+  $('dFields').innerHTML=FIELDS.map(([k,lab,col])=>k==='qr'?`<div class="frow"><span style="color:${col}">QR CODE</span><small style="color:var(--muted);font-weight:700">രജിസ്ട്രേഷൻ ID-യുടെ QR · ബോക്സിൽ ചതുരമായി</small><span></span></div>`:k==='photo'
     ?`<div class="frow"><span style="color:${col}">PHOTO</span><select data-k="photo" data-p="shape"><option value="rect">ചതുരം</option><option value="rounded">വളഞ്ഞ മൂല</option><option value="circle">വൃത്തം</option></select><input type="color" data-k="photo" data-p="border" value="${L.photo.border&&L.photo.border!=='none'?L.photo.border:'#ffffff'}" title="ബോർഡർ നിറം"></div>`
     :`<div class="frow"><span style="color:${col}">${lab}</span><select data-k="${k}" data-p="align"><option value="center">നടുവിൽ</option><option value="left">ഇടത്</option><option value="right">വലത്</option></select><input type="color" data-k="${k}" data-p="color" value="${L[k].color||'#000000'}" title="നിറം"></div>`).join('');
   $('dFields').querySelectorAll('select').forEach(s=>s.value=L[s.dataset.k][s.dataset.p]||s.value);
-  if(!TPL.img){st.innerHTML='<div class="empty" style="border:0">ടെംപ്ലേറ്റ് ചേർത്ത ശേഷം ഫോട്ടോ, പേര്, ജില്ല, ഉപജില്ല എന്നീ ബോക്സുകൾ വലിച്ച് ശരിയായ സ്ഥാനത്ത് വെക്കുക</div>';return}
+  if(!TPL.img){st.innerHTML='<div class="empty" style="border:0">ടെംപ്ലേറ്റ് ചേർത്ത ശേഷം ഫോട്ടോ, QR, പേര്, സ്കൂൾ, ജില്ല എന്നീ ബോക്സുകൾ വലിച്ച് ശരിയായ സ്ഥാനത്ത് വെക്കുക</div>';return}
   const ar=TPL.img.naturalWidth/TPL.img.naturalHeight;st.style.width=ar<1?`min(100%, ${Math.round(520*ar)}px)`:'100%';
   st.innerHTML=`<img src="${TPL.image}" alt="ID കാർഡ് ടെംപ്ലേറ്റ്">`+FIELDS.map(([k,lab,col])=>`<div class="lbox" data-k="${k}" style="--c:${col}">${lab}<span class="hd"></span></div>`).join('');
   placeBoxes();
@@ -2697,7 +2704,7 @@ $('tplFile').addEventListener('change',async e=>{const f=e.target.files[0];e.tar
   catch(_){toast('ഈ ചിത്രം തുറക്കാനായില്ല',true)}});
 $('dTest').addEventListener('click',async()=>{if(!TPL.img){toast('ആദ്യം ടെംപ്ലേറ്റ് ചേർക്കുക',true);return}
   const ph=document.createElement('canvas');ph.width=300;ph.height=380;const x=ph.getContext('2d');x.fillStyle='#ddd0ea';x.fillRect(0,0,300,380);x.fillStyle='#a48bc0';x.beginPath();x.arc(150,140,70,0,7);x.fill();x.fillRect(50,230,200,150);
-  const c=await renderCard({name:'MUHAMMED ABDUL RAHMAN',sub:'KOZHIKODE CITY',district:'KOZHIKODE'},ph);$('dPrev').hidden=false;$('dPrev').innerHTML='';$('dPrev').appendChild(c)});
+  const c=await renderCard({regNo:'KATF69-0001',name:'MUHAMMED ABDUL RAHMAN',school:'GHSS KOZHIKODE',sub:'KOZHIKODE CITY',district:'KOZHIKODE'},ph);$('dPrev').hidden=false;$('dPrev').innerHTML='';$('dPrev').appendChild(c)});
 $('dSave').addEventListener('click',async()=>{if(!TPL.img){toast('ആദ്യം ടെംപ്ലേറ്റ് ചേർക്കുക',true);return}
   const b=$('dSave');b.disabled=true;b.innerHTML='<span class="spin"></span> സേവ് ചെയ്യുന്നു…';
   try{const lay={...TPL.layout};const r=await API.saveTemplate(tplNewImage?TPL.image:'',lay);if(!r.ok)throw new Error(r.error);TPL.version=r.version;tplNewImage=false;
@@ -2776,12 +2783,21 @@ function renderGift(){
   $('gArc').style.strokeDashoffset=String(113-113*(tot?done/tot:0));
   let list=giftRows();if(GHL){const i=list.findIndex(r=>r.regNo===GHL);if(i>0){const [x]=list.splice(i,1);list.unshift(x)}}
   $('gCount').textContent=`${list.length} പേർ`;const show=list.slice(0,500);
-  $('gRows').innerHTML=show.map((r,i)=>`<tr class="${r.regNo===GHL?'hl':''}" data-id="${esc(r.regNo)}"><td>${i+1}</td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td>${esc(r.school||'')}</td><td>${esc(r.sub)}</td><td>${esc(r.district)}</td><td>${esc(r.mobile)}</td><td class="gcell"><label class="gchk"><input type="checkbox" data-g="${esc(r.regNo)}" ${r.gift?'checked':''} aria-label="ഗിഫ്റ്റ് നൽകി">${r.gift?`<span>${esc(r.gift)}</span>`:''}</label></td></tr>`).join('')||'<tr><td colspan="8" style="text-align:center;color:var(--muted)">ഒന്നുമില്ല</td></tr>';
+  $('gRows').innerHTML=show.map((r,i)=>`<tr class="${r.regNo===GHL?'hl':''}" data-id="${esc(r.regNo)}"><td>${i+1}</td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td>${esc(r.school||'')}</td><td>${esc(r.sub)}</td><td>${esc(r.district)}</td><td>${esc(r.mobile)}</td><td class="gcell"><label class="gchk"><input type="checkbox" data-g="${esc(r.regNo)}" ${r.gift?'checked':''} aria-label="ഗിഫ്റ്റ് നൽകി">${r.gift?`<span>${esc(r.gift)}</span>`:''}</label>${r.gift?`<button type="button" class="ugbtn" data-ug="${esc(r.regNo)}" title="തെറ്റായി ടിക്ക് ചെയ്തെങ്കിൽ റദ്ദാക്കുക">↺ റദ്ദാക്കുക</button>`:''}</td></tr>`).join('')||'<tr><td colspan="8" style="text-align:center;color:var(--muted)">ഒന്നുമില്ല</td></tr>';
   $('gMore').textContent=list.length>500?'ആദ്യത്തെ 500 പേരെ മാത്രം കാണിക്കുന്നു — തിരയൽ / ഫിൽട്ടർ ഉപയോഗിക്കുക':'';
 }
-$('gRows').addEventListener('change',async e=>{const c=e.target.closest('input[data-g]');if(!c)return;const id=c.dataset.g,row=ROWS.find(r=>r.regNo===id);
+/* ഗിഫ്റ്റ് റദ്ദാക്കൽ — തെറ്റായി ടിക്ക് ചെയ്തത് ഒഴിവാക്കാൻ (അഡ്മിൻ മാത്രം) */
+async function cancelGift(id,person){
+  const row=ROWS.find(r=>r.regNo===id),nm=(person&&person.name)||(row&&row.name)||'';
+  if(!confirm(`${id}${nm?' — '+nm:''}\n\n"ഗിഫ്റ്റ് നൽകി" എന്ന രേഖപ്പെടുത്തൽ റദ്ദാക്കണോ?\n(തെറ്റായി ടിക്ക് ചെയ്തതാണെങ്കിൽ മാത്രം)`))return false;
+  try{const r=await API.ungift(id);if(!r.ok)throw new Error(r.error);if(row)row.gift='';toast('↺ ഗിഫ്റ്റ് രേഖപ്പെടുത്തൽ റദ്ദാക്കി');GHL=id;renderGift();renderDash();
+    if(person){person.gift='';giftCard(person,'',false,false)}return true}
+  catch(err){toast('റദ്ദാക്കാനായില്ല: '+err.message,true);renderGift();return false}
+}
+$('gRows').addEventListener('change',async e=>{const c=e.target.closest('input[data-g]');if(!c)return;const id=c.dataset.g;
   if(c.checked){c.disabled=true;await markGift(id);c.disabled=false}
-  else{if(!confirm(`${id} — "ഗിഫ്റ്റ് നൽകി" എന്നത് റദ്ദാക്കണോ?`)){c.checked=true;return}c.disabled=true;try{const r=await API.ungift(id);if(!r.ok)throw new Error(r.error);if(row)row.gift='';toast('റദ്ദാക്കി');renderGift();renderDash()}catch(err){c.checked=true;toast('മാറ്റാനായില്ല: '+err.message,true)}finally{c.disabled=false}}});
+  else{c.checked=true;await cancelGift(id)}});
+$('gRows').addEventListener('click',e=>{const b=e.target.closest('[data-ug]');if(b){e.preventDefault();cancelGift(b.dataset.ug)}});
 async function markGift(id,person){
   try{const r=await API.gift(id);if(!r.ok)throw new Error(r.error);const row=ROWS.find(x=>x.regNo===id);if(row)row.gift=r.at;
     if(r.already){buzz();toast(`⚠ ${id} — ALREADY COLLECTED (${r.at})`,true)}else{chime();toast(`🎁 ${id} — ഗിഫ്റ്റ് നൽകിയതായി രേഖപ്പെടുത്തി`)}
@@ -2793,8 +2809,9 @@ function giftCard(p,at,justNow,dup){
   const ban=at?(dup||!justNow?`<div class="gbanner dup"><big>ALREADY COLLECTED</big>ഈ ആൾ ${esc(at)}-ന് ഗിഫ്റ്റ് വാങ്ങിയിട്ടുണ്ട് — വീണ്ടും നൽകരുത്</div>`:`<div class="gbanner ok"><big>GIFT COLLECTED ✓</big>${esc(at)} — ഗിഫ്റ്റ് നൽകിയതായി രേഖപ്പെടുത്തി</div>`)
     :`<div class="gbanner ready"><big>GIFT READY</big>ഗിഫ്റ്റ് ഇതുവരെ വാങ്ങിയിട്ടില്ല<button type="button" class="btn pri" id="gMark" style="--c:#d6338a">🎁 ഗിഫ്റ്റ് നൽകി — ടിക്ക് ചെയ്യുക</button></div>`;
   $('giftRes').innerHTML=`<div class="gperson">${ph}<div><span class="rid">${esc(p.regNo)}</span><b>${esc(p.name)}</b>${p.school?`<small>🏫 ${esc(p.school)}</small>`:''}<small>${esc(p.sub)} · ${esc(p.district)}</small><small>📱 ${esc(p.mobile||'')}</small></div></div>${ban}
-    <div class="tacts" style="justify-content:flex-start"><button type="button" class="btn ghost sm" id="gNext">അടുത്ത സ്കാൻ →</button></div>`;
+    <div class="tacts" style="justify-content:flex-start">${at?'<button type="button" class="btn danger sm" id="gUndo" title="തെറ്റായി ടിക്ക് ചെയ്തെങ്കിൽ">↺ ഗിഫ്റ്റ് റദ്ദാക്കുക</button>':''}<button type="button" class="btn ghost sm" id="gNext">അടുത്ത സ്കാൻ →</button></div>`;
   const m=$('gMark');if(m)m.onclick=async()=>{m.disabled=true;m.innerHTML='<span class="spin w"></span>';await markGift(p.regNo,p)};
+  const u=$('gUndo');if(u)u.onclick=()=>cancelGift(p.regNo,p);
   $('gNext').onclick=giftNext;
 }
 function giftNext(){GHL='';$('giftRes').innerHTML='<div class="gempty">അടുത്ത QR സ്കാൻ ചെയ്യുക…</div>';$('manualId').value='';lastCode='';scanBusy=false;if(SMODE==='hw')hwSet(true);else if(!stream)startCam();renderGift()}
