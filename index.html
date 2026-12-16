@@ -953,6 +953,9 @@ td.gcell{text-align:center}
 .m3pin b{margin-top:-4px;padding:3px 10px;border-radius:99px;background:#d6102a;color:#fff;font-weight:800;font-size:13px;white-space:nowrap}
 .earth{width:100%;min-height:46px}
 
+.pin{gap:7px}.pin span{width:44px;height:56px;font-size:24px}
+@media(max-width:380px){.pin span{width:38px;height:50px}}
+
 </style>
 </head>
 <body>
@@ -1425,7 +1428,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
           <label>കൗണ്ട് ഡൗൺ സമയം <small>(സമ്മേളനം തുടങ്ങുന്ന തീയതിയും സമയവും)</small><input id="setEvent" type="datetime-local"></label>
           <label>സമ്മേളന നഗരി ലൊക്കേഷൻ ലിങ്ക് <small>(Google Maps ലിങ്ക് · ഒഴിച്ചിട്ടാൽ കാലിക്കറ്റ് ട്രേഡ് സെന്റർ)</small><input id="setMap" type="url" placeholder="https://maps.app.goo.gl/…"></label>
           <label>അറിയിപ്പ് <small>(ഹോം പേജിൽ മുകളിൽ കാണിക്കും · ആവശ്യമില്ലെങ്കിൽ ഒഴിച്ചിടുക)</small><input id="setNotice" type="text" maxlength="200"></label>
-          <label>പുതിയ അഡ്മിൻ പാസ്‌വേഡ് <small>(4 അക്കം · മാറ്റണമെങ്കിൽ മാത്രം)</small><input id="setPin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></label>
+          <label>പുതിയ അഡ്മിൻ പാസ്‌വേഡ് <small>(6 അക്കം · മാറ്റണമെങ്കിൽ മാത്രം)</small><input id="setPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>
           <div class="tacts" style="justify-content:flex-start"><button class="btn yel" type="submit">💾 സേവ് ചെയ്യുക</button></div>
           <p class="pmsg" id="setMsg"></p>
         </form>
@@ -1460,8 +1463,8 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
 <div class="modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="lgT">
   <form class="mdl" id="loginForm">
     <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-    <h3 id="lgT">അഡ്മിൻ ലോഗിൻ</h3><p>4 അക്ക പാസ്‌വേഡ് നൽകുക</p>
-    <div class="pin" id="pin"><span></span><span></span><span></span><span></span><input id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="പാസ്‌വേഡ്"></div>
+    <h3 id="lgT">അഡ്മിൻ ലോഗിൻ</h3><p>6 അക്ക പാസ്‌വേഡ് നൽകുക</p>
+    <div class="pin" id="pin"><span></span><span></span><span></span><span></span><span></span><span></span><input id="pinIn" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="പാസ്‌വേഡ്"></div>
     <div class="pinerr" id="pinErr" role="alert"></div>
     <div class="acts"><button type="button" class="btn ghost" id="lgCancel">റദ്ദാക്കുക</button><button type="submit" class="btn pri" style="--c:#3a0d5c">പ്രവേശിക്കുക</button></div>
   </form>
@@ -1524,9 +1527,9 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
    KATF 69-ആം സംസ്ഥാന സമ്മേളനം — വെബ് ആപ്പ്
    SETTINGS — Code.gs Deploy ചെയ്ത് ലഭിക്കുന്ന Web App URL (…/exec) താഴെ നൽകുക
    ===================================================================== */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4QY1Q-UMcTBggx1fl3-1lo0j4xfcwE35kU5g2Jz52EpHJLwRf1cUHA3FKliijO22w/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwUTOKjzonNOhVrV0OMYoB5pVwopnGLeSSOXoVD9CD0V97x65qUESiOGwVOUsix1AWu/exec';
 const SHEET_URL  = 'https://docs.google.com/spreadsheets/d/1SEXycZrj6BHrj7l7SOaP5CvgC4ZFB8jlqggYfcVCZ_I/edit';
-const ADMIN_PIN  = '8827';   // ഡെമോ മോഡിൽ മാത്രം; ലൈവ് മോഡിൽ പാസ്‌വേഡ് സെർവർ പരിശോധിക്കും
+const ADMIN_PIN  = '882711';   // ഡെമോ മോഡിൽ മാത്രം; ലൈവ് മോഡിൽ പാസ്‌വേഡ് സെർവർ പരിശോധിക്കും
 const OLD_APP_API = 'https://script.google.com/macros/s/AKfycbzOjl0EM8HPAXYjss5ZLLXRlZd3eqaLRiZsVN1YBMj7YozNKn4br6YjSHGTNU8ec3qSEQ/exec';
 /* District → Sub district (Code.gs-ലും ഇതേ ലിസ്റ്റ്) */
 const DISTRICTS = {"THIRUVANANTHAPURAM":["VARKALA","ATTINGAL","KILIMANOOR","NEDUMANGAD","PALODE","THIRUVANANTHAPURAM SOUTH","THIRUVANANTHAPURAM NORTH","KANIYAPURAM","BALARAMAPURAM","KATTAKADA","NEYYATTINKARA","PARASSALA"],"KOLLAM":["KOTTARAKKARA","VELIYAM","KULAKKADA","SASTHAMCOTTA","CHADAYAMANGALAM","ANCHAL","PUNALUR","KARUNAGAPPALLY","CHAVARA","KOLLAM","CHATHANNOOR","KUNDARA"],"PATHANAMTHITTA":["THIRUVALLA","PULLAD","ARANMULA","MALLAPPALLY","VENNIKULAM","ADOOR","PANDALAM","KOZHENCHERRY","RANNI","PATHANAMTHITTA","KONNI"],"ALAPPUZHA":["CHERTHALA","THURAVOOR","ALAPPUZHA","AMBALAPPUZHA","HARIPAD","MAVELIKKARA","CHENGANNUR","KAYAMKULAM","MONCOMPU","THALAVADY","VELIYANAD"],"KOTTAYAM":["RAMAPURAM","KOZHUVANAL","ETTUMANOOR","PALA","ERATTUPETTA","KANJIRAPPALLY","KARUKACHAL","KOTTAYAM WEST","CHANGANASSERY","KOTTAYAM EAST","PAMPADY","VAIKOM","KURAVILANGAD"],"IDUKKI":["ARAKKULAM","THODUPUZHA","ADIMALI","KATTAPPANA","MUNNAR","PEERMADE","NEDUMKANDAM"],"ERNAKULAM":["ALUVA","ANGAMALY","KOLENCHERY","NORTH PARAVUR","ERNAKULAM","MATTANCHERRY","THRIPUNITHURA","VYPIN","PERUMBAVOOR","KOTHAMANGALAM","KALLOORKAD","KOOTHATTUKULAM","MUVATTUPUZHA","PIRAVOM"],"THRISSUR":["CHERPU","THRISSUR EAST","THRISSUR WEST","CHALAKUDY","IRINJALAKUDA","KODUNGALLUR","MALA","CHAVAKKAD","KUNNAMKULAM","MULLASSERY","VALAPPAD","WADAKKANCHERY"],"PALAKKAD":["OTTAPALAM","CHERPULASSERY","SHORNUR","THRITHALA","PATTAMBI","ALATHUR","CHITTUR","KUZHALMANNAM","KOLLENGODE","PALAKKAD","PARALI","MANNARKKAD"],"MALAPPURAM":["KIZHISSERI","KONDOTTY","MALAPPURAM","MANJERI","MANKADA","PERINTHALMANNA","EDAPPAL","KUTTIPPURAM","PARAPPANANGADI","PONNANI","TANUR","TIRUR","VENGARA","AREACODE","MELATTUR","NILAMBUR","WANDOOR"],"KOZHIKODE":["CHOMBALA","KOYILANDY","KUNNUMMAL","MELADY","NADAPURAM","THODANNUR","VADAKARA","KOZHIKODE CITY","KOZHIKODE RURAL","CHEVAYUR","FEROKE","KUNNAMANGALAM","MUKKAM","THAMARASSERY","BALUSSERY","PERAMBRA","KODUVALLY"],"WAYANAD":["VYTHIRI","SULTHAN BATHERY","MANANTHAVADY"],"KANNUR":["KANNUR SOUTH","KANNUR NORTH","IRIKKUR","MADAYI","PAPPINISSERI","TALIPARAMBA NORTH","TALIPARAMBA SOUTH","PAYYANNUR","THALASSERY SOUTH","THALASSERY NORTH","CHOKLI","PANOOR","KUTHUPARAMBA","MATTANNUR","IRITTY"],"KASARAGOD":["MANJESHWARAM","KUMBLA","KASARAGOD","BEKAL","HOSDURG","CHITTARIKKAL","CHERUVATHUR"]};
@@ -2425,8 +2428,8 @@ function applyAdminUI(){const a=isAdmin();$$('[data-admin]').forEach(el=>el.hidd
 function openLogin(){$('loginModal').hidden=false;$('pinIn').value='';paintPin();$('pinErr').textContent='';setTimeout(()=>$('pinIn').focus(),60)}
 function closeLogin(){$('loginModal').hidden=true}
 function paintPin(){const v=$('pinIn').value;document.querySelectorAll('#pin span').forEach((s,i)=>{s.textContent=v[i]?'●':'';s.classList.toggle('f',!!v[i]);s.classList.toggle('cur',i===v.length)})}
-$('pinIn').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);paintPin();$('pinErr').textContent='';if(e.target.value.length===4)$('loginForm').requestSubmit()});
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const pin=$('pinIn').value;if(pin.length!==4)return;$('pinErr').textContent='';
+$('pinIn').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);paintPin();$('pinErr').textContent='';if(e.target.value.length===6)$('loginForm').requestSubmit()});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const pin=$('pinIn').value;if(pin.length!==6)return;$('pinErr').textContent='';
   let ok=false;try{const r=await API.login(pin);ok=!!(r&&r.ok)}catch(_){$('pinErr').textContent='സെർവറുമായി ബന്ധപ്പെടാനായില്ല';return}
   if(ok){SS.set('katf_admin','1');SS.set('katf_key',pin);closeLogin();toast('സ്വാഗതം, അഡ്മിൻ!');applyAdminUI();if(cur==='admin')enterAdmin()}
   else{$('pinErr').textContent='പാസ്‌വേഡ് തെറ്റാണ്';const p=$('pin');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');$('pinIn').value='';setTimeout(paintPin,50)}});
@@ -2778,7 +2781,7 @@ $('importBtn').onclick=async()=>{const b=$('importBtn');b.disabled=true;b.innerH
 function fillSettings(){const s=CT.settings||{};$('setMarq').value=s.marquee||'പുതുയുഗം, പുത്തൻ പ്രതീക്ഷകൾ | KATF 69-ആം സംസ്ഥാന സമ്മേളനം | 2027 ജനുവരി 10, 11, 12 · സി.എച്ച് നഗർ, ട്രേഡ് സെന്റർ, കോഴിക്കോട്';
   const d=EVENT,p=n=>String(n).padStart(2,'0');const ist=new Date(d.getTime()+(330+d.getTimezoneOffset())*6e4);$('setEvent').value=`${ist.getFullYear()}-${p(ist.getMonth()+1)}-${p(ist.getDate())}T${p(ist.getHours())}:${p(ist.getMinutes())}`;
   $('setNotice').value=s.notice||'';$('setMap').value=s.venueMap||'';$('setPin').value='';$('setMsg').textContent=''}
-$('setForm').addEventListener('submit',async e=>{e.preventDefault();const pin=$('setPin').value.trim();if(pin&&!/^\d{4}$/.test(pin)){$('setMsg').textContent='പാസ്‌വേഡ് 4 അക്കം ആയിരിക്കണം';return}
+$('setForm').addEventListener('submit',async e=>{e.preventDefault();const pin=$('setPin').value.trim();if(pin&&!/^\d{6}$/.test(pin)){$('setMsg').textContent='പാസ്‌വേഡ് 6 അക്കം ആയിരിക്കണം';return}
   const ev=$('setEvent').value;const s={marquee:$('setMarq').value.replace(/\n+/g,' | ').trim(),eventAt:ev?ev+':00+05:30':'',notice:$('setNotice').value.trim(),venueMap:$('setMap').value.trim()};if(pin)s.newPin=pin;
   $('setMsg').textContent='⏳ സേവ് ചെയ്യുന്നു…';
   try{const r=await API.saveSettings(s);CT.settings={...CT.settings,...(r.settings||s)};delete CT.settings.newPin;if(s.eventAt){const t=new Date(s.eventAt);if(!isNaN(t))EVENT=t}tick();renderMarquee();renderNotice();
