@@ -868,6 +868,30 @@ td.gcell{text-align:center}
 .adminrow .tile.wide .ic{margin:0}
 @media(prefers-reduced-motion:reduce){.tile .ic{animation:none}}
 
+/* selfie crop */
+#selCv.adj{touch-action:none;cursor:grab;box-shadow:0 0 0 2px #ffd93b}
+.adjhint{width:100%;margin:0;text-align:center;font-weight:700;font-size:13.5px;color:#ffd93b}
+.adjrow{width:100%;display:flex;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:20px;max-width:460px}
+.adjrow input{flex:1;accent-color:#ffd93b;height:40px}
+.scs.sm{width:44px;height:44px;font-size:20px}
+/* option tiles: white → black gradient */
+#tiles .tile{background:linear-gradient(180deg,#ffffff 0%,#e6e6e6 22%,#8a8a8a 46%,#2a2a2a 66%,#0b0b0b 100%);
+  box-shadow:0 10px 22px rgba(0,0,0,.28),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,0,0,.08)}
+#tiles .tile::before{opacity:0}
+#tiles .tile .glow{top:30%;background:radial-gradient(circle,color-mix(in srgb,var(--a) 45%,transparent),transparent 70%)}
+#tiles .tile b{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+#tiles .tile small{color:rgba(255,255,255,.85)}
+#tiles .tile .ic{box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(0,0,0,.1),0 4px 0 color-mix(in srgb,var(--a) 60%,#222),0 8px 14px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06)}
+
+/* option tiles: grey graph-paper colour from the Arabic seminar poster */
+#tiles .tile{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M0 .5H22M.5 0V22' fill='none' stroke='%2378c6ec' stroke-width='1' stroke-dasharray='3 2.5' opacity='.75'/%3E%3C/svg%3E") 0 0/22px 22px,radial-gradient(120% 90% at 50% 40%,#f4f4f6 0%,#ececf0 55%,#e1e2e7 100%);
+  box-shadow:0 8px 18px rgba(28,40,80,.18),0 2px 4px rgba(28,40,80,.12),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(40,60,110,.08)}
+#tiles .tile::after{background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%)}
+#tiles .tile .glow{display:none}
+#tiles .tile b{color:#1f3c78;text-shadow:0 1px 0 #fff}
+#tiles .tile small{color:#6a2c7c;font-weight:800}
+#tiles .tile .ic{box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(0,0,0,.08),0 4px 0 color-mix(in srgb,var(--a) 70%,#1f3c78),0 8px 14px rgba(28,40,80,.28)}
+
 </style>
 </head>
 <body>
@@ -1067,7 +1091,6 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
     <div class="ph"><h2><span>SELFIE POINT</span>സെൽഫി പോയിന്റ്</h2></div>
     <p class="phs">ഒരു ഫ്രെയിം തിരഞ്ഞെടുക്കുക, ക്യാമറ ഓണാക്കി സെൽഫി എടുക്കുക — സമ്മേളന ഹെഡറും ഫൂട്ടറും ചേർന്ന ഫോട്ടോ ഫോണിലേക്ക് ഡൗൺലോഡ് ചെയ്യാം.</p>
     <div class="frames" id="frameList"></div>
-    <div class="adminbar" data-admin hidden><button class="btn pri" type="button" data-add="frames" style="--c:#6a1b9a">＋ പുതിയ സെൽഫി ഫ്രെയിം ചേർക്കുക</button></div>
   </section>
 
   <!-- ============================ REELS ============================ -->
@@ -1359,9 +1382,11 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
   <div class="scbot" id="selShootBar">
     <label class="scs" title="ഗ്യാലറിയിൽ നിന്ന്"><input type="file" id="selFile" accept="image/*" hidden>🖼</label>
     <button type="button" class="shutter" id="selShot" aria-label="ഫോട്ടോ എടുക്കുക"><i></i></button>
-    <button type="button" class="scs" id="selTimerBtn" aria-label="ടൈമർ">⏱<small id="selTimerT">ഓഫ്</small></button>
+    <button type="button" class="scs" id="selTimerBtn" aria-label="ടൈമർ">⏱<small id="selTimerT">3s</small></button>
   </div>
   <div class="scbot res" id="selResBar" hidden>
+    <p class="adjhint">✂ ഫോട്ടോ വിരൽ കൊണ്ട് വലിച്ചു നീക്കി, സൂം ചെയ്ത് ക്രോപ്പ് ചെയ്യാം</p>
+    <div class="adjrow"><span>−</span><input type="range" id="selZoom" min="1" max="4" step="0.01" value="1" aria-label="സൂം"><span>+</span><button type="button" class="scs sm" id="selRot" aria-label="തിരിക്കുക">⟳</button></div>
     <button type="button" class="btn ghost" id="selRetake">↺ വീണ്ടും</button>
     <button type="button" class="btn yel" id="selDl">⬇ ഡൗൺലോഡ്</button>
     <button type="button" class="btn pri" id="selShare" style="--c:#21a149" hidden>📤 ഷെയർ</button>
@@ -2005,7 +2030,7 @@ function renderFrames(){
   const L=$('frameList'),adm=isAdmin();
   const list=[{id:'default',title:'KATF 69 · സംസ്ഥാന സമ്മേളനം',builtin:1},...CT.frames];
   L.innerHTML=list.map((f,i)=>`<button type="button" class="fcard" data-f="${esc(f.id)}" style="--i:${i}"><span class="fprev">${f.id==='default'?'<canvas data-defprev width="432" height="540"></canvas>':`<img src="${esc(f.image)}" alt="" loading="lazy">`}<span class="cam">📷</span></span>
-    <span class="fl"><b>SELFIE FRAME ${i+1}</b><small>${esc(f.title||'')}</small></span>${adm&&!f.builtin?`<span class="del" data-del="frames" data-id="${esc(f.id)}" role="button" aria-label="നീക്കം ചെയ്യുക">✕</span>`:''}</button>`).join('');
+    <span class="fl"><b>SELFIE FRAME ${i+1}</b><small>${esc(f.title||'')}</small></span></button>`).join('');
   const pc=L.querySelector('canvas[data-defprev]');
   if(pc)defaultOverlay().then(o=>{const x=pc.getContext('2d'),k=pc.width/SW;const g=x.createLinearGradient(0,o.rect.y*k,0,(o.rect.y+o.rect.h)*k);g.addColorStop(0,'#e9e0f2');g.addColorStop(1,'#c9b8dc');x.fillStyle=g;x.fillRect(0,0,pc.width,pc.height);
     x.fillStyle='#a48bc0';x.beginPath();x.arc(pc.width/2,(o.rect.y+o.rect.h*.42)*k,70,0,7);x.fill();x.beginPath();x.ellipse(pc.width/2,(o.rect.y+o.rect.h)*k,140,110,0,Math.PI,0);x.fill();x.drawImage(o.canvas,0,0,pc.width,pc.height)});
@@ -2042,28 +2067,54 @@ async function openSelfie(f){
   try{SEL.ov=await frameOverlay(f)}catch(_){$('selMsg').textContent='ഫ്രെയിം ലോഡ് ആയില്ല';return}
   $('selTitle').textContent='SELFIE POINT';fitSel();cancelAnimationFrame(SEL.raf);selLoop();startSelCam();
 }
-function closeSelfie(){if($('selCam').hidden)return;stopSelCam();clearInterval(SEL.timerI);$('selTimer').textContent='';$('selCam').hidden=true;document.body.style.overflow=''}
+function closeSelfie(){if($('selCam').hidden)return;ADJ.src=null;selCv.classList.remove('adj');stopSelCam();clearInterval(SEL.timerI);$('selTimer').textContent='';$('selCam').hidden=true;document.body.style.overflow=''}
 $('selClose').onclick=closeSelfie;
 $('selFlip').onclick=()=>{if(SEL.shot)return;SEL.facing=SEL.facing==='user'?'environment':'user';startSelCam()};
-const TIMERS=[0,3,10];
+const TIMERS=[3,0];SEL.timer=3;$('selTimerT').textContent='3s';
 $('selTimerBtn').onclick=()=>{SEL.timer=TIMERS[(TIMERS.indexOf(SEL.timer)+1)%TIMERS.length];$('selTimerT').textContent=SEL.timer?SEL.timer+'s':'ഓഫ്'};
+/* ---- crop / adjust: move, zoom, rotate the photo inside the frame (camera & gallery) ---- */
+const ADJ={src:null,z:1,ox:0,oy:0,rot:0};
+const adjDims=()=>ADJ.rot%2?[ADJ.src.height,ADJ.src.width]:[ADJ.src.width,ADJ.src.height];
+const adjBase=R=>{const [w,h]=adjDims();return Math.max(R.w/w,R.h/h)};
+function adjClamp(){const R=SEL.ov.rect,[w,h]=adjDims(),k=adjBase(R)*ADJ.z,mx=Math.max(0,(w*k-R.w)/2),my=Math.max(0,(h*k-R.h)/2);ADJ.ox=Math.max(-mx,Math.min(mx,ADJ.ox));ADJ.oy=Math.max(-my,Math.min(my,ADJ.oy))}
+function adjDraw(x,R){const s=ADJ.src,k=adjBase(R)*ADJ.z;x.save();x.beginPath();x.rect(R.x,R.y,R.w,R.h);x.clip();x.translate(R.x+R.w/2+ADJ.ox,R.y+R.h/2+ADJ.oy);x.rotate(ADJ.rot*Math.PI/2);x.scale(k,k);x.imageSmoothingQuality='high';x.drawImage(s,-s.width/2,-s.height/2);x.restore()}
 function composeShot(drawPhoto){const c=document.createElement('canvas');c.width=SW;c.height=SH;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,SW,SH);drawPhoto(x,SEL.ov.rect);x.drawImage(SEL.ov.canvas,0,0);return c}
-function showShot(c){SEL.shot=c;cancelAnimationFrame(SEL.raf);SEL.raf=0;stopSelCam(true);selX.drawImage(c,0,0,selCv.width,selCv.height);
+let adjQ=0;
+function adjPreview(){if(adjQ)return;adjQ=requestAnimationFrame(()=>{adjQ=0;if(!ADJ.src)return;const k=selCv.width/SW;selX.save();selX.setTransform(k,0,0,k,0,0);selX.fillStyle='#000';selX.fillRect(0,0,SW,SH);adjDraw(selX,SEL.ov.rect);selX.drawImage(SEL.ov.canvas,0,0);selX.restore()})}
+function startAdjust(src){
+  ADJ.src=src;ADJ.z=1;ADJ.ox=0;ADJ.oy=0;ADJ.rot=0;$('selZoom').value=1;SEL.shot=true;SEL.blob=null;
+  cancelAnimationFrame(SEL.raf);SEL.raf=0;stopSelCam(true);adjPreview();
   const f=$('selFlash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
-  $('selShootBar').hidden=true;$('selResBar').hidden=false;$('selMsg').textContent='';
-  c.toBlob(b=>{SEL.blob=b;$('selShare').hidden=!canShareFile(b,'KATF69_SELFIE.jpg')},'image/jpeg',.92)}
+  $('selShootBar').hidden=true;$('selResBar').hidden=false;$('selMsg').textContent='';selCv.classList.add('adj');
+  $('selShare').hidden=!canShareFile(new Blob([''],{type:'image/jpeg'}),'KATF69_SELFIE.jpg');
+}
+function adjZoom(z){ADJ.z=Math.max(1,Math.min(4,z));$('selZoom').value=ADJ.z;adjClamp();adjPreview()}
+$('selZoom').oninput=e=>adjZoom(+e.target.value);
+$('selRot').onclick=()=>{ADJ.rot=(ADJ.rot+1)%4;ADJ.ox=ADJ.oy=0;adjClamp();adjPreview()};
+(function(){const P=new Map();let g=null;
+  const sc=()=>SW/selCv.getBoundingClientRect().width;
+  const start=()=>{const a=[...P.values()];g=a.length===1?{x:a[0].x,y:a[0].y,ox:ADJ.ox,oy:ADJ.oy}:a.length>=2?{d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),z:ADJ.z}:null};
+  selCv.addEventListener('pointerdown',e=>{if(!ADJ.src)return;selCv.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});start()});
+  selCv.addEventListener('pointermove',e=>{if(!ADJ.src||!P.has(e.pointerId)||!g)return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});const a=[...P.values()];
+    if(a.length===1&&g.x!=null){ADJ.ox=g.ox+(a[0].x-g.x)*sc();ADJ.oy=g.oy+(a[0].y-g.y)*sc();adjClamp();adjPreview()}
+    else if(a.length>=2&&g.d){adjZoom(g.z*Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)/g.d)}});
+  const end=e=>{P.delete(e.pointerId);start()};selCv.addEventListener('pointerup',end);selCv.addEventListener('pointercancel',end);
+  selCv.addEventListener('wheel',e=>{if(!ADJ.src)return;e.preventDefault();adjZoom(ADJ.z*Math.exp(-e.deltaY/500))},{passive:false});
+})();
 function takeShot(){const v=$('selVid');if(!v.videoWidth){$('selMsg').textContent='ക്യാമറ തയ്യാറായിട്ടില്ല — 🖼 വഴി ഫോട്ടോ തിരഞ്ഞെടുക്കാം';return}
   try{navigator.vibrate&&navigator.vibrate(60)}catch(_){}
-  showShot(composeShot((x,R)=>drawCover(x,v,v.videoWidth,v.videoHeight,R,SEL.facing==='user')))}
+  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;const x=c.getContext('2d');
+  if(SEL.facing==='user'){x.translate(c.width,0);x.scale(-1,1)}x.drawImage(v,0,0);startAdjust(c)}
 $('selShot').onclick=()=>{if(SEL.busy)return;if(!SEL.timer){takeShot();return}
   SEL.busy=true;let n=SEL.timer;const t=$('selTimer');const show=()=>{t.textContent=n;t.classList.remove('tk');void t.offsetWidth;t.classList.add('tk')};show();
   SEL.timerI=setInterval(()=>{n--;if(n<=0){clearInterval(SEL.timerI);t.textContent='';SEL.busy=false;takeShot()}else show()},1000)};
 $('selFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f);
-  loadImg(u).then(im=>{URL.revokeObjectURL(u);showShot(composeShot((x,R)=>drawCover(x,im,im.naturalWidth,im.naturalHeight,R,false)))}).catch(()=>toast('ഫോട്ടോ തുറക്കാനായില്ല',true))};
-$('selRetake').onclick=()=>{SEL.shot=null;SEL.blob=null;$('selShootBar').hidden=false;$('selResBar').hidden=true;selLoop();startSelCam()};
-$('selDl').onclick=()=>{if(!SEL.shot)return;const name='KATF69_SELFIE_'+stamp()+'_'+Date.now().toString().slice(-5)+'.jpg';
-  const go=b=>{saveBlob(b,name);toast('✓ സെൽഫി ഫോണിലേക്ക് ഡൗൺലോഡ് ചെയ്തു')};SEL.blob?go(SEL.blob):SEL.shot.toBlob(go,'image/jpeg',.92)};
-$('selShare').onclick=()=>shareFile(SEL.blob,'KATF69_SELFIE.jpg','KATF 69-ആം സംസ്ഥാന സമ്മേളനം · സെൽഫി പോയിന്റ് · 2027 ജനുവരി 10, 11, 12 · കോഴിക്കോട്');
+  loadImg(u).then(im=>{URL.revokeObjectURL(u);const m=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*m);c.height=Math.round(im.naturalHeight*m);c.getContext('2d').drawImage(im,0,0,c.width,c.height);startAdjust(c)}).catch(()=>toast('ഫോട്ടോ തുറക്കാനായില്ല',true))};
+$('selRetake').onclick=()=>{SEL.shot=null;SEL.blob=null;ADJ.src=null;selCv.classList.remove('adj');$('selShootBar').hidden=false;$('selResBar').hidden=true;selLoop();startSelCam()};
+function selBlob(){return new Promise(r=>composeShot(adjDraw).toBlob(r,'image/jpeg',.92))}
+$('selDl').onclick=async()=>{if(!ADJ.src)return;const name='KATF69_SELFIE_'+stamp()+'_'+Date.now().toString().slice(-5)+'.jpg';
+  const b=await selBlob();SEL.blob=b;saveBlob(b,name);toast('✓ സെൽഫി ഫോണിലേക്ക് ഡൗൺലോഡ് ചെയ്തു')};
+$('selShare').onclick=async()=>{if(!ADJ.src)return;const b=await selBlob();shareFile(b,'KATF69_SELFIE.jpg','KATF 69-ആം സംസ്ഥാന സമ്മേളനം · സെൽഫി പോയിന്റ് · 2027 ജനുവരി 10, 11, 12 · കോഴിക്കോട്')};
 
 /* ============================== video helpers ============================== */
 function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/);return m?m[1]:''}
