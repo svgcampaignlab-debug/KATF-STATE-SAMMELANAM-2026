@@ -1011,6 +1011,15 @@ td.gcell{text-align:center}
 .bgsel button[disabled]{opacity:.45;cursor:not-allowed}
 .dstage.blank{background:#fff;outline:2px dashed #d9cbe8}
 
+/* quick splash */
+.splash{transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
+.splash .sconf,.splash .semb{animation-duration:.45s}
+.splash .semb{animation-delay:.05s}
+.splash .wm span{animation-duration:.35s;animation-delay:calc(.15s + var(--i)*40ms)}
+.splash .sflag{animation:wave 2.6s ease-in-out infinite,fadeUp .35s .25s both}
+.splash .tg{animation:fadeUp .35s .3s both}.splash .tg2{animation:fadeUp .35s .35s both}
+.splash .bar{animation:fadeUp .3s .3s both}.splash .bar i{animation:fill .5s ease-in-out .35s forwards}
+
 </style>
 </head>
 <body>
@@ -1661,7 +1670,8 @@ document.querySelectorAll('img[data-a]').forEach(i=>i.src=ASSETS[i.dataset.a]);
 $('sheetLink').href=SHEET_URL;
 
 /* ---------- splash ---------- */
-window.addEventListener('load',()=>setTimeout(()=>$('splash').classList.add('out'),2700));setTimeout(()=>$('splash').classList.add('out'),5200);
+/* സ്പ്ലാഷ്: ഒരു നിമിഷം മാത്രം */
+document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>$('splash').classList.add('out'),900));setTimeout(()=>$('splash').classList.add('out'),1800);
 
 /* ---------- waving flag (strips) ---------- */
 (function(){const N=30,c=$('cloth');let h='';
@@ -2694,8 +2704,8 @@ async function exportXls(G){
 /* ---------- ID card template ----------
    ID കാർഡ് ഹെഡറും ഫൂട്ടറും നേരത്തെ പ്രിന്റ് ചെയ്ത കാർഡിലാണ്. ടെംപ്ലേറ്റ് സ്ക്രീനിൽ കാണാൻ മാത്രം.
    പ്രിന്റിൽ പോകുന്നത്: ഫോട്ടോ, QR, പേര്, സ്കൂൾ, ജില്ല — അത്ര മാത്രം. */
-const CARD_V=2;
-const DEF_LAYOUT={v:CARD_V,bg:'builtin',photo:{x:.315,y:.252,w:.37,h:.37,shape:'rounded',border:'none'},qr:{x:.045,y:.335,w:.25,h:.205},
+const CARD_V=3;
+const DEF_LAYOUT={v:CARD_V,bg:'builtin',photo:{x:.33,y:.267,w:.34,h:.34,shape:'rounded',border:'none'},qr:{x:.045,y:.335,w:.25,h:.205},
   name:{x:.05,y:.642,w:.9,h:.055,color:'#2b0a4a',align:'center'},school:{x:.05,y:.706,w:.9,h:.04,color:'#7b1fa2',align:'center'},district:{x:.05,y:.754,w:.9,h:.04,color:'#e3141f',align:'center'},widthMM:100,paper:'card'};
 const FIELDS=[['photo','PHOTO','#e3141f'],['qr','QR CODE','#2f56c9'],['name','NAME','#7b1fa2'],['school','SCHOOL','#21a149'],['district','DISTRICT','#f08c2e']];
 let TPL={image:'',layout:null,version:'',img:null},tplLoading=null,tplNewImage=false,BUILTIN_IMG=null;
@@ -2710,6 +2720,7 @@ async function ensureTemplate(force){
     }catch(e){if(cached)TPL={...cached};else toast('ടെംപ്ലേറ്റ് ലഭിച്ചില്ല: '+e.message,true)}
     finally{$('aload').hidden=true}
     const old=TPL.layout||{};
+    if(old.v===2&&old.photo){const p=old.photo,nw=p.w*.92,nh=p.h*.92;old.photo={...p,x:p.x+(p.w-nw)/2,y:p.y+(p.h-nh)/2,w:nw,h:nh};old.v=CARD_V}
     TPL.layout=old.v===CARD_V?Object.assign(JSON.parse(JSON.stringify(DEF_LAYOUT)),old):JSON.parse(JSON.stringify(DEF_LAYOUT));
     if(!BUILTIN_IMG)BUILTIN_IMG=await loadImg(ASSETS.IDBASE).catch(()=>null);
     TPL.img=TPL.image?await loadImg(TPL.image).catch(()=>null):null;
@@ -2726,7 +2737,7 @@ async function renderCard(data,photo,opt={}){
   await fontsReady();
   const L=TPL.layout||DEF_LAYOUT,[W,H]=cardSize(),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   if(!opt.print){const bg=cardBg();if(bg)x.drawImage(bg,0,0,W,H);else{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.strokeStyle='#d9cbe8';x.lineWidth=3;x.setLineDash([14,10]);x.strokeRect(2,2,W-4,H-4);x.setLineDash([])}}
-  const P=L.photo,px=P.x*W,py=P.y*H,pw=P.w*W,ph=P.h*H,r=P.shape==='circle'?Math.min(pw,ph)/2:P.shape==='rounded'?Math.min(pw,ph)*.06:0;
+  const P=L.photo,px=P.x*W,py=P.y*H,pw=P.w*W,ph=P.h*H,r=P.shape==='circle'?Math.min(pw,ph)/2:P.shape==='rounded'?Math.min(pw,ph)*.14:0;
   const shape=()=>{if(P.shape==='circle'){x.beginPath();x.ellipse(px+pw/2,py+ph/2,pw/2,ph/2,0,0,7)}else rr(x,px,py,pw,ph,r)};
   if(photo){const C=opt.crop||{z:1,cx:0,cy:0};x.save();shape();x.clip();
     const k=Math.max(pw/photo.width,ph/photo.height)*(C.z||1),dw=photo.width*k,dh=photo.height*k,mx=(dw-pw)/2,my=(dh-ph)/2;
