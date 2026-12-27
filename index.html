@@ -1055,6 +1055,34 @@ button.stat{font:inherit;text-align:left;border:1px solid var(--line,#eee);curso
 .issuecard .ih{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.issuecard h3{margin:0;font-size:18px}.ihb{display:flex;gap:8px}
 .issuecard .tbl{margin-top:10px}
 
+/* ---- registration edit ---- */
+.editfind{padding:16px 20px;margin-bottom:14px;border:2px solid #e9dcfa}
+.eft b{display:block;font-size:18px;color:#3a0d5c}.eft small{display:block;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.45}
+.efr{display:flex;gap:10px;margin-top:10px}.efr .search{flex:1;min-width:0}
+.editfind .pmsg{margin:8px 0 0}
+.edbtn{width:32px;height:32px;border-radius:10px;border:1px solid #d9c8f0;background:#f6f0fd;color:#5a2a9a;font-size:16px;font-weight:800;cursor:pointer;line-height:1}
+.edbtn:hover{background:#5a2a9a;color:#fff}
+.edmdl{width:min(100%,600px);text-align:left}
+.edmdl h3{text-align:center}
+.edid{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;background:#f6f0fd;border-radius:12px;padding:8px 14px;margin:6px 0 14px}
+.edid b{font-family:var(--en);font-weight:900;color:#3a0d5c;font-size:18px;letter-spacing:1px}.edid small{color:var(--muted);font-weight:600}
+.edg{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.edg label{display:block;font-weight:700;font-size:14px;color:#3a2a4a}.edg label small{color:var(--muted);font-weight:600}
+.edg .full{grid-column:1/-1}
+.edg input:not([type=checkbox]),.edg select{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1.5px solid #e2d6ef;border-radius:12px;font:inherit;font-weight:600;background:#fff;color:#24163f;appearance:none;-webkit-appearance:none}
+.edg input:focus,.edg select:focus{outline:none;border-color:#7b3fc4;box-shadow:0 0 0 3px rgba(123,63,196,.15)}
+.edg .inp .chev{position:absolute;right:10px;top:50%;width:18px;height:18px;transform:translateY(-30%);pointer-events:none;color:#7b3fc4}
+.edg input.up{text-transform:uppercase}
+.edg .edchk{display:flex;align-items:center;gap:8px;font-weight:700;background:#fff8e6;border-radius:10px;padding:9px 12px}
+.edg .edchk input{width:18px;height:18px}
+@media(max-width:520px){.edg{grid-template-columns:1fr}}
+.edg .inp .chev{left:auto!important;right:12px!important;top:50%!important;transform:translateY(-30%)!important}
+.edg .inp select{padding-left:12px!important;padding-right:36px}
+.edg .edchk{display:flex!important;flex-direction:row;align-items:center;gap:10px;text-align:left}
+.edg .edchk input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;width:20px!important;height:20px!important;min-width:20px;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:4px!important;flex:none;accent-color:#21a149;position:static!important;opacity:1!important}
+.edg .edchk input[type=checkbox]::before,.edg .edchk input[type=checkbox]::after{display:none!important;content:none!important}
+.editfind .pmsg:empty{display:none}
+
 </style>
 </head>
 <body>
@@ -1523,6 +1551,11 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
 
       <!-- reports -->
       <div class="apanel" id="p-reports" hidden>
+        <form class="card editfind" id="edFind" autocomplete="off">
+          <div class="eft"><b>✎ രജിസ്ട്രേഷൻ തിരുത്തുക</b><small>Reg ID (ഉദാ: 0025) അല്ലെങ്കിൽ മൊബൈൽ നമ്പർ അടിക്കുക — അല്ലെങ്കിൽ താഴെ ജില്ല / ഉപജില്ല തിരഞ്ഞെടുത്ത് പട്ടികയിലെ ✎ അമർത്തുക</small></div>
+          <div class="efr"><input class="search" id="edQ" inputmode="numeric" placeholder="Reg ID / മൊബൈൽ നമ്പർ"><button class="btn pri" type="submit" style="--c:#3a0d5c">🔍 തിരയുക</button></div>
+          <p class="pmsg" id="edFindMsg"></p>
+        </form>
         <div class="card rfil">
           <div><label for="rDist">ജില്ല</label><div class="inp"><select id="rDist"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
           <div><label for="rSub">ഉപജില്ല</label><div class="inp"><select id="rSub"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
@@ -1530,7 +1563,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
           <button class="btn pri xl" type="button" id="rXls">📊 Excel</button>
         </div>
         <div class="rsum"><b id="rCount">0 പേർ</b><input class="search" id="rSearch" type="search" placeholder="പേര് / Reg ID / മൊബൈൽ തിരയുക"></div>
-        <div class="card tbl"><table><thead><tr><th>#</th><th>REG ID</th><th>NAME</th><th>SCHOOL</th><th>SUB DISTRICT</th><th>DISTRICT</th><th>MOBILE</th><th>EMAIL</th><th>QR MAIL</th><th>ക്ഷണക്കത്ത്</th><th>ID CARD</th><th>GIFT</th></tr></thead><tbody id="rRows"></tbody></table></div>
+        <div class="card tbl"><table><thead><tr><th>#</th><th>✎</th><th>REG ID</th><th>NAME</th><th>SCHOOL</th><th>SUB DISTRICT</th><th>DISTRICT</th><th>MOBILE</th><th>EMAIL</th><th>QR MAIL</th><th>ക്ഷണക്കത്ത്</th><th>ID CARD</th><th>GIFT</th></tr></thead><tbody id="rRows"></tbody></table></div>
         <p class="hint" id="rMore" style="color:var(--muted);font-weight:600;margin:8px 4px"></p>
       </div>
 
@@ -1669,6 +1702,25 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
 </div>
 
 <!-- add content sheet -->
+<div class="modal" id="editModal" hidden role="dialog" aria-modal="true" aria-labelledby="edT">
+  <form class="mdl edmdl" id="edForm" autocomplete="off" novalidate>
+    <h3 id="edT">✎ രജിസ്ട്രേഷൻ തിരുത്തുക</h3>
+    <div class="edid"><b id="edReg"></b><small id="edTime"></small></div>
+    <div class="edg">
+      <label class="full">പേര് <small>(ഇംഗ്ലീഷിൽ)</small><input id="edName" class="up" maxlength="50" autocapitalize="characters" spellcheck="false"></label>
+      <label class="full">പേര് മലയാളത്തിൽ <small>(ക്ഷണക്കത്തിൽ വരുന്നത്)</small><input id="edNameMl" maxlength="80" spellcheck="false"></label>
+      <label class="full">സ്കൂൾ<input id="edSchool" class="up" maxlength="120" autocapitalize="characters" spellcheck="false"></label>
+      <label>ജില്ല<div class="inp"><select id="edDist"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></label>
+      <label>ഉപജില്ല<div class="inp"><select id="edSub"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></label>
+      <label>മൊബൈൽ<input id="edMob" inputmode="numeric" maxlength="10"></label>
+      <label>ഇമെയിൽ<input id="edEmail" type="email" maxlength="100" spellcheck="false" autocapitalize="off"></label>
+      <label class="full edchk"><input type="checkbox" id="edResend"> QR മെയിൽ (പുതിയ വിവരങ്ങളോടെ) വീണ്ടും അയയ്ക്കുക</label>
+    </div>
+    <p class="pmsg" id="edMsg"></p>
+    <div class="acts"><button type="button" class="btn ghost" id="edCancel">റദ്ദാക്കുക</button><button type="submit" class="btn pri" id="edSave" style="--c:#21a149">💾 സേവ് ചെയ്യുക</button></div>
+  </form>
+</div>
+
 <div class="modal" id="addModal" hidden role="dialog" aria-modal="true" aria-labelledby="addT">
   <form class="mdl sheet" id="addForm">
     <h3 id="addT">പുതിയത് ചേർക്കുക</h3>
@@ -1798,6 +1850,11 @@ const API={
   },
   async resend(mobile){if(!this.ok){await sleep(500);return {ok:true,status:'DEMO — not sent'}}return this.get({action:'resend',mobile})},
   async list(){if(!this.ok)return {ok:true,open:LS.get('katf_demo_open',true),rows:this.demoRows(),driveOk:true,mailQuota:100};return this.get({action:'list',key:this.key()},60000)},
+  async update(d){
+    if(!this.ok){const rows=this.demoRows(),i=rows.findIndex(r=>r.regNo===d.id);if(i<0)return {ok:false,error:'notfound'};
+      if(rows.some((r,k)=>k!==i&&r.mobile===d.mobile))return {ok:false,error:'duplicate'};
+      const {id,resend,...f}=d;rows[i]={...rows[i],...f,...(resend?{emailStatus:'QUEUED'}:{})};LS.set('katf_demo_rows',rows);await sleep(300);return {ok:true,row:rows[i]}}
+    return this.adm({action:'update',...d})},
   async requeue(kind){if(!this.ok){await sleep(300);return {ok:true,n:0}}return this.get({action:'requeue',kind,key:this.key()})},
   async setStatus(open){if(!this.ok){LS.set('katf_demo_open',open);await sleep(300);return {ok:true,open}}return this.get({action:'setStatus',open:open?'1':'0',key:this.key()})},
   demoFind(id){id=String(id).toUpperCase();const m=id.replace(/\D/g,'').slice(-10);return this.demoRows().find(x=>x.regNo===id||(m.length===10&&x.mobile===m))},
@@ -2657,7 +2714,7 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const pin=
   else{$('pinErr').textContent='പാസ്‌വേഡ് തെറ്റാണ്';const p=$('pin');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');$('pinIn').value='';setTimeout(paintPin,50)}});
 $('lgCancel').addEventListener('click',()=>{closeLogin();if(cur==='admin'&&!isAdmin())location.hash='#home'});$('openLogin').addEventListener('click',openLogin);
 $('logoutBtn').addEventListener('click',()=>{SS.del('katf_admin');SS.del('katf_key');stopCam();hwSet(false);applyAdminUI();enterAdmin();toast('ലോഗ് ഔട്ട് ചെയ്തു')});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('crop').hidden)closeCrop();if(!$('loginModal').hidden)closeLogin();if(!$('lbox').hidden)closeLightbox();if(!$('reelV').hidden)closeReels();if(!$('vModal').hidden)closeVm();if(!$('addModal').hidden)closeAdd();if(!$('selCam').hidden)closeSelfie()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('editModal').hidden)closeEdit();if(!$('crop').hidden)closeCrop();if(!$('loginModal').hidden)closeLogin();if(!$('lbox').hidden)closeLightbox();if(!$('reelV').hidden)closeReels();if(!$('vModal').hidden)closeVm();if(!$('addModal').hidden)closeAdd();if(!$('selCam').hidden)closeSelfie()});
 document.addEventListener('keydown',e=>{if($('lbox').hidden)return;if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
 function enterAdmin(){const a=isAdmin();$('adminBody').hidden=!a;$('adminLocked').hidden=a;$('logoutBtn').hidden=!a;$('refreshBtn').hidden=!a;if(!a){openLogin();return}if(!ROWS.length)loadRows();setTab(ATAB)}
 const PANELS=['dash','scan','gift','reports','design','content','settings'];
@@ -2726,9 +2783,54 @@ function renderReport(){
   const q=$('rSearch').value.trim().toUpperCase(),all=selRows(),list=q?all.filter(r=>[r.name,r.regNo,r.mobile,r.email,r.school].join(' ').toUpperCase().includes(q)):all;
   $('rCount').textContent=`${all.length} പേർ`+(q?` · തിരച്ചിൽ: ${list.length}`:'');
   const show=list.slice(0,400);
-  $('rRows').innerHTML=show.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td>${esc(r.school||'')}</td><td>${esc(r.sub)}</td><td>${esc(r.district)}</td><td>${esc(r.mobile)}</td><td>${esc(r.email)}</td><td>${mailChip(r.emailStatus,r.email)}</td><td>${mailChip(r.invite,r.email)}</td><td>${r.checkedIn?'<span class="chipok">✓ '+esc(r.checkedIn)+'</span>':''}</td><td>${r.gift?'<span class="chipok">🎁 '+esc(r.gift)+'</span>':''}</td></tr>`).join('')||'<tr><td colspan="12" style="text-align:center;color:var(--muted)">ഒന്നുമില്ല</td></tr>';
+  $('rRows').innerHTML=show.map((r,i)=>`<tr><td>${i+1}</td><td><button type="button" class="edbtn" data-ed="${esc(r.regNo)}" title="തിരുത്തുക" aria-label="${esc(r.regNo)} തിരുത്തുക">✎</button></td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td>${esc(r.school||'')}</td><td>${esc(r.sub)}</td><td>${esc(r.district)}</td><td>${esc(r.mobile)}</td><td>${esc(r.email)}</td><td>${mailChip(r.emailStatus,r.email)}</td><td>${mailChip(r.invite,r.email)}</td><td>${r.checkedIn?'<span class="chipok">✓ '+esc(r.checkedIn)+'</span>':''}</td><td>${r.gift?'<span class="chipok">🎁 '+esc(r.gift)+'</span>':''}</td></tr>`).join('')||'<tr><td colspan="13" style="text-align:center;color:var(--muted)">ഒന്നുമില്ല</td></tr>';
   $('rMore').textContent=list.length>400?`ആദ്യത്തെ 400 പേരെ മാത്രം കാണിക്കുന്നു — മുഴുവൻ ലിസ്റ്റിന് PDF / Excel ഡൗൺലോഡ് ചെയ്യുക.`:'';
 }
+/* ---------- രജിസ്ട്രേഷൻ തിരുത്തൽ ---------- */
+let ED=null;
+const edNum=s=>{s=String(s||'').toUpperCase().replace(/\s+/g,'');let d='';const m=s.match(/^KATF69-?(\d+)$/);if(m)d=m[1];else if(/^\d{1,5}$/.test(s))d=s;else return -1;if(d.length>4&&/^(69)+\d{4}$/.test(d))d=d.slice(-4);return parseInt(d,10)};
+function edLookup(q){q=String(q||'').trim();const mob=q.replace(/\D/g,'');
+  if(mob.length>=10&&!/^KATF/i.test(q)){const m=mob.slice(-10);return ROWS.find(r=>String(r.mobile).replace(/\D/g,'').slice(-10)===m)}
+  const n=edNum(q);return n>0?ROWS.find(r=>String(r.regNo).toUpperCase()===q.toUpperCase()||edNum(r.regNo)===n):null}
+function fillEdSub(sel){const d=$('edDist').value,s=$('edSub');const list=DISTRICTS[d]?[...DISTRICTS[d]].sort():[];
+  s.innerHTML='<option value="">ഉപജില്ല തിരഞ്ഞെടുക്കുക</option>'+list.map(x=>`<option value="${x}">${x}</option>`).join('');s.value=list.includes(sel)?sel:''}
+$('edDist').innerHTML='<option value="">ജില്ല തിരഞ്ഞെടുക്കുക</option>'+DIST_KEYS.map(d=>`<option value="${d}">${d}</option>`).join('');
+$('edDist').addEventListener('change',()=>fillEdSub(''));
+function openEdit(r){ED=r;$('edReg').textContent=r.regNo;$('edTime').textContent=r.time?'രജിസ്റ്റർ ചെയ്തത്: '+r.time:'';
+  $('edName').value=r.name||'';$('edNameMl').value=r.nameMl||'';$('edSchool').value=r.school||'';
+  $('edDist').value=DIST_KEYS.includes(r.district)?r.district:'';fillEdSub(r.sub);
+  $('edMob').value=String(r.mobile||'').replace(/\D/g,'').slice(-10);$('edEmail').value=r.email||'';$('edResend').checked=false;
+  $('edMsg').textContent='';$('edMsg').className='pmsg';$('edSave').disabled=false;$('editModal').hidden=false;setTimeout(()=>$('edName').focus(),50)}
+function closeEdit(){if($('edSave').disabled)return;$('editModal').hidden=true;ED=null}
+$('edCancel').addEventListener('click',closeEdit);
+$('editModal').addEventListener('click',e=>{if(e.target===$('editModal'))closeEdit()});
+$('edEmail').addEventListener('input',()=>{if(ED)$('edResend').checked=$('edEmail').value.trim().toLowerCase()!==String(ED.email||'').toLowerCase()});
+['edName','edSchool'].forEach(id=>$(id).addEventListener('input',e=>{const t=e.target,p=t.selectionStart;t.value=t.value.toUpperCase();try{t.setSelectionRange(p,p)}catch(_){}}));
+$('edMob').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10)});
+$('rRows').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(!b)return;const r=ROWS.find(x=>x.regNo===b.dataset.ed);if(r)openEdit(r)});
+$('edFind').addEventListener('submit',e=>{e.preventDefault();const q=$('edQ').value,m=$('edFindMsg');
+  if(!ROWS.length){m.textContent='ഡാറ്റ ലോഡ് ആയിട്ടില്ല — "പുതുക്കുക" അമർത്തുക';m.className='pmsg err';return}
+  const r=edLookup(q);if(!r){m.textContent='ഈ Reg ID / മൊബൈലിൽ രജിസ്ട്രേഷൻ കണ്ടെത്താനായില്ല';m.className='pmsg err';return}
+  m.textContent='';openEdit(r)});
+$('edForm').addEventListener('submit',async e=>{e.preventDefault();if(!ED)return;const msg=$('edMsg'),bad=t=>{msg.textContent=t;msg.className='pmsg err'};
+  const d={id:ED.regNo,name:$('edName').value.trim().replace(/\s+/g,' ').toUpperCase(),nameMl:$('edNameMl').value.trim().replace(/\s+/g,' '),
+    school:$('edSchool').value.trim().replace(/\s+/g,' ').toUpperCase(),district:$('edDist').value,sub:$('edSub').value,
+    mobile:$('edMob').value.trim(),email:$('edEmail').value.trim().toLowerCase(),resend:$('edResend').checked};
+  if(d.name.replace(/[^A-Z]/g,'').length<2)return bad('പേര് ശരിയായി നൽകുക');
+  if(d.school.replace(/[^A-Z]/g,'').length<3)return bad('സ്കൂളിന്റെ പേര് നൽകുക');
+  if(!d.district||!d.sub)return bad('ജില്ലയും ഉപജില്ലയും തിരഞ്ഞെടുക്കുക');
+  if(!/^[6-9]\d{9}$/.test(d.mobile))return bad('10 അക്ക മൊബൈൽ നമ്പർ നൽകുക');
+  const other=ROWS.find(r=>r.regNo!==ED.regNo&&String(r.mobile).replace(/\D/g,'').slice(-10)===d.mobile);
+  if(other)return bad('ഈ മൊബൈൽ നമ്പർ '+other.regNo+' ('+other.name+') ഉപയോഗിക്കുന്നുണ്ട്');
+  if(!okMail(d.email))return bad('ഇമെയിൽ വിലാസം ശരിയല്ല');
+  const ch=['name','nameMl','school','district','sub','mobile','email'].filter(k=>String(d[k])!==String(ED[k]||'').trim()&&!(k==='mobile'&&String(ED.mobile).replace(/\D/g,'').slice(-10)===d.mobile));
+  if(!ch.length&&!d.resend)return bad('മാറ്റങ്ങളൊന്നും വരുത്തിയിട്ടില്ല');
+  $('edSave').disabled=true;msg.textContent='സേവ് ചെയ്യുന്നു…';msg.className='pmsg';
+  try{const r=await API.update(d);if(!r.ok){const E={duplicate:'ഈ മൊബൈൽ നമ്പർ '+(r.regNo||'')+' ഉപയോഗിക്കുന്നുണ്ട്',notfound:'രജിസ്ട്രേഷൻ കണ്ടെത്താനായില്ല',name:'പേര് ശരിയല്ല',email:'ഇമെയിൽ ശരിയല്ല',mobile:'മൊബൈൽ ശരിയല്ല',district:'ജില്ല / ഉപജില്ല ശരിയല്ല',school:'സ്കൂൾ ശരിയല്ല'};throw new Error(E[r.error]||r.error)}
+    const i=ROWS.findIndex(x=>x.regNo===ED.regNo);if(i>=0)ROWS[i]={...ROWS[i],...(r.row||d)};
+    $('edSave').disabled=false;$('editModal').hidden=true;ED=null;renderDash();renderReport();renderGift();renderPrinted();
+    toast('✓ '+(r.row?r.row.regNo:d.id)+' സേവ് ചെയ്തു'+(d.resend?' · QR മെയിൽ വീണ്ടും അയയ്ക്കും':''))}
+  catch(err){$('edSave').disabled=false;bad('സേവ് ചെയ്യാനായില്ല: '+err.message)}});
 const libCache={};
 const loadScript=src=>libCache[src]||(libCache[src]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{delete libCache[src];rej(new Error('ലൈബ്രറി ലോഡ് ആയില്ല (ഇന്റർനെറ്റ്?)'))};document.head.appendChild(s)}));
 const LIB={
