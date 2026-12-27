@@ -1870,7 +1870,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAd()});
 /* ============================== API ============================== */
 const API={
   ok:/^https:\/\/script\.google(usercontent)?\.com\//.test(SCRIPT_URL),
-  get(params,timeout=25000){
+  /* JSONP ആദ്യം; ചില മൊബൈൽ ബ്രൗസറുകൾ (Samsung Internet, WhatsApp/FB ബ്രൗസർ, ad-blocker) അത് തടഞ്ഞാൽ fetch വഴി */
+  async get(params,timeout=25000){
+    if(this.noJsonp)return this.getFetch(params,timeout);
+    try{return await this.getJsonp(params,timeout)}
+    catch(e1){try{const r=await this.getFetch(params,timeout);this.noJsonp=true;return r}catch(e2){throw new Error('UNREACHABLE')}}
+  },
+  async getFetch(params,timeout=25000){
+    const ac=typeof AbortController!=='undefined'?new AbortController():null,t=setTimeout(()=>ac&&ac.abort(),timeout);
+    try{const r=await fetch(SCRIPT_URL+'?'+new URLSearchParams({...params,_:Date.now()}),{method:'GET',redirect:'follow',cache:'no-store',signal:ac?ac.signal:undefined});
+      if(!r.ok)throw new Error('HTTP '+r.status);const tx=await r.text();return JSON.parse(tx.replace(/^[^({[]*\(|\);?\s*$/g,''))}
+    finally{clearTimeout(t)}
+  },
+  getJsonp(params,timeout=25000){
     return new Promise((res,rej)=>{
       const cb='__katf'+Date.now()+Math.floor(Math.random()*1e5),sc=document.createElement('script');
       const done=()=>{clearTimeout(t);try{delete window[cb]}catch(_){window[cb]=undefined}sc.remove()};
@@ -1917,7 +1929,12 @@ const API={
   async selfUpdate(d){
     if(!this.ok){const rows=this.demoRows(),i=rows.findIndex(r=>r.regNo===d.id);if(i<0)return {ok:false,error:'notfound'};if(String(rows[i].mobile)!==d.mobile)return {ok:false,error:'verify'};
       const {id,...f}=d;rows[i]={...rows[i],...f};LS.set('katf_demo_rows',rows);await sleep(300);return {ok:true,row:rows[i]}}
-    return this.post({action:'selfUpdate',...d})},
+    const body={action:'selfUpdate',...d};
+    try{return await this.post(body)}catch(_){}
+    await this.postBlind(body);
+    for(let i=0;i<8;i++){await sleep(2500);try{const f=await this.find(d.mobile);
+      if(f&&f.found&&String(f.name).toUpperCase()===d.name.toUpperCase()&&String(f.days||'')===d.days&&String(f.email).toLowerCase()===d.email&&f.district===d.district&&f.sub===d.sub)return {ok:true,row:f}}catch(_){}}
+    throw new Error('UNREACHABLE')},
   async update(d){
     if(!this.ok){const rows=this.demoRows(),i=rows.findIndex(r=>r.regNo===d.id);if(i<0)return {ok:false,error:'notfound'};
       if(rows.some((r,k)=>k!==i&&r.mobile===d.mobile))return {ok:false,error:'duplicate'};
@@ -2016,7 +2033,7 @@ function renderNotice(){const me=LS.get('katf_reg',null),n=CT.settings.notice;le
   $('regStrip').innerHTML=h;
   $('regStrip').querySelectorAll('.notice').forEach(el=>{if(!el.querySelector('[data-myreg]'))return;el.classList.add('mine');el.setAttribute('role','link');el.tabIndex=0;
     const go=ev=>{ev.preventDefault();const r=LS.get('katf_reg',null);if(!r)return;location.hash='#search';$('sMobile').value=String(r.mobile||'').replace(/\D/g,'').slice(-10);
-      setTimeout(()=>{if(/^[6-9]\d{9}$/.test($('sMobile').value))$('searchForm').requestSubmit()},80)};
+      setTimeout(()=>{if(/^[6-9]\d{9}$/.test($('sMobile').value))($('searchForm').requestSubmit?$('searchForm').requestSubmit():$('sBtn').click())},80)};
     el.onclick=go;el.onkeydown=ev=>{if(ev.key==='Enter')go(ev)}})}
 
 /* ============================== status ============================== */
@@ -2324,11 +2341,13 @@ $('searchForm').addEventListener('submit',async e=>{
     const reg={regNo:r.regNo,name:r.name,district:r.district,sub:r.sub,school:r.school,days:r.days||'',mobile:r.mobile||m,email:r.email};window.__found=reg;
     out.innerHTML=(reg.days?'':`<div class="dayswarn">⚠ പങ്കെടുക്കുന്ന ദിവസം ഇതുവരെ തിരഞ്ഞെടുത്തിട്ടില്ല — താഴെയുള്ള <b>✎ രജിസ്ട്രേഷൻ തിരുത്തുക</b> അമർത്തി തിരഞ്ഞെടുക്കുക</div>`)+ticketHTML(reg)+`<div class="tacts"><button class="btn yel" type="button" id="sEdit">✎ രജിസ്ട്രേഷൻ തിരുത്തുക</button><button class="btn pri" type="button" id="sDl" style="--c:#6a1b9a">⬇ QR ടിക്കറ്റ് ഡൗൺലോഡ്</button><button class="btn ghost" type="button" id="sMail">✉ ഇമെയിൽ വീണ്ടും അയയ്ക്കുക${r.email?' ('+esc(r.email)+')':''}</button><button class="btn yel" type="button" id="sPoster">പോസ്റ്റർ തയ്യാറാക്കുക</button></div>`;
     paintQRs(out);
-    $('sEdit').onclick=()=>openSelfEdit(reg,()=>$('searchForm').requestSubmit());
+    $('sEdit').onclick=()=>openSelfEdit(reg,()=>($('searchForm').requestSubmit?$('searchForm').requestSubmit():$('sBtn').click()));
     $('sDl').onclick=()=>dlTicket(reg);
     $('sPoster').onclick=()=>{posterPrefill={name:reg.name,district:reg.district,key:'S'+reg.regNo};location.hash='#campaign/poster'};
     $('sMail').onclick=async ev=>{const bt=ev.currentTarget;bt.disabled=true;try{const x=await API.resend(m);if(x.ok){const [c]=mailMsg(x.status,x.email||r.email);toast(c==='f'?'ഇമെയിൽ അയയ്ക്കാനായില്ല':'✓ ഇമെയിൽ അയച്ചു',c==='f')}else toast(x.error==='wait'?'അൽപം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക (5 മിനിറ്റ്)':'അയയ്ക്കാനായില്ല',true)}catch(_){toast('സെർവറുമായി ബന്ധപ്പെടാനായില്ല',true)}finally{setTimeout(()=>bt.disabled=false,4000)}};
-  }catch(err){out.innerHTML='<div class="empty" style="color:var(--red)">തിരയാനായില്ല — ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക</div>'}
+  }catch(err){const em=String(err&&err.message||err);
+    out.innerHTML=`<div class="empty" style="color:var(--red)">${em==='UNREACHABLE'?'സെർവറുമായി ബന്ധപ്പെടാനായില്ല':'തിരയാനായില്ല'}<br><small style="color:var(--muted);font-weight:600">ഈ ബ്രൗസറിൽ പ്രശ്നം തുടർന്നാൽ Chrome-ൽ തുറന്ന് ശ്രമിക്കുക${em!=='UNREACHABLE'?' · ('+esc(em.slice(0,80))+')':''}</small><br><br><button class="btn pri" type="button" id="sRetry" style="--c:#21a149">↻ വീണ്ടും ശ്രമിക്കുക</button></div>`;
+    const rb=$('sRetry');if(rb)rb.onclick=()=>$('searchForm').requestSubmit?($('searchForm').requestSubmit?$('searchForm').requestSubmit():$('sBtn').click()):$('sBtn').click()}
   finally{b.disabled=false;b.textContent='🔍 തിരയുക'}
 });
 
@@ -2819,7 +2838,7 @@ function applyAdminUI(){const a=isAdmin();$$('[data-admin]').forEach(el=>el.hidd
 function openLogin(){$('loginModal').hidden=false;$('pinIn').value='';paintPin();$('pinErr').textContent='';setTimeout(()=>$('pinIn').focus(),60)}
 function closeLogin(){$('loginModal').hidden=true}
 function paintPin(){const v=$('pinIn').value;document.querySelectorAll('#pin span').forEach((s,i)=>{s.textContent=v[i]?'●':'';s.classList.toggle('f',!!v[i]);s.classList.toggle('cur',i===v.length)})}
-$('pinIn').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);paintPin();$('pinErr').textContent='';if(e.target.value.length===6)$('loginForm').requestSubmit()});
+$('pinIn').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);paintPin();$('pinErr').textContent='';if(e.target.value.length===6)($('loginForm').requestSubmit?$('loginForm').requestSubmit():$('loginForm').dispatchEvent(new Event('submit',{cancelable:true})))});
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const pin=$('pinIn').value;if(pin.length!==6)return;$('pinErr').textContent='';
   let ok=false;try{const r=await API.login(pin);ok=!!(r&&r.ok)}catch(_){$('pinErr').textContent='സെർവറുമായി ബന്ധപ്പെടാനായില്ല';return}
   if(ok){SS.set('katf_admin','1');SS.set('katf_key',pin);closeLogin();toast('സ്വാഗതം, അഡ്മിൻ!');applyAdminUI();if(cur==='admin')enterAdmin()}
