@@ -1104,6 +1104,16 @@ button.stat{font:inherit;text-align:left;border:1px solid var(--line,#eee);curso
 .dayopts .dopt span::before{top:50%;right:10px;transform:translateY(-50%)}
 .dayopts .dopt span::before{top:8px;right:8px;transform:none;width:16px;height:16px}
 
+/* ---- self edit ---- */
+.regstrip .notice.mine{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.regstrip .notice.mine:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(33,161,73,.18)}
+.sedays>b{display:block;font-weight:700;font-size:14px;color:#3a2a4a;margin-bottom:6px}
+.sehint{color:var(--muted);font-weight:600;font-size:13px;margin:10px 2px 0;text-align:left}
+.dayswarn{background:#fff4e0;border:1.5px solid #ffcf7a;color:#8a5200;border-radius:14px;padding:10px 14px;font-weight:700;margin:0 0 12px;line-height:1.5}
+#selfModal .edmdl{max-height:calc(100dvh - 24px)}
+.dayopts .dopt span{padding:18px 24px 10px}
+.dayopts .dopt span::before{top:6px;right:6px;width:14px;height:14px}
+
 </style>
 </head>
 <body>
@@ -1304,7 +1314,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
       <p class="lead"><span class="kf">KATF</span> 69-ആം സംസ്ഥാന സമ്മേളനത്തിലേക്ക് സ്വാഗതം 🎉</p>
       <div id="doneTicket"></div>
       <div class="mailst" id="doneMail"></div>
-      <div class="tacts"><button class="btn pri" type="button" id="doneDl" style="--c:#6a1b9a">⬇ QR ടിക്കറ്റ് ഡൗൺലോഡ്</button><a class="btn yel" href="#campaign/poster" id="doneGo">പോസ്റ്റർ തയ്യാറാക്കുക →</a></div>
+      <div class="tacts"><button class="btn pri" type="button" id="doneDl" style="--c:#6a1b9a">⬇ QR ടിക്കറ്റ് ഡൗൺലോഡ്</button><button class="btn ghost" type="button" id="doneEdit">✎ രജിസ്ട്രേഷൻ തിരുത്തുക</button><a class="btn yel" href="#campaign/poster" id="doneGo">പോസ്റ്റർ തയ്യാറാക്കുക →</a></div>
       <div class="redir" id="redir">
         <div class="cring" id="cring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="none" stroke="#ece4f3" stroke-width="5"/><circle class="f" cx="26" cy="26" r="22" fill="none" stroke="#ffd93b" stroke-width="5" stroke-linecap="round"/></svg><b id="cnum">12</b></div>
         <p>"ഞാനും പങ്കെടുക്കും" പോസ്റ്റർ പേജിലേക്ക് പോകുന്നു…<small>പേര്, ജില്ല, ഫോട്ടോ എന്നിവ തനിയെ ചേർക്കും</small></p>
@@ -1732,6 +1742,29 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
 </div>
 
 <!-- add content sheet -->
+<div class="modal" id="selfModal" hidden role="dialog" aria-modal="true" aria-labelledby="seT">
+  <form class="mdl edmdl" id="seForm" autocomplete="off" novalidate>
+    <h3 id="seT">✎ എന്റെ രജിസ്ട്രേഷൻ തിരുത്തുക</h3>
+    <div class="edid"><b id="seReg"></b><small id="seMob"></small></div>
+    <div class="edg">
+      <label class="full">പേര് <small>(ഇംഗ്ലീഷിൽ)</small><input id="seName" class="up" maxlength="50" autocapitalize="characters" spellcheck="false"></label>
+      <label class="full">സ്കൂൾ<input id="seSchool" class="up" maxlength="100" autocapitalize="characters" spellcheck="false"></label>
+      <label>ജില്ല<div class="inp"><select id="seDist"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></label>
+      <label>ഉപജില്ല<div class="inp"><select id="seSub"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></label>
+      <label class="full">ഇമെയിൽ<input id="seEmail" type="email" maxlength="100" spellcheck="false" autocapitalize="off"></label>
+      <div class="full sedays"><b>പങ്കെടുക്കുന്ന ദിവസം <span class="req">*</span></b>
+        <div class="dayopts" id="seDays" role="radiogroup" aria-label="പങ്കെടുക്കുന്ന ദിവസം">
+          <label class="dopt"><input type="radio" name="seAttend" value="10"><span><b>10/01/2027</b><small>ഞായറാഴ്ച</small></span></label>
+          <label class="dopt"><input type="radio" name="seAttend" value="11"><span><b>11/01/2027</b><small>തിങ്കളാഴ്ച</small></span></label>
+          <label class="dopt both"><input type="radio" name="seAttend" value="10,11"><span><b>10 &amp; 11</b><small>രണ്ട് ദിവസവും (ഞായർ, തിങ്കൾ)</small></span></label>
+        </div></div>
+    </div>
+    <p class="sehint">മൊബൈൽ നമ്പർ മാറ്റാൻ സംഘാടകരെ ബന്ധപ്പെടുക.</p>
+    <p class="pmsg" id="seMsg"></p>
+    <div class="acts"><button type="button" class="btn ghost" id="seCancel">റദ്ദാക്കുക</button><button type="submit" class="btn pri" id="seSave" style="--c:#21a149">💾 സേവ് ചെയ്യുക</button></div>
+  </form>
+</div>
+
 <div class="modal" id="editModal" hidden role="dialog" aria-modal="true" aria-labelledby="edT">
   <form class="mdl edmdl" id="edForm" autocomplete="off" novalidate>
     <h3 id="edT">✎ രജിസ്ട്രേഷൻ തിരുത്തുക</h3>
@@ -1881,6 +1914,10 @@ const API={
   },
   async resend(mobile){if(!this.ok){await sleep(500);return {ok:true,status:'DEMO — not sent'}}return this.get({action:'resend',mobile})},
   async list(){if(!this.ok)return {ok:true,open:LS.get('katf_demo_open',true),rows:this.demoRows(),driveOk:true,mailQuota:100};return this.get({action:'list',key:this.key()},60000)},
+  async selfUpdate(d){
+    if(!this.ok){const rows=this.demoRows(),i=rows.findIndex(r=>r.regNo===d.id);if(i<0)return {ok:false,error:'notfound'};if(String(rows[i].mobile)!==d.mobile)return {ok:false,error:'verify'};
+      const {id,...f}=d;rows[i]={...rows[i],...f};LS.set('katf_demo_rows',rows);await sleep(300);return {ok:true,row:rows[i]}}
+    return this.post({action:'selfUpdate',...d})},
   async update(d){
     if(!this.ok){const rows=this.demoRows(),i=rows.findIndex(r=>r.regNo===d.id);if(i<0)return {ok:false,error:'notfound'};
       if(rows.some((r,k)=>k!==i&&r.mobile===d.mobile))return {ok:false,error:'duplicate'};
@@ -1969,12 +2006,18 @@ async function loadContent(){
 function renderAllContent(){renderReels();renderGallery();renderBytes();renderFrames();if(cur==='admin'&&ATAB==='content')renderCM()}
 const MATRA_SVG='<svg viewBox="0 0 1902 2865" aria-hidden="true"><path fill="currentColor" d="M265 1773Q375 1773 430.5 1711.5Q486 1650 486 1519V1385Q486 1253 430.0 1190.5Q374 1128 256 1128Q201 1128 147.5 1140.0Q94 1152 48 1174L79 884Q134 860 200.5 845.0Q267 830 343 830Q588 830 707.0 964.0Q826 1098 826 1376V1529Q826 1804 709.5 1938.0Q593 2072 353 2072Q268 2072 199.5 2056.0Q131 2040 75 2013L45 1713Q90 1740 147.0 1756.5Q204 1773 265 1773ZM1519 1627Q1519 1559 1490.0 1526.0Q1461 1493 1403 1493Q1345 1493 1316.0 1526.0Q1287 1559 1287 1627V1659Q1287 1727 1316.0 1760.5Q1345 1794 1403 1794Q1461 1794 1490.0 1760.5Q1519 1727 1519 1659ZM967 1626Q967 1424 1077.5 1321.0Q1188 1218 1403 1218Q1618 1218 1728.5 1321.0Q1839 1424 1839 1626V1660Q1839 1862 1728.5 1965.0Q1618 2068 1403 2068Q1188 2068 1077.5 1965.0Q967 1862 967 1660Z"/></svg>';
 const ml69=s=>s.replace(/69\s*-?\s*(?:ആം|ാം)/g,'69<span class="m69">'+MATRA_SVG+'</span>');
+const EDIT_MSG='✎ രജിസ്റ്റർ ചെയ്തവർക്ക് വിവരങ്ങൾ തിരുത്താനും പങ്കെടുക്കുന്ന ദിവസം തിരഞ്ഞെടുക്കാനും മുകളിലെ ID നമ്പറിൽ ക്ലിക്ക് ചെയ്യുക (മറ്റൊരു ഫോണിലാണെങ്കിൽ "സെർച്ച് രജിസ്ട്രേഷൻ" വഴി മൊബൈൽ നമ്പർ നൽകുക)';
 function renderMarquee(){const lines=String(CT.settings.marquee||'പുതുയുഗം, പുത്തൻ പ്രതീക്ഷകൾ|KATF 69-ആം സംസ്ഥാന സമ്മേളനം|2027 ജനുവരി 10, 11, 12 · സി.എച്ച് നഗർ, ട്രേഡ് സെന്റർ, കോഴിക്കോട്').split('|').map(s=>s.trim()).filter(Boolean);
+  if(!lines.some(l=>l.indexOf('തിരുത്താ')>=0))lines.push(EDIT_MSG);
   const one=lines.map(l=>`<span>${ml69(esc(l).replace(/\bKATF\b/g,'<span class="kf">KATF</span>'))}</span>`).join('');$('marq').innerHTML=one+one}
 function renderNotice(){const me=LS.get('katf_reg',null),n=CT.settings.notice;let h='';
   if(n)h+=`<div class="notice">📢 ${esc(n)}</div>`;
-  if(me&&me.regNo)h+=`<div class="notice" style="margin-top:8px;background:linear-gradient(90deg,#e6f7ec,#f5ecfb);border-color:#bfe9cd;color:#137a36">✓ നിങ്ങൾ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട് — <b style="font-family:var(--en)">${esc(me.regNo)}</b> · <a href="#search" style="color:#6a1b9a">QR ടിക്കറ്റ്</a></div>`;
-  $('regStrip').innerHTML=h}
+  if(me&&me.regNo)h+=`<div class="notice" style="margin-top:8px;background:linear-gradient(90deg,#e6f7ec,#f5ecfb);border-color:#bfe9cd;color:#137a36">✓ നിങ്ങൾ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട് — <b style="font-family:var(--en)">${esc(me.regNo)}</b> · <a href="#search" data-myreg="1" style="color:#6a1b9a">QR ടിക്കറ്റ് · ✎ തിരുത്തുക ›</a></div>`;
+  $('regStrip').innerHTML=h;
+  $('regStrip').querySelectorAll('.notice').forEach(el=>{if(!el.querySelector('[data-myreg]'))return;el.classList.add('mine');el.setAttribute('role','link');el.tabIndex=0;
+    const go=ev=>{ev.preventDefault();const r=LS.get('katf_reg',null);if(!r)return;location.hash='#search';$('sMobile').value=String(r.mobile||'').replace(/\D/g,'').slice(-10);
+      setTimeout(()=>{if(/^[6-9]\d{9}$/.test($('sMobile').value))$('searchForm').requestSubmit()},80)};
+    el.onclick=go;el.onkeydown=ev=>{if(ev.key==='Enter')go(ev)}})}
 
 /* ============================== status ============================== */
 let REG_OPEN=true;
@@ -2187,7 +2230,7 @@ function drawQR(cv,text,px){const q=qrMatrix(text),n=q.getModuleCount(),m=4,cell
 function ticketHTML(r){return `<div class="ticket"><div class="top"><img src="${ASSETS.CONF}" alt=""><div><b><span class="kf">KATF</span> 69-ആം സംസ്ഥാന സമ്മേളനം</b><small>2027 ജനുവരി 10, 11, 12 · ട്രേഡ് സെന്റർ, കോഴിക്കോട്</small></div><img class="emb" src="${IMGS.EMBLEM}" alt=""></div>
   <div class="body"><div class="qrbox"><canvas data-qr="${esc(r.regNo)}"></canvas><small>SCAN AT COUNTER</small></div>
   <div><div style="color:var(--muted);font-weight:700;font-size:13px">രജിസ്ട്രേഷൻ ID</div><div class="rid">${esc(r.regNo)}</div>
-  <dl><dt>പേര്</dt><dd>${esc(r.name)}</dd><dt>ജില്ല</dt><dd>${esc(r.district)}</dd><dt>ഉപജില്ല</dt><dd>${esc(r.sub)}</dd>${r.school?`<dt>സ്കൂൾ</dt><dd>${esc(r.school)}</dd>`:''}<dt>മൊബൈൽ</dt><dd>${esc(r.mobile||'')}</dd></dl></div></div>
+  <dl><dt>പേര്</dt><dd>${esc(r.name)}</dd><dt>ജില്ല</dt><dd>${esc(r.district)}</dd><dt>ഉപജില്ല</dt><dd>${esc(r.sub)}</dd>${r.school?`<dt>സ്കൂൾ</dt><dd>${esc(r.school)}</dd>`:''}${r.days?`<dt>ദിവസം</dt><dd>${esc(daysTxt(r.days))}</dd>`:''}<dt>മൊബൈൽ</dt><dd>${esc(r.mobile||'')}</dd></dl></div></div>
   <div class="foot">സമ്മേളന ദിവസം ഈ QR കോഡ് രജിസ്ട്രേഷൻ കൗണ്ടറിൽ കാണിക്കുക</div></div>`}
 function paintQRs(root){root.querySelectorAll('canvas[data-qr]').forEach(c=>drawQR(c,c.dataset.qr,300))}
 function rr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
@@ -2233,6 +2276,39 @@ function showDone(r){
   confetti();const DUR=12;let n=DUR;$('cnum').textContent=n;const ring=$('cring');ring.classList.remove('run');ring.style.setProperty('--dur',DUR+'s');void ring.offsetWidth;ring.classList.add('run');$('redir').hidden=false;
   stopRedirect();rdI=setInterval(()=>{n--;$('cnum').textContent=Math.max(n,0)},1000);rdT=setTimeout(()=>{stopRedirect();location.hash='#campaign/poster'},DUR*1000);
 }
+$('doneEdit').addEventListener('click',()=>{stopRedirect();$('redir').hidden=true;const r=window.__lastReg||LS.get('katf_reg',null);if(r)openSelfEdit(r,nr=>{window.__lastReg=nr;showDoneStatic(nr)})});
+function showDoneStatic(r){$('doneTicket').innerHTML=ticketHTML(r);paintQRs($('doneTicket'))}
+/* ---------- സ്വന്തം രജിസ്ട്രേഷൻ തിരുത്തൽ ---------- */
+let SE=null,SE_CB=null;
+$('seDist').innerHTML='<option value="">ജില്ല തിരഞ്ഞെടുക്കുക</option>'+Object.keys(DISTRICTS).sort().map(d=>`<option value="${d}">${d}</option>`).join('');
+function fillSeSub(sel){const d=$('seDist').value,list=DISTRICTS[d]?[...DISTRICTS[d]].sort():[];$('seSub').innerHTML='<option value="">ഉപജില്ല തിരഞ്ഞെടുക്കുക</option>'+list.map(x=>`<option value="${x}">${x}</option>`).join('');$('seSub').value=list.includes(sel)?sel:''}
+$('seDist').addEventListener('change',()=>fillSeSub(''));
+['seName','seSchool'].forEach(id=>$(id).addEventListener('input',e=>{const t=e.target,p=t.selectionStart;t.value=t.value.toUpperCase().replace(/[^A-Z0-9 .,&()'\/-]/g,'');try{t.setSelectionRange(p,p)}catch(_){}}));
+function openSelfEdit(r,cb){SE=r;SE_CB=cb||null;$('seReg').textContent=r.regNo;$('seMob').textContent='📱 '+String(r.mobile||'');
+  $('seName').value=r.name||'';$('seSchool').value=r.school||'';$('seDist').value=DISTRICTS[r.district]?r.district:'';fillSeSub(r.sub);$('seEmail').value=r.email||'';
+  document.querySelectorAll('input[name=seAttend]').forEach(x=>x.checked=x.value===String(r.days||'').replace(/\s/g,''));
+  document.querySelectorAll('input[name=seAttend]').forEach(x=>x.onchange=()=>{$('seMsg').textContent=''});
+  $('seMsg').textContent='';$('seMsg').className='pmsg';$('seSave').disabled=false;$('selfModal').hidden=false}
+function closeSelf(){if($('seSave').disabled)return;$('selfModal').hidden=true;SE=null}
+$('seCancel').addEventListener('click',closeSelf);
+$('selfModal').addEventListener('click',e=>{if(e.target===$('selfModal'))closeSelf()});
+$('seForm').addEventListener('submit',async e=>{e.preventDefault();if(!SE)return;const msg=$('seMsg'),bad=t=>{msg.textContent=t;msg.className='pmsg err'};
+  const d={id:SE.regNo,mobile:String(SE.mobile||'').replace(/\D/g,'').slice(-10),name:$('seName').value.trim().replace(/\s+/g,' '),school:$('seSchool').value.trim().replace(/\s+/g,' '),
+    district:$('seDist').value,sub:$('seSub').value,email:$('seEmail').value.trim().toLowerCase(),days:(document.querySelector('input[name=seAttend]:checked')||{}).value||''};
+  if(d.name.replace(/[^A-Z]/g,'').length<2)return bad('പേര് ശരിയായി നൽകുക');
+  if(d.school.replace(/[^A-Z]/g,'').length<3)return bad('സ്കൂളിന്റെ പേര് നൽകുക');
+  if(!d.district||!d.sub)return bad('ജില്ലയും ഉപജില്ലയും തിരഞ്ഞെടുക്കുക');
+  if(!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(d.email))return bad('ഇമെയിൽ വിലാസം ശരിയല്ല');
+  if(!d.days)return bad('പങ്കെടുക്കുന്ന ദിവസം തിരഞ്ഞെടുക്കുക');
+  if(['name','school','district','sub','email','days'].every(k=>String(d[k])===String(SE[k]||'').trim()))return bad('മാറ്റങ്ങളൊന്നും വരുത്തിയിട്ടില്ല');
+  $('seSave').disabled=true;msg.textContent='സേവ് ചെയ്യുന്നു…';msg.className='pmsg';
+  try{const r=await API.selfUpdate(d);
+    if(!r||!r.ok){const E={verify:'ഈ രജിസ്ട്രേഷൻ സ്ഥിരീകരിക്കാനായില്ല — "സെർച്ച് രജിസ്ട്രേഷൻ" വഴി വീണ്ടും ശ്രമിക്കുക',notfound:'രജിസ്ട്രേഷൻ കണ്ടെത്താനായില്ല',name:'പേര് ശരിയല്ല',email:'ഇമെയിൽ ശരിയല്ല',district:'ജില്ല / ഉപജില്ല ശരിയല്ല',school:'സ്കൂൾ ശരിയല്ല',days:'പങ്കെടുക്കുന്ന ദിവസം തിരഞ്ഞെടുക്കുക'};throw new Error(E[r&&r.error]||(r&&r.error)||'failed')}
+    const nr={...SE,...d,...(r.row||{})};nr.mobile=d.mobile;
+    const me=LS.get('katf_reg',null);if(me&&me.regNo===nr.regNo)LS.set('katf_reg',{...me,...nr});
+    $('seSave').disabled=false;$('selfModal').hidden=true;SE=null;renderNotice();
+    toast('✓ വിവരങ്ങൾ സേവ് ചെയ്തു'+(r.mailed?' · പുതിയ ഇമെയിലിലേക്ക് QR മെയിൽ അയച്ചു':''));if(SE_CB)SE_CB(nr)}
+  catch(err){$('seSave').disabled=false;bad('സേവ് ചെയ്യാനായില്ല: '+(err.message==='UNREACHABLE'?'ഇന്റർനെറ്റ് പരിശോധിക്കുക':err.message))}});
 $('doneDl').addEventListener('click',()=>{stopRedirect();$('redir').hidden=true;if(window.__lastReg)dlTicket(window.__lastReg)});
 
 /* ============================== search ============================== */
@@ -2245,9 +2321,10 @@ $('searchForm').addEventListener('submit',async e=>{
     const r=await API.find(m);
     if(!r.ok)throw new Error(r.error);
     if(!r.found){out.innerHTML=`<div class="empty">ഈ നമ്പറിൽ രജിസ്ട്രേഷൻ കണ്ടെത്താനായില്ല.<br><br>${REG_OPEN?'<a class="btn yel" href="#register">ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക</a>':''}</div>`;return}
-    const reg={regNo:r.regNo,name:r.name,district:r.district,sub:r.sub,school:r.school,mobile:r.mobile||m,email:r.email};window.__found=reg;
-    out.innerHTML=ticketHTML(reg)+`<div class="tacts"><button class="btn pri" type="button" id="sDl" style="--c:#6a1b9a">⬇ QR ടിക്കറ്റ് ഡൗൺലോഡ്</button><button class="btn ghost" type="button" id="sMail">✉ ഇമെയിൽ വീണ്ടും അയയ്ക്കുക${r.email?' ('+esc(r.email)+')':''}</button><button class="btn yel" type="button" id="sPoster">പോസ്റ്റർ തയ്യാറാക്കുക</button></div>`;
+    const reg={regNo:r.regNo,name:r.name,district:r.district,sub:r.sub,school:r.school,days:r.days||'',mobile:r.mobile||m,email:r.email};window.__found=reg;
+    out.innerHTML=(reg.days?'':`<div class="dayswarn">⚠ പങ്കെടുക്കുന്ന ദിവസം ഇതുവരെ തിരഞ്ഞെടുത്തിട്ടില്ല — താഴെയുള്ള <b>✎ രജിസ്ട്രേഷൻ തിരുത്തുക</b> അമർത്തി തിരഞ്ഞെടുക്കുക</div>`)+ticketHTML(reg)+`<div class="tacts"><button class="btn yel" type="button" id="sEdit">✎ രജിസ്ട്രേഷൻ തിരുത്തുക</button><button class="btn pri" type="button" id="sDl" style="--c:#6a1b9a">⬇ QR ടിക്കറ്റ് ഡൗൺലോഡ്</button><button class="btn ghost" type="button" id="sMail">✉ ഇമെയിൽ വീണ്ടും അയയ്ക്കുക${r.email?' ('+esc(r.email)+')':''}</button><button class="btn yel" type="button" id="sPoster">പോസ്റ്റർ തയ്യാറാക്കുക</button></div>`;
     paintQRs(out);
+    $('sEdit').onclick=()=>openSelfEdit(reg,()=>$('searchForm').requestSubmit());
     $('sDl').onclick=()=>dlTicket(reg);
     $('sPoster').onclick=()=>{posterPrefill={name:reg.name,district:reg.district,key:'S'+reg.regNo};location.hash='#campaign/poster'};
     $('sMail').onclick=async ev=>{const bt=ev.currentTarget;bt.disabled=true;try{const x=await API.resend(m);if(x.ok){const [c]=mailMsg(x.status,x.email||r.email);toast(c==='f'?'ഇമെയിൽ അയയ്ക്കാനായില്ല':'✓ ഇമെയിൽ അയച്ചു',c==='f')}else toast(x.error==='wait'?'അൽപം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക (5 മിനിറ്റ്)':'അയയ്ക്കാനായില്ല',true)}catch(_){toast('സെർവറുമായി ബന്ധപ്പെടാനായില്ല',true)}finally{setTimeout(()=>bt.disabled=false,4000)}};
@@ -2749,7 +2826,7 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const pin=
   else{$('pinErr').textContent='പാസ്‌വേഡ് തെറ്റാണ്';const p=$('pin');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');$('pinIn').value='';setTimeout(paintPin,50)}});
 $('lgCancel').addEventListener('click',()=>{closeLogin();if(cur==='admin'&&!isAdmin())location.hash='#home'});$('openLogin').addEventListener('click',openLogin);
 $('logoutBtn').addEventListener('click',()=>{SS.del('katf_admin');SS.del('katf_key');stopCam();hwSet(false);applyAdminUI();enterAdmin();toast('ലോഗ് ഔട്ട് ചെയ്തു')});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('editModal').hidden)closeEdit();if(!$('crop').hidden)closeCrop();if(!$('loginModal').hidden)closeLogin();if(!$('lbox').hidden)closeLightbox();if(!$('reelV').hidden)closeReels();if(!$('vModal').hidden)closeVm();if(!$('addModal').hidden)closeAdd();if(!$('selCam').hidden)closeSelfie()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('selfModal').hidden)closeSelf();if(!$('editModal').hidden)closeEdit();if(!$('crop').hidden)closeCrop();if(!$('loginModal').hidden)closeLogin();if(!$('lbox').hidden)closeLightbox();if(!$('reelV').hidden)closeReels();if(!$('vModal').hidden)closeVm();if(!$('addModal').hidden)closeAdd();if(!$('selCam').hidden)closeSelfie()});
 document.addEventListener('keydown',e=>{if($('lbox').hidden)return;if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
 function enterAdmin(){const a=isAdmin();$('adminBody').hidden=!a;$('adminLocked').hidden=a;$('logoutBtn').hidden=!a;$('refreshBtn').hidden=!a;if(!a){openLogin();return}if(!ROWS.length)loadRows();setTab(ATAB)}
 const PANELS=['dash','scan','gift','reports','design','content','settings'];
