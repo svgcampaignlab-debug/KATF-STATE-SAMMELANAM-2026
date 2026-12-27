@@ -1083,6 +1083,27 @@ button.stat{font:inherit;text-align:left;border:1px solid var(--line,#eee);curso
 .edg .edchk input[type=checkbox]::before,.edg .edchk input[type=checkbox]::after{display:none!important;content:none!important}
 .editfind .pmsg:empty{display:none}
 
+/* ---- attending day ---- */
+.dayopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;outline:none}
+.dopt{position:relative;cursor:pointer;display:block}
+.dopt input{position:absolute;opacity:0;pointer-events:none}
+.dopt span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:68px;padding:10px 8px;border:2px solid #e4d8f2;border-radius:16px;background:#fff;text-align:center;transition:all .2s;box-shadow:0 2px 0 #eee6f6}
+.dopt b{font-family:var(--en);font-weight:800;font-size:17px;color:#3a0d5c;letter-spacing:.3px}
+.dopt small{font-weight:700;font-size:13.5px;color:var(--muted)}
+.dopt.both{grid-column:1/-1}
+.dopt span::before{content:"";position:absolute;top:9px;right:10px;width:18px;height:18px;border-radius:50%;border:2px solid #cdb8e6;background:#fff;transition:all .2s}
+.dopt input:checked+span{border-color:#7b1fa2;background:linear-gradient(135deg,#f6effd,#fff);box-shadow:0 0 0 3px rgba(123,31,162,.14),0 3px 0 #d9c3ef}
+.dopt input:checked+span::before{border-color:#7b1fa2;background:#7b1fa2;box-shadow:inset 0 0 0 3px #fff}
+.dopt input:focus-visible+span{outline:2px solid #7b1fa2;outline-offset:2px}
+.fld.bad .dopt span{border-color:#f3b3b9;background:#fff7f8}
+.fld.ok .dopt input:not(:checked)+span{opacity:.75}
+.dayopts .dopt{width:100%;margin:0}
+.dayopts .dopt span{position:relative;width:100%;box-sizing:border-box;padding:12px 30px}
+.dayopts .dopt small{letter-spacing:0!important;text-transform:none!important;font-family:inherit}
+.dayopts .dopt b{letter-spacing:.3px}
+.dayopts .dopt span::before{top:50%;right:10px;transform:translateY(-50%)}
+.dayopts .dopt span::before{top:8px;right:8px;transform:none;width:16px;height:16px}
+
 </style>
 </head>
 <body>
@@ -1230,6 +1251,15 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
             <input id="school" class="up" type="text" maxlength="100" placeholder="ഇംഗ്ലീഷിൽ സ്കൂളിന്റെ പേര് ടൈപ്പ് ചെയ്യുക" autocapitalize="characters" spellcheck="false" required>
             <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div>
           <p class="hint" id="h-school">ഉദാ: GHSS KOZHIKODE</p>
+        </div>
+        <div class="fld" id="f-days" style="--i:3">
+          <label>പങ്കെടുക്കുന്ന ദിവസം <small>Attending Day</small><span class="req">*</span></label>
+          <div class="inp dayopts" id="days" tabindex="-1" role="radiogroup" aria-label="പങ്കെടുക്കുന്ന ദിവസം">
+            <label class="dopt"><input type="radio" name="attend" value="10"><span><b>10/01/2027</b><small>ഞായറാഴ്ച</small></span></label>
+            <label class="dopt"><input type="radio" name="attend" value="11"><span><b>11/01/2027</b><small>തിങ്കളാഴ്ച</small></span></label>
+            <label class="dopt both"><input type="radio" name="attend" value="10,11"><span><b>10 &amp; 11</b><small>രണ്ട് ദിവസവും (ഞായർ, തിങ്കൾ)</small></span></label>
+          </div>
+          <p class="hint" id="h-days">ഒരെണ്ണം തിരഞ്ഞെടുക്കുക</p>
         </div>
         <div class="fld" id="f-mobile" style="--i:4">
           <label for="mobile">മൊബൈൽ നമ്പർ <small>Mobile</small><span class="req">*</span></label>
@@ -1563,7 +1593,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
           <button class="btn pri xl" type="button" id="rXls">📊 Excel</button>
         </div>
         <div class="rsum"><b id="rCount">0 പേർ</b><input class="search" id="rSearch" type="search" placeholder="പേര് / Reg ID / മൊബൈൽ തിരയുക"></div>
-        <div class="card tbl"><table><thead><tr><th>#</th><th>✎</th><th>REG ID</th><th>NAME</th><th>SCHOOL</th><th>SUB DISTRICT</th><th>DISTRICT</th><th>MOBILE</th><th>EMAIL</th><th>QR MAIL</th><th>ക്ഷണക്കത്ത്</th><th>ID CARD</th><th>GIFT</th></tr></thead><tbody id="rRows"></tbody></table></div>
+        <div class="card tbl"><table><thead><tr><th>#</th><th>✎</th><th>REG ID</th><th>NAME</th><th>SCHOOL</th><th>SUB DISTRICT</th><th>DISTRICT</th><th>ദിവസം</th><th>MOBILE</th><th>EMAIL</th><th>QR MAIL</th><th>ക്ഷണക്കത്ത്</th><th>ID CARD</th><th>GIFT</th></tr></thead><tbody id="rRows"></tbody></table></div>
         <p class="hint" id="rMore" style="color:var(--muted);font-weight:600;margin:8px 4px"></p>
       </div>
 
@@ -1712,6 +1742,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
       <label class="full">സ്കൂൾ<input id="edSchool" class="up" maxlength="120" autocapitalize="characters" spellcheck="false"></label>
       <label>ജില്ല<div class="inp"><select id="edDist"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></label>
       <label>ഉപജില്ല<div class="inp"><select id="edSub"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></label>
+      <label class="full">പങ്കെടുക്കുന്ന ദിവസം<div class="inp"><select id="edDays"><option value="">— (നൽകിയിട്ടില്ല)</option><option value="10">10/01/2027 ഞായറാഴ്ച</option><option value="11">11/01/2027 തിങ്കളാഴ്ച</option><option value="10,11">രണ്ട് ദിവസവും (10 &amp; 11)</option></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></label>
       <label>മൊബൈൽ<input id="edMob" inputmode="numeric" maxlength="10"></label>
       <label>ഇമെയിൽ<input id="edEmail" type="email" maxlength="100" spellcheck="false" autocapitalize="off"></label>
       <label class="full edchk"><input type="checkbox" id="edResend"> QR മെയിൽ (പുതിയ വിവരങ്ങളോടെ) വീണ്ടും അയയ്ക്കുക</label>
@@ -1829,7 +1860,7 @@ const API={
       await sleep(900);if(!LS.get('katf_demo_open',true))return {ok:false,error:'closed'};
       const rows=this.demoRows(),ex=rows.find(r=>r.mobile===d.mobile);if(ex)return {ok:false,error:'duplicate',regNo:ex.regNo};
       const t=new Date(),p=n=>String(n).padStart(2,'0');
-      const row={time:`${p(t.getDate())}/${p(t.getMonth()+1)}/${t.getFullYear()} ${p(t.getHours()%12||12)}:${p(t.getMinutes())} ${t.getHours()<12?'AM':'PM'}`,regNo:'KATF69-'+String(rows.length+1).padStart(4,'0'),name:d.name,district:d.district,sub:d.sub,school:d.school,mobile:d.mobile,email:d.email,emailStatus:'DEMO — not sent',checkedIn:'',gift:''};
+      const row={time:`${p(t.getDate())}/${p(t.getMonth()+1)}/${t.getFullYear()} ${p(t.getHours()%12||12)}:${p(t.getMinutes())} ${t.getHours()<12?'AM':'PM'}`,regNo:'KATF69-'+String(rows.length+1).padStart(4,'0'),name:d.name,district:d.district,sub:d.sub,school:d.school,days:d.days,mobile:d.mobile,email:d.email,emailStatus:'DEMO — not sent',checkedIn:'',gift:''};
       rows.push(row);LS.set('katf_demo_rows',rows);if(rows.length<=30)LS.set('katf_demo_ph_'+row.regNo,d.photo);
       return {ok:true,...row,email:d.email};
     }
@@ -2020,11 +2051,12 @@ const CHECKS={
   district:()=>$('district').value?'':'ജില്ല തിരഞ്ഞെടുക്കുക',
   sub:()=>$('sub').value?'':'ഉപജില്ല തിരഞ്ഞെടുക്കുക',
   school:()=>{const v=$('school').value.trim();return v.replace(/[^A-Z]/g,'').length>=3?'':v?'സ്കൂളിന്റെ മുഴുവൻ പേര് നൽകുക':'സ്കൂളിന്റെ പേര് നൽകുക'},
+  days:()=>document.querySelector('input[name=attend]:checked')?'':'പങ്കെടുക്കുന്ന ദിവസം തിരഞ്ഞെടുക്കുക',
   mobile:()=>{const v=$('mobile').value;return /^[6-9]\d{9}$/.test(v)?'':v.length===10?'ശരിയായ മൊബൈൽ നമ്പർ നൽകുക':'10 അക്ക മൊബൈൽ നമ്പർ നൽകുക'},
   email:()=>{const v=$('email').value.trim();return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(v)?'':v?'ശരിയായ ഇമെയിൽ നൽകുക (ഉദാ: name@gmail.com)':'ഇമെയിൽ നൽകുക'},
   photo:()=>PHOTO?'':'ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക'
 };
-const HINT0={name:'ഉദാ: MANSOOR P',district:'',sub:'',school:'ഉദാ: GHSS KOZHIKODE',mobile:'ഒരു നമ്പറിൽ ഒരു രജിസ്ട്രേഷൻ മാത്രം · QR വീണ്ടും എടുക്കാൻ ഈ നമ്പർ ഉപയോഗിക്കാം',email:'രജിസ്ട്രേഷൻ ID-യും QR കോഡും ഈ ഇമെയിലിലേക്ക് അയയ്ക്കും',photo:'മുഖം വ്യക്തമായി കാണുന്ന ഫോട്ടോ തിരഞ്ഞെടുക്കുക'};
+const HINT0={days:'',name:'ഉദാ: MANSOOR P',district:'',sub:'',school:'ഉദാ: GHSS KOZHIKODE',mobile:'ഒരു നമ്പറിൽ ഒരു രജിസ്ട്രേഷൻ മാത്രം · QR വീണ്ടും എടുക്കാൻ ഈ നമ്പർ ഉപയോഗിക്കാം',email:'രജിസ്ട്രേഷൻ ID-യും QR കോഡും ഈ ഇമെയിലിലേക്ക് അയയ്ക്കും',photo:'മുഖം വ്യക്തമായി കാണുന്ന ഫോട്ടോ തിരഞ്ഞെടുക്കുക'};
 const touched=new Set();
 function validate(all){
   let first=null,n=0;const keys=Object.keys(CHECKS);
@@ -2034,6 +2066,9 @@ function validate(all){
 }
 ['name','school','mobile','email'].forEach(k=>{$(k).addEventListener('input',()=>validate(false));$(k).addEventListener('blur',()=>{touched.add(k);validate(false)})});
 $('sub').addEventListener('change',()=>{touched.add('sub');validate(false)});
+document.querySelectorAll('input[name=attend]').forEach(r=>r.addEventListener('change',()=>{touched.add('days');validate(false)}));
+const DAYS_T={'10':'10/01/2027 ഞായർ','11':'11/01/2027 തിങ്കൾ','10,11':'10 & 11 (രണ്ട് ദിവസവും)'};
+const daysTxt=v=>DAYS_T[String(v||'').replace(/\s/g,'')]||String(v||'');
 /* ഒരു മൊബൈൽ നമ്പറിൽ ഒരു രജിസ്ട്രേഷൻ — ടൈപ്പ് ചെയ്യുമ്പോൾ തന്നെ പരിശോധന */
 let mobChkT=0;
 $('mobile').addEventListener('input',()=>{clearTimeout(mobChkT);const m=$('mobile').value;if(!/^[6-9]\d{9}$/.test(m))return;
@@ -2056,9 +2091,9 @@ $('regForm').addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;
   $('name').value=$('name').value.trim().toUpperCase();$('school').value=$('school').value.trim().toUpperCase();$('email').value=$('email').value.trim().toLowerCase();
   const bad=validate(true);
-  if(bad){const f=$('f-'+bad);f.scrollIntoView({behavior:'smooth',block:'center'});if(bad!=='photo')setTimeout(()=>$(bad).focus(),300);const i=f.querySelector('.inp');i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');return}
+  if(bad){const f=$('f-'+bad);f.scrollIntoView({behavior:'smooth',block:'center'});if(bad!=='photo')setTimeout(()=>(bad==='days'?document.querySelector('input[name=attend]'):$(bad)).focus(),300);const i=f.querySelector('.inp');i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');return}
   if(!REG_OPEN){applyStatus(false);return}
-  const d={name:$('name').value.replace(/\s+/g,' '),district:$('district').value,sub:$('sub').value,school:$('school').value.trim().replace(/\s+/g,' '),mobile:$('mobile').value,email:$('email').value,photo:PHOTO_UP||PHOTO};
+  const d={name:$('name').value.replace(/\s+/g,' '),district:$('district').value,sub:$('sub').value,school:$('school').value.trim().replace(/\s+/g,' '),mobile:$('mobile').value,email:$('email').value,days:(document.querySelector('input[name=attend]:checked')||{}).value||'',photo:PHOTO_UP||PHOTO};
   busy=true;const btn=$('submitBtn');btn.disabled=true;$('ferr').hidden=true;$('submitT').innerHTML='<span class="spin"></span> സമർപ്പിക്കുന്നു…';
   try{
     const r=await API.register(d);
@@ -2068,7 +2103,7 @@ $('regForm').addEventListener('submit',async e=>{
         const f=$('f-mobile');f.classList.add('bad');f.classList.remove('ok');$('h-mobile').textContent='ഈ നമ്പർ ഇതിനകം രജിസ്റ്റർ ചെയ്തതാണ്';$('sMobile').value=d.mobile}
       else throw new Error(r&&r.error||'failed');
     }else{
-      const reg={regNo:r.regNo,name:r.name||d.name,district:r.district||d.district,sub:r.sub||d.sub,school:r.school||d.school,mobile:d.mobile,email:d.email,emailStatus:r.emailStatus||''};
+      const reg={regNo:r.regNo,name:r.name||d.name,district:r.district||d.district,sub:r.sub||d.sub,school:r.school||d.school,days:r.days||d.days,mobile:d.mobile,email:d.email,emailStatus:r.emailStatus||''};
       LS.set('katf_reg',reg);window.__lastReg=reg;window.__photo=PHOTO;try{localStorage.setItem('katf_photo',PHOTO)}catch(_){try{localStorage.setItem('katf_photo',PHOTO_UP)}catch(__){}}
       $('regForm').reset();resetPhotoField();fillSubs();touched.clear();validate(false);renderNotice();
       location.hash='#done';showDone(reg);
@@ -2078,7 +2113,7 @@ $('regForm').addEventListener('submit',async e=>{
     $('ferr').textContent=!navigator.onLine?'ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ല — കണക്ഷൻ ഓണാക്കി വീണ്ടും ശ്രമിക്കുക.'
       :m==='UNREACHABLE'?'സെർവറുമായി ബന്ധപ്പെടാനായില്ല. ഇന്റർനെറ്റ് ശരിയാണെങ്കിൽ സംഘാടകരെ അറിയിക്കുക.'
       :m==='NOTSAVED'?'സമർപ്പണം സ്ഥിരീകരിക്കാനായില്ല — ഒരു മിനിറ്റ് കഴിഞ്ഞ് "സെർച്ച് രജിസ്ട്രേഷൻ" വഴി പരിശോധിക്കുക, ഇല്ലെങ്കിൽ വീണ്ടും ശ്രമിക്കുക.'
-      :/email/.test(m)?'ഇമെയിൽ വിലാസം ശരിയല്ല.':/school/.test(m)?'സ്കൂളിന്റെ പേര് ശരിയായി നൽകുക.':'സമർപ്പിക്കാനായില്ല — വീണ്ടും ശ്രമിക്കുക. ('+m+')';
+      :/email/.test(m)?'ഇമെയിൽ വിലാസം ശരിയല്ല.':/school/.test(m)?'സ്കൂളിന്റെ പേര് ശരിയായി നൽകുക.':/days/.test(m)?'പങ്കെടുക്കുന്ന ദിവസം തിരഞ്ഞെടുക്കുക.':'സമർപ്പിക്കാനായില്ല — വീണ്ടും ശ്രമിക്കുക. ('+m+')';
   }finally{busy=false;btn.disabled=false;$('submitT').textContent='രജിസ്റ്റർ ചെയ്യുക'}
 });
 
@@ -2780,10 +2815,10 @@ document.querySelectorAll('#p-dash .clk').forEach(b=>b.addEventListener('click',
 $('issueClose').addEventListener('click',()=>{$('issueCard').hidden=true;ISSUE=''});
 $('issueRetry').addEventListener('click',async()=>{const b=$('issueRetry');b.disabled=true;try{const r=await API.requeue(b.dataset.kind);if(!r.ok)throw new Error(r.error);toast('✓ '+r.n+' പേരെ വീണ്ടും ക്യൂവിലാക്കി — 10 മിനിറ്റിനകം അയച്ചുതുടങ്ങും');loadRows()}catch(e){toast('സാധിച്ചില്ല: '+e.message,true)}finally{b.disabled=false}});
 function renderReport(){
-  const q=$('rSearch').value.trim().toUpperCase(),all=selRows(),list=q?all.filter(r=>[r.name,r.regNo,r.mobile,r.email,r.school].join(' ').toUpperCase().includes(q)):all;
+  const q=$('rSearch').value.trim().toUpperCase(),all=selRows(),list=q?all.filter(r=>[r.name,r.regNo,r.mobile,r.email,r.school,daysTxt(r.days)].join(' ').toUpperCase().includes(q)):all;
   $('rCount').textContent=`${all.length} പേർ`+(q?` · തിരച്ചിൽ: ${list.length}`:'');
   const show=list.slice(0,400);
-  $('rRows').innerHTML=show.map((r,i)=>`<tr><td>${i+1}</td><td><button type="button" class="edbtn" data-ed="${esc(r.regNo)}" title="തിരുത്തുക" aria-label="${esc(r.regNo)} തിരുത്തുക">✎</button></td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td>${esc(r.school||'')}</td><td>${esc(r.sub)}</td><td>${esc(r.district)}</td><td>${esc(r.mobile)}</td><td>${esc(r.email)}</td><td>${mailChip(r.emailStatus,r.email)}</td><td>${mailChip(r.invite,r.email)}</td><td>${r.checkedIn?'<span class="chipok">✓ '+esc(r.checkedIn)+'</span>':''}</td><td>${r.gift?'<span class="chipok">🎁 '+esc(r.gift)+'</span>':''}</td></tr>`).join('')||'<tr><td colspan="13" style="text-align:center;color:var(--muted)">ഒന്നുമില്ല</td></tr>';
+  $('rRows').innerHTML=show.map((r,i)=>`<tr><td>${i+1}</td><td><button type="button" class="edbtn" data-ed="${esc(r.regNo)}" title="തിരുത്തുക" aria-label="${esc(r.regNo)} തിരുത്തുക">✎</button></td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td>${esc(r.school||'')}</td><td>${esc(r.sub)}</td><td>${esc(r.district)}</td><td style="white-space:nowrap">${esc(daysTxt(r.days))}</td><td>${esc(r.mobile)}</td><td>${esc(r.email)}</td><td>${mailChip(r.emailStatus,r.email)}</td><td>${mailChip(r.invite,r.email)}</td><td>${r.checkedIn?'<span class="chipok">✓ '+esc(r.checkedIn)+'</span>':''}</td><td>${r.gift?'<span class="chipok">🎁 '+esc(r.gift)+'</span>':''}</td></tr>`).join('')||'<tr><td colspan="14" style="text-align:center;color:var(--muted)">ഒന്നുമില്ല</td></tr>';
   $('rMore').textContent=list.length>400?`ആദ്യത്തെ 400 പേരെ മാത്രം കാണിക്കുന്നു — മുഴുവൻ ലിസ്റ്റിന് PDF / Excel ഡൗൺലോഡ് ചെയ്യുക.`:'';
 }
 /* ---------- രജിസ്ട്രേഷൻ തിരുത്തൽ ---------- */
@@ -2797,7 +2832,7 @@ function fillEdSub(sel){const d=$('edDist').value,s=$('edSub');const list=DISTRI
 $('edDist').innerHTML='<option value="">ജില്ല തിരഞ്ഞെടുക്കുക</option>'+DIST_KEYS.map(d=>`<option value="${d}">${d}</option>`).join('');
 $('edDist').addEventListener('change',()=>fillEdSub(''));
 function openEdit(r){ED=r;$('edReg').textContent=r.regNo;$('edTime').textContent=r.time?'രജിസ്റ്റർ ചെയ്തത്: '+r.time:'';
-  $('edName').value=r.name||'';$('edNameMl').value=r.nameMl||'';$('edSchool').value=r.school||'';
+  $('edName').value=r.name||'';$('edNameMl').value=r.nameMl||'';$('edSchool').value=r.school||'';$('edDays').value=DAYS_T[String(r.days||'').replace(/\s/g,'')]?String(r.days).replace(/\s/g,''):'';
   $('edDist').value=DIST_KEYS.includes(r.district)?r.district:'';fillEdSub(r.sub);
   $('edMob').value=String(r.mobile||'').replace(/\D/g,'').slice(-10);$('edEmail').value=r.email||'';$('edResend').checked=false;
   $('edMsg').textContent='';$('edMsg').className='pmsg';$('edSave').disabled=false;$('editModal').hidden=false;setTimeout(()=>$('edName').focus(),50)}
@@ -2815,7 +2850,7 @@ $('edFind').addEventListener('submit',e=>{e.preventDefault();const q=$('edQ').va
 $('edForm').addEventListener('submit',async e=>{e.preventDefault();if(!ED)return;const msg=$('edMsg'),bad=t=>{msg.textContent=t;msg.className='pmsg err'};
   const d={id:ED.regNo,name:$('edName').value.trim().replace(/\s+/g,' ').toUpperCase(),nameMl:$('edNameMl').value.trim().replace(/\s+/g,' '),
     school:$('edSchool').value.trim().replace(/\s+/g,' ').toUpperCase(),district:$('edDist').value,sub:$('edSub').value,
-    mobile:$('edMob').value.trim(),email:$('edEmail').value.trim().toLowerCase(),resend:$('edResend').checked};
+    mobile:$('edMob').value.trim(),email:$('edEmail').value.trim().toLowerCase(),days:$('edDays').value,resend:$('edResend').checked};
   if(d.name.replace(/[^A-Z]/g,'').length<2)return bad('പേര് ശരിയായി നൽകുക');
   if(d.school.replace(/[^A-Z]/g,'').length<3)return bad('സ്കൂളിന്റെ പേര് നൽകുക');
   if(!d.district||!d.sub)return bad('ജില്ലയും ഉപജില്ലയും തിരഞ്ഞെടുക്കുക');
@@ -2823,7 +2858,7 @@ $('edForm').addEventListener('submit',async e=>{e.preventDefault();if(!ED)return
   const other=ROWS.find(r=>r.regNo!==ED.regNo&&String(r.mobile).replace(/\D/g,'').slice(-10)===d.mobile);
   if(other)return bad('ഈ മൊബൈൽ നമ്പർ '+other.regNo+' ('+other.name+') ഉപയോഗിക്കുന്നുണ്ട്');
   if(!okMail(d.email))return bad('ഇമെയിൽ വിലാസം ശരിയല്ല');
-  const ch=['name','nameMl','school','district','sub','mobile','email'].filter(k=>String(d[k])!==String(ED[k]||'').trim()&&!(k==='mobile'&&String(ED.mobile).replace(/\D/g,'').slice(-10)===d.mobile));
+  const ch=['name','nameMl','school','district','sub','mobile','email','days'].filter(k=>String(d[k])!==String(ED[k]||'').trim()&&!(k==='mobile'&&String(ED.mobile).replace(/\D/g,'').slice(-10)===d.mobile));
   if(!ch.length&&!d.resend)return bad('മാറ്റങ്ങളൊന്നും വരുത്തിയിട്ടില്ല');
   $('edSave').disabled=true;msg.textContent='സേവ് ചെയ്യുന്നു…';msg.className='pmsg';
   try{const r=await API.update(d);if(!r.ok){const E={duplicate:'ഈ മൊബൈൽ നമ്പർ '+(r.regNo||'')+' ഉപയോഗിക്കുന്നുണ്ട്',notfound:'രജിസ്ട്രേഷൻ കണ്ടെത്താനായില്ല',name:'പേര് ശരിയല്ല',email:'ഇമെയിൽ ശരിയല്ല',mobile:'മൊബൈൽ ശരിയല്ല',district:'ജില്ല / ഉപജില്ല ശരിയല്ല',school:'സ്കൂൾ ശരിയല്ല'};throw new Error(E[r.error]||r.error)}
@@ -2895,12 +2930,12 @@ async function exportXls(G){
   };
   const sheet=(name,label,list)=>{
     const ws=wb.addWorksheet(name.slice(0,31),{pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.3,right:.3,top:.4,bottom:.5,header:.2,footer:.2},printTitlesRow:'6:6'},views:[{state:'frozen',ySplit:6}]});
-    ws.columns=[{width:7},{width:15},{width:32},{width:34},{width:22},{width:20},{width:14},{width:30},{width:22},{width:24}];
-    hdr(ws,10,label+'   ·   TOTAL: '+list.length);
-    const h=ws.getRow(6);h.values=['SL NO','REG ID','NAME','SCHOOL','SUB DISTRICT','DISTRICT','MOBILE','EMAIL','GIFT COLLECTED','SIGNATURE'];h.height=24;
+    ws.columns=[{width:7},{width:15},{width:32},{width:34},{width:22},{width:20},{width:22},{width:14},{width:30},{width:22},{width:24}];
+    hdr(ws,11,label+'   ·   TOTAL: '+list.length);
+    const h=ws.getRow(6);h.values=['SL NO','REG ID','NAME','SCHOOL','SUB DISTRICT','DISTRICT','ATTEND DAY','MOBILE','EMAIL','GIFT COLLECTED','SIGNATURE'];h.height=24;
     h.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF7B1FA2'}};c.alignment={horizontal:'center',vertical:'middle'};c.border=B});
-    list.forEach((r,i)=>{const row=ws.getRow(7+i);row.values=[i+1,r.regNo,r.name,r.school||'',r.sub,r.district,r.mobile,r.email,r.gift?'✓ '+r.gift:'',''];row.height=28;
-      row.eachCell({includeEmpty:true},(c,col)=>{c.border=B;c.alignment={vertical:'middle',horizontal:col===1?'center':'left',wrapText:col===3||col===4};if(i%2)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF8F4FC'}};if(col===3)c.font={bold:true};if(col===9&&r.gift)c.font={bold:true,color:{argb:'FF137A36'}}})});
+    list.forEach((r,i)=>{const row=ws.getRow(7+i);row.values=[i+1,r.regNo,r.name,r.school||'',r.sub,r.district,{'10':'10/01 SUN','11':'11/01 MON','10,11':'10 & 11 (BOTH)'}[String(r.days||'').replace(/\s/g,'')]||'',r.mobile,r.email,r.gift?'✓ '+r.gift:'',''];row.height=28;
+      row.eachCell({includeEmpty:true},(c,col)=>{c.border=B;c.alignment={vertical:'middle',horizontal:col===1?'center':'left',wrapText:col===3||col===4};if(i%2)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF8F4FC'}};if(col===3)c.font={bold:true};if(col===10&&r.gift)c.font={bold:true,color:{argb:'FF137A36'}}})});
     ws.headerFooter.oddFooter='&L KATF 69th State Conference — '+label.replace(/&/g,'and')+'&R Page &P of &N';
   };
   if(G.out.length>1){
