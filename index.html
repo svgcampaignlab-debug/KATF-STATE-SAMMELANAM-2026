@@ -1036,6 +1036,25 @@ html.adlock,html.adlock body{overflow:hidden}
 .adx.on .adring circle{animation:adring var(--ad,5s) linear forwards}
 @keyframes adring{to{stroke-dashoffset:100.5}}
 
+/* ---- dashboard: mail stats ---- */
+.stats{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1180px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button.stat{font:inherit;text-align:left;border:1px solid var(--line,#eee);cursor:pointer}
+.clk{cursor:pointer;transition:transform .15s,box-shadow .15s}.clk:hover{transform:translateY(-2px)}
+.lettercard{margin-top:14px;padding:16px 20px}
+.lch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.lch h3{margin:0;font-size:19px}
+.lbadge{font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px}
+.lbadge.wait{background:#efe8fb;color:#5a2a9a}.lbadge.run{background:#fff6d6;color:#7a5a00}.lbadge.done{background:#e6f7ec;color:#137a36}
+.lstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.ls{--c:#21a149;font:inherit;text-align:left;background:color-mix(in srgb,var(--c) 8%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,transparent);border-radius:14px;padding:10px 14px}
+.ls b{display:block;font-family:var(--en);font-weight:900;font-size:28px;line-height:1.1;color:var(--c)}.ls span{font-weight:700;color:var(--muted);font-size:13.5px}
+.lprog{height:8px;border-radius:99px;background:#eee;margin-top:12px;overflow:hidden}.lprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#21a149,#7bd389);transition:width .8s}
+.lnote{display:block;color:var(--muted);font-weight:600;margin-top:8px;line-height:1.5}
+.issuecard{margin-top:14px;padding:16px 20px}
+.issuecard .ih{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.issuecard h3{margin:0;font-size:18px}.ihb{display:flex;gap:8px}
+.issuecard .tbl{margin-top:10px}
+
 </style>
 </head>
 <body>
@@ -1396,8 +1415,24 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
           <div class="card stat" style="--c:#6a1b9a"><b id="stTot">0</b><span>ആകെ രജിസ്ട്രേഷൻ</span></div>
           <div class="card stat" style="--c:#21a149"><b id="stChk">0</b><span>ID കാർഡ് നൽകിയത്</span></div>
           <div class="card stat" style="--c:#d6338a"><b id="stGift">0</b><span>ഗിഫ്റ്റ് നൽകിയത്</span></div>
-          <div class="card stat" style="--c:#f08c2e"><b id="stMail">0</b><span>ഇമെയിൽ അയച്ചത്</span></div>
-          <div class="card stat" style="--c:#e3141f"><b id="stQ">0</b><span>ഇമെയിൽ ക്യൂവിൽ <small id="stQuota"></small></span></div>
+          <button type="button" class="card stat clk" style="--c:#f08c2e" data-k="tsent"><b id="stMail">0</b><span>QR മെയിൽ അയച്ചത്</span></button>
+          <button type="button" class="card stat clk" style="--c:#c99700" data-k="tq"><b id="stQ">0</b><span>QR മെയിൽ ക്യൂവിൽ <small id="stQuota"></small></span></button>
+          <button type="button" class="card stat clk" style="--c:#e3141f" data-k="tfail"><b id="stFail">0</b><span>QR മെയിൽ അയയ്ക്കാനായില്ല</span></button>
+        </div>
+        <div class="card lettercard">
+          <div class="lch"><h3>✉ ക്ഷണക്കത്ത് ഇമെയിൽ</h3><span class="lbadge" id="letBadge"></span></div>
+          <div class="lstats">
+            <button type="button" class="ls clk" style="--c:#21a149" data-k="lsent"><b id="lSent">0</b><span>അയച്ചത്</span></button>
+            <button type="button" class="ls clk" style="--c:#c99700" data-k="lq"><b id="lQ">0</b><span>ക്യൂവിൽ (അയയ്ക്കാനുള്ളത്)</span></button>
+            <button type="button" class="ls clk" style="--c:#e3141f" data-k="lfail"><b id="lFail">0</b><span>അയയ്ക്കാനായില്ല</span></button>
+          </div>
+          <div class="lprog"><i id="lBar"></i></div>
+          <small class="lnote" id="letNote"></small>
+        </div>
+        <div class="card issuecard" id="issueCard" hidden>
+          <div class="ih"><h3 id="issueT"></h3><div class="ihb"><button type="button" class="btn sm" id="issueRetry">↻ വീണ്ടും അയയ്ക്കാൻ ക്യൂവിലാക്കുക</button><button type="button" class="btn ghost sm" id="issueClose">✕</button></div></div>
+          <small class="lnote" id="issueNote"></small>
+          <div class="tbl" style="max-height:380px"><table><thead><tr><th>#</th><th>REG ID</th><th>NAME</th><th>DISTRICT</th><th>MOBILE</th><th>EMAIL</th><th>STATUS</th></tr></thead><tbody id="issueRows"></tbody></table></div>
         </div>
         <div class="card switchcard" id="swCard">
           <div class="st"><b id="swT">രജിസ്ട്രേഷൻ തുറന്നിരിക്കുന്നു</b><small id="swS">ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യാം</small></div>
@@ -1495,7 +1530,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
           <button class="btn pri xl" type="button" id="rXls">📊 Excel</button>
         </div>
         <div class="rsum"><b id="rCount">0 പേർ</b><input class="search" id="rSearch" type="search" placeholder="പേര് / Reg ID / മൊബൈൽ തിരയുക"></div>
-        <div class="card tbl"><table><thead><tr><th>#</th><th>REG ID</th><th>NAME</th><th>SCHOOL</th><th>SUB DISTRICT</th><th>DISTRICT</th><th>MOBILE</th><th>EMAIL</th><th>MAIL</th><th>ID CARD</th><th>GIFT</th></tr></thead><tbody id="rRows"></tbody></table></div>
+        <div class="card tbl"><table><thead><tr><th>#</th><th>REG ID</th><th>NAME</th><th>SCHOOL</th><th>SUB DISTRICT</th><th>DISTRICT</th><th>MOBILE</th><th>EMAIL</th><th>QR MAIL</th><th>ക്ഷണക്കത്ത്</th><th>ID CARD</th><th>GIFT</th></tr></thead><tbody id="rRows"></tbody></table></div>
         <p class="hint" id="rMore" style="color:var(--muted);font-weight:600;margin:8px 4px"></p>
       </div>
 
@@ -1763,6 +1798,7 @@ const API={
   },
   async resend(mobile){if(!this.ok){await sleep(500);return {ok:true,status:'DEMO — not sent'}}return this.get({action:'resend',mobile})},
   async list(){if(!this.ok)return {ok:true,open:LS.get('katf_demo_open',true),rows:this.demoRows(),driveOk:true,mailQuota:100};return this.get({action:'list',key:this.key()},60000)},
+  async requeue(kind){if(!this.ok){await sleep(300);return {ok:true,n:0}}return this.get({action:'requeue',kind,key:this.key()})},
   async setStatus(open){if(!this.ok){LS.set('katf_demo_open',open);await sleep(300);return {ok:true,open}}return this.get({action:'setStatus',open:open?'1':'0',key:this.key()})},
   demoFind(id){id=String(id).toUpperCase();const m=id.replace(/\D/g,'').slice(-10);return this.demoRows().find(x=>x.regNo===id||(m.length===10&&x.mobile===m))},
   async card(id){
@@ -2640,7 +2676,16 @@ async function loadRows(){
 function countUp(el,to){const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 function renderDash(){
   countUp($('stTot'),ROWS.length);countUp($('stChk'),ROWS.filter(r=>r.checkedIn).length);countUp($('stGift'),ROWS.filter(r=>r.gift).length);
-  countUp($('stMail'),ROWS.filter(r=>/^SENT/.test(r.emailStatus)).length);countUp($('stQ'),ROWS.filter(r=>/QUEUED|PENDING/.test(r.emailStatus)).length);
+  const tk=ROWS.map(r=>mailKind(r.emailStatus,r.email)),lk=ROWS.map(r=>mailKind(r.invite,r.email));const c=(a,k)=>a.filter(x=>x===k).length;
+  countUp($('stMail'),c(tk,'sent'));countUp($('stQ'),c(tk,'q'));countUp($('stFail'),c(tk,'fail'));
+  const ls=c(lk,'sent'),lq=c(lk,'q'),lf=c(lk,'fail');countUp($('lSent'),ls);countUp($('lQ'),lq);countUp($('lFail'),lf);
+  $('lBar').style.width=(ROWS.length?ls/ROWS.length*100:0)+'%';
+  const before=Date.now()<LETTER_START,days=Math.ceil((LETTER_START-Date.now())/864e5),eta=Math.ceil(lq/800);
+  $('letBadge').textContent=before?`ജനുവരി 5 മുതൽ · ${days} ദിവസം കൂടി`:lq?'അയച്ചുകൊണ്ടിരിക്കുന്നു':'എല്ലാവർക്കും അയച്ചു';
+  $('letBadge').className='lbadge '+(before?'wait':lq?'run':'done');
+  $('letNote').textContent=before?`2027 ജനുവരി 5 മുതൽ ${ROWS.length - ls - lf} പേർക്ക് ക്ഷണക്കത്ത് തനിയെ പോകും (ദിവസം ഏകദേശം 800 → ഏകദേശം ${Math.max(1,Math.ceil((ROWS.length-ls-lf)/800))} ദിവസം).`
+    :lq?`ബാക്കി ${lq} പേർ · ദിവസം ഏകദേശം 800 വീതം → ഏകദേശം ${eta} ദിവസം കൂടി.`:`${ls} പേർക്ക് ക്ഷണക്കത്ത് അയച്ചു.`;
+  if(!$('issueCard').hidden)showIssues(ISSUE);
   const cnt=DIST_KEYS.map(d=>[d,ROWS.filter(r=>r.district===d).length]),max=Math.max(1,...cnt.map(c=>c[1]));
   $('dBars').innerHTML=cnt.map(([d,n])=>`<button class="dbar" data-d="${d}"><span>${d}</span><span class="b"><i data-w="${n/max*100}"></i></span><b>${n}</b></button>`).join('');
   requestAnimationFrame(()=>$('dBars').querySelectorAll('.b i').forEach(i=>i.style.width=i.dataset.w+'%'));
@@ -2656,12 +2701,32 @@ $('rDist').innerHTML='<option value="ALL">എല്ലാ ജില്ലകള�
 function fillRSub(){const d=$('rDist').value,s=$('rSub');s.innerHTML='<option value="ALL">എല്ലാ ഉപജില്ലകളും (ALL)</option>'+(d==='ALL'?'':[...DISTRICTS[d]].sort().map(x=>`<option value="${x}">${x}</option>`).join(''));s.disabled=d==='ALL';renderReport()}
 fillRSub();$('rDist').addEventListener('change',fillRSub);$('rSub').addEventListener('change',renderReport);$('rSearch').addEventListener('input',renderReport);
 function selRows(){const d=$('rDist').value,s=$('rSub').value;return ROWS.filter(r=>(d==='ALL'||r.district===d)&&(s==='ALL'||r.sub===s)).sort(byPlace)}
-function mailChip(s){s=String(s||'');return /^SENT/.test(s)?'<span class="chipok">SENT</span>':/QUEUED|PENDING/.test(s)?'<span class="chipq">QUEUED</span>':s?'<span class="chipf">'+esc(s.slice(0,14))+'</span>':''}
+const LETTER_START=Date.parse('2027-01-05T00:00:00+05:30');
+const okMail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||'').trim());
+/** sent | q | fail — എല്ലാവരും ഏതെങ്കിലും ഒന്നിൽ പെടും, അതുകൊണ്ട് എണ്ണം ആകെയുമായി ഒത്തുവരും */
+function mailKind(s,email){s=String(s||'').trim();if(/^SENT/i.test(s))return 'sent';if(!okMail(email))return 'fail';if(!s||/^(QUEUED|PENDING|SENDING)/i.test(s))return 'q';return 'fail'}
+function mailReason(s,email){s=String(s||'').trim();if(/^SENT/i.test(s))return s;if(!okMail(email))return email?'ഇമെയിൽ വിലാസം തെറ്റാണ്':'ഇമെയിൽ ഇല്ല';if(!s)return 'ക്യൂവിൽ';if(/^SENDING/i.test(s))return 'അയച്ചുകൊണ്ടിരിക്കുന്നു';return s}
+function mailChip(s,email){const k=mailKind(s,email);return k==='sent'?'<span class="chipok">SENT</span>':k==='q'?'<span class="chipq">QUEUED</span>':'<span class="chipf" title="'+esc(mailReason(s,email))+'">'+esc(mailReason(s,email).slice(0,18))+'</span>'}
+/* ---------- dashboard: മെയിൽ ലിസ്റ്റ് ---------- */
+let ISSUE='';
+const ISSUE_T={tsent:'QR മെയിൽ അയച്ചവർ',tq:'QR മെയിൽ ക്യൂവിലുള്ളവർ',tfail:'QR മെയിൽ അയയ്ക്കാനാകാത്തവർ',lsent:'ക്ഷണക്കത്ത് അയച്ചവർ',lq:'ക്ഷണക്കത്ത് ക്യൂവിലുള്ളവർ',lfail:'ക്ഷണക്കത്ത് അയയ്ക്കാനാകാത്തവർ'};
+function showIssues(k){ISSUE=k;const letter=k[0]==='l',want={sent:'sent',q:'q',fail:'fail'}[k.slice(1)];
+  const f=r=>letter?r.invite:r.emailStatus,list=ROWS.filter(r=>mailKind(f(r),r.email)===want);
+  $('issueT').textContent=ISSUE_T[k]+' ('+list.length+')';
+  const fixable=list.filter(r=>okMail(r.email)&&/^FAILED/i.test(f(r))).length;
+  $('issueRetry').hidden=!(want==='fail'&&fixable);$('issueRetry').dataset.kind=letter?'letter':'ticket';
+  $('issueNote').textContent=want==='fail'?'ഇമെയിൽ വിലാസം തെറ്റായവരുടേത് Google Sheet-ലെ EMAIL കോളത്തിൽ തിരുത്തി, STATUS കോളം ഒഴിച്ചിട്ടാൽ തനിയെ വീണ്ടും പോകും.'+(fixable?` മറ്റു പിശകുകളുള്ള ${fixable} പേരെ താഴെയുള്ള ബട്ടൺ വഴി വീണ്ടും ക്യൂവിലാക്കാം.`:'')
+    :want==='q'&&letter&&Date.now()<LETTER_START?'2027 ജനുവരി 5 മുതൽ ഇവർക്ക് തനിയെ പോകും.':'';
+  $('issueRows').innerHTML=list.slice(0,1500).map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td>${esc(r.district)}</td><td>${esc(r.mobile)}</td><td>${esc(r.email)}</td><td>${want==='fail'?'':mailChip(f(r),r.email)} <small style="color:var(--muted)">${want==='sent'?esc(String(f(r)).replace(/^SENT\s*/,'')):want==='fail'?esc(mailReason(f(r),r.email)):''}</small></td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--muted)">ഒന്നുമില്ല</td></tr>';
+  $('issueCard').hidden=false}
+document.querySelectorAll('#p-dash .clk').forEach(b=>b.addEventListener('click',()=>{showIssues(b.dataset.k);$('issueCard').scrollIntoView({behavior:'smooth',block:'start'})}));
+$('issueClose').addEventListener('click',()=>{$('issueCard').hidden=true;ISSUE=''});
+$('issueRetry').addEventListener('click',async()=>{const b=$('issueRetry');b.disabled=true;try{const r=await API.requeue(b.dataset.kind);if(!r.ok)throw new Error(r.error);toast('✓ '+r.n+' പേരെ വീണ്ടും ക്യൂവിലാക്കി — 10 മിനിറ്റിനകം അയച്ചുതുടങ്ങും');loadRows()}catch(e){toast('സാധിച്ചില്ല: '+e.message,true)}finally{b.disabled=false}});
 function renderReport(){
   const q=$('rSearch').value.trim().toUpperCase(),all=selRows(),list=q?all.filter(r=>[r.name,r.regNo,r.mobile,r.email,r.school].join(' ').toUpperCase().includes(q)):all;
   $('rCount').textContent=`${all.length} പേർ`+(q?` · തിരച്ചിൽ: ${list.length}`:'');
   const show=list.slice(0,400);
-  $('rRows').innerHTML=show.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td>${esc(r.school||'')}</td><td>${esc(r.sub)}</td><td>${esc(r.district)}</td><td>${esc(r.mobile)}</td><td>${esc(r.email)}</td><td>${mailChip(r.emailStatus)}</td><td>${r.checkedIn?'<span class="chipok">✓ '+esc(r.checkedIn)+'</span>':''}</td><td>${r.gift?'<span class="chipok">🎁 '+esc(r.gift)+'</span>':''}</td></tr>`).join('')||'<tr><td colspan="11" style="text-align:center;color:var(--muted)">ഒന്നുമില്ല</td></tr>';
+  $('rRows').innerHTML=show.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td>${esc(r.school||'')}</td><td>${esc(r.sub)}</td><td>${esc(r.district)}</td><td>${esc(r.mobile)}</td><td>${esc(r.email)}</td><td>${mailChip(r.emailStatus,r.email)}</td><td>${mailChip(r.invite,r.email)}</td><td>${r.checkedIn?'<span class="chipok">✓ '+esc(r.checkedIn)+'</span>':''}</td><td>${r.gift?'<span class="chipok">🎁 '+esc(r.gift)+'</span>':''}</td></tr>`).join('')||'<tr><td colspan="12" style="text-align:center;color:var(--muted)">ഒന്നുമില്ല</td></tr>';
   $('rMore').textContent=list.length>400?`ആദ്യത്തെ 400 പേരെ മാത്രം കാണിക്കുന്നു — മുഴുവൻ ലിസ്റ്റിന് PDF / Excel ഡൗൺലോഡ് ചെയ്യുക.`:'';
 }
 const libCache={};
