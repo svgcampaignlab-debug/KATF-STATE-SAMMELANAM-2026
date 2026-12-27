@@ -1114,6 +1114,28 @@ button.stat{font:inherit;text-align:left;border:1px solid var(--line,#eee);curso
 .dayopts .dopt span{padding:18px 24px 10px}
 .dayopts .dopt span::before{top:6px;right:6px;width:14px;height:14px}
 
+/* ---- day reminder ---- */
+.remhead,.remmsg,.remauto{padding:16px 20px;margin-bottom:14px}
+.remtop h3{margin:0;font-size:19px}.remtop small{display:block;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
+.remmsg h4{margin:0 0 8px;font-size:16px}.remmsg h4 small{color:var(--muted);font-weight:600}
+.remmsg label{display:block;font-weight:700;font-size:14px;margin-top:8px}.remmsg label small{font-weight:700}
+.remmsg textarea{display:block;width:100%;margin-top:4px;border:1.5px solid #e2d6ef;border-radius:12px;padding:10px 12px;font:inherit;font-weight:600;font-size:14.5px;line-height:1.55;resize:vertical;background:#fff}
+.rmbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rmlink{color:var(--muted);font-weight:600;font-size:13px}.rmlink code{background:#f6f0fd;border-radius:6px;padding:2px 6px;word-break:break-all}
+.remauto .rma{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0}.remauto .rma+.rma{border-top:1px dashed #e6dcf2}
+.remauto b{font-size:16px}.remauto small{display:block;color:var(--muted);font-weight:600;line-height:1.45}
+.rmfil{display:grid;grid-template-columns:220px auto 1fr;gap:10px;align-items:center}
+@media(max-width:720px){.rmfil{grid-template-columns:1fr}}
+.rmchk{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;white-space:nowrap}.rmchk input{width:18px;height:18px;accent-color:#0f9d58}
+.rmcount{font-weight:800;color:#3a0d5c;margin-left:auto}
+.rmact{white-space:nowrap}
+.rmb{border:0;border-radius:9px;padding:6px 9px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;margin-right:4px}
+.rmb.sms{background:#e7f1ff;color:#0b57d0}.rmb.wa{background:#e3f8ea;color:#0f7a3a}.rmb.ok{background:#f2eefa;color:#5a2a9a}
+.rmb:hover{filter:brightness(.95)}
+.rmcard{padding:16px 20px;display:block}
+.rmfil .inp select{width:100%;padding:10px 12px;border:1.5px solid #e2d6ef;border-radius:12px;font:inherit;font-weight:700;background:#fff}
+.rmfil .search{width:100%}
+
 </style>
 </head>
 <body>
@@ -1470,6 +1492,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
         <button role="tab" data-t="scan" style="--c:#e3141f" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>QR സ്കാൻ · ID കാർഡ്</button>
         <button role="tab" data-t="gift" style="--c:#d6338a" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 3.5 7 8 12 8zM12 8s1.5-5 4-4.5S17 8 12 8z"/></svg>GIFT COLLECTED</button>
         <button role="tab" data-t="reports" style="--c:#21a149" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>റിപ്പോർട്ടുകൾ</button>
+        <button role="tab" data-t="remind" style="--c:#0f9d58" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>ദിവസം റിമൈൻഡർ</button>
         <button role="tab" data-t="design" style="--c:#f08c2e" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M13 10h5M13 14h4M6 16h5"/></svg>ID കാർഡ് ഡിസൈൻ</button>
         <button role="tab" data-t="content" style="--c:#0b8aa6" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9v6l5-3z"/></svg>റീൽസ് · ഗ്യാലറി · ബൈറ്റ്സ്</button>
         <button role="tab" data-t="settings" style="--c:#3a0d5c" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>ക്രമീകരണങ്ങൾ</button>
@@ -1608,6 +1631,42 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
       </div>
 
       <!-- design -->
+      <!-- reminder: ദിവസം രേഖപ്പെടുത്താത്തവർ -->
+      <div class="apanel" id="p-remind" hidden>
+        <div class="card remhead">
+          <div class="remtop"><div><h3>📩 പങ്കെടുക്കുന്ന ദിവസം രേഖപ്പെടുത്താത്തവർ</h3><small>ഇവർക്ക് SMS / WhatsApp / ഇമെയിൽ വഴി ദിവസം തിരുത്താനുള്ള ലിങ്ക് അയയ്ക്കാം. ലിങ്കിൽ അമർത്തിയാൽ അവരുടെ തിരുത്തൽ ഫോം നേരിട്ട് തുറക്കും.</small></div></div>
+          <div class="lstats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+            <div class="ls" style="--c:#e3141f"><b id="rmPend">0</b><span>ദിവസം രേഖപ്പെടുത്താത്തവർ</span></div>
+            <div class="ls" style="--c:#21a149"><b id="rmDone">0</b><span>രേഖപ്പെടുത്തിയവർ</span></div>
+            <div class="ls" style="--c:#0b8aa6"><b id="rmSms">0</b><span>SMS / WhatsApp അയച്ചവർ</span></div>
+            <div class="ls" style="--c:#f08c2e"><b id="rmMail">0</b><span>ഇമെയിൽ റിമൈൻഡർ അയച്ചവർ</span></div>
+          </div>
+        </div>
+
+        <div class="card remmsg">
+          <h4>✉ സന്ദേശം <small>({NAME}, {ID}, {LINK} എന്നിവ ഓരോരുത്തരുടേതുമായി തനിയെ മാറും)</small></h4>
+          <label>മലയാളം (WhatsApp / ഫോണിൽ നിന്നുള്ള SMS)<textarea id="rmTplMl" rows="5"></textarea></label>
+          <label>ചെറിയ ഇംഗ്ലീഷ് SMS (ഓട്ടോമാറ്റിക് SMS — 160 അക്ഷരത്തിനുള്ളിൽ, ഒരു SMS-ന്റെ വില) <small id="rmLen"></small><textarea id="rmTplEn" rows="3"></textarea></label>
+          <div class="rmbtns"><button type="button" class="btn ghost sm" id="rmTplReset">↺ സന്ദേശം പഴയപടിയാക്കുക</button><span class="rmlink">ലിങ്ക്: <code id="rmBase"></code></span></div>
+        </div>
+
+        <div class="card remauto">
+          <div class="rma"><div><b>🤖 ഓട്ടോമാറ്റിക് SMS</b><small id="rmSmsSt"></small></div><div class="rmbtns"><button type="button" class="btn pri sm" id="rmSmsGo" style="--c:#0b8aa6">▶ എല്ലാവർക്കും SMS അയച്ചുതുടങ്ങുക</button><button type="button" class="btn ghost sm" id="rmSmsStop" hidden>■ നിർത്തുക</button></div></div>
+          <div class="rma"><div><b>📧 ഇമെയിൽ റിമൈൻഡർ</b> <small>(സൗജന്യം · 8 അക്കൗണ്ടുകൾ വഴി · ക്ഷണക്കത്ത് തുടങ്ങും മുമ്പ് തീരും)</small><small id="rmMailSt"></small></div><div class="rmbtns"><button type="button" class="btn pri sm" id="rmMailGo" style="--c:#f08c2e">▶ ഇമെയിൽ റിമൈൻഡർ തുടങ്ങുക</button><button type="button" class="btn ghost sm" id="rmMailStop" hidden>■ നിർത്തുക</button></div></div>
+        </div>
+
+        <div class="card rmcard">
+          <div class="rmfil">
+            <div class="inp"><select id="rmDist"></select></div>
+            <label class="rmchk"><input type="checkbox" id="rmOnlyNew" checked> SMS/WhatsApp അയയ്ക്കാത്തവർ മാത്രം</label>
+            <input class="search" id="rmSearch" placeholder="പേര് / ID / മൊബൈൽ">
+          </div>
+          <div class="rmbtns" style="margin-top:10px"><button type="button" class="btn pri sm" id="rmCsv" style="--c:#21a149">⬇ Excel / CSV (Bulk SMS-ന്)</button><button type="button" class="btn ghost sm" id="rmCopy">📋 നമ്പറുകൾ കോപ്പി ചെയ്യുക</button><span class="rmcount" id="rmCount"></span></div>
+          <div class="tbl" style="max-height:560px;margin-top:10px"><table><thead><tr><th>#</th><th>REG ID</th><th>NAME</th><th>DISTRICT</th><th>MOBILE</th><th>അയച്ചത്</th><th>അയയ്ക്കുക</th></tr></thead><tbody id="rmRows"></tbody></table></div>
+          <small class="lnote">💬 SMS / 🟢 WhatsApp അമർത്തിയാൽ നിങ്ങളുടെ ഫോണിലെ ആപ്പ് സന്ദേശം തയ്യാറാക്കി തുറക്കും — Send അമർത്തിയാൽ മതി. ആ വരി "അയച്ചു" എന്ന് തനിയെ രേഖപ്പെടുത്തും (മറ്റ് വോളന്റിയർമാർക്കും കാണാം).</small>
+        </div>
+      </div>
+
       <div class="apanel" id="p-design" hidden>
         <div class="dwrap">
           <div class="card" style="padding:16px">
@@ -2060,6 +2119,8 @@ const PARENT={done:'register',search:'register',dp:'campaign',poster:'campaign'}
 let cur='';
 function hashId(){const h=(location.hash||'#home').slice(1);if(h==='campaign/dp')return 'dp';if(h==='campaign/poster')return 'poster';return PAGES[h]?h:'home'}
 function route(){
+  const em=(location.hash||'').match(/^#e=(\d{10})/);
+  if(em){window.__autoEdit=em[1];location.replace('#search');setTimeout(()=>{$('sMobile').value=em[1];($('searchForm').requestSubmit?$('searchForm').requestSubmit():$('sBtn').click())},150);return}
   let id=hashId();
   if(id==='done'&&!window.__lastReg){location.replace('#register');return}
   if(id!=='done')stopRedirect();
@@ -2342,6 +2403,7 @@ $('searchForm').addEventListener('submit',async e=>{
     out.innerHTML=(reg.days?'':`<div class="dayswarn">⚠ പങ്കെടുക്കുന്ന ദിവസം ഇതുവരെ തിരഞ്ഞെടുത്തിട്ടില്ല — താഴെയുള്ള <b>✎ രജിസ്ട്രേഷൻ തിരുത്തുക</b> അമർത്തി തിരഞ്ഞെടുക്കുക</div>`)+ticketHTML(reg)+`<div class="tacts"><button class="btn yel" type="button" id="sEdit">✎ രജിസ്ട്രേഷൻ തിരുത്തുക</button><button class="btn pri" type="button" id="sDl" style="--c:#6a1b9a">⬇ QR ടിക്കറ്റ് ഡൗൺലോഡ്</button><button class="btn ghost" type="button" id="sMail">✉ ഇമെയിൽ വീണ്ടും അയയ്ക്കുക${r.email?' ('+esc(r.email)+')':''}</button><button class="btn yel" type="button" id="sPoster">പോസ്റ്റർ തയ്യാറാക്കുക</button></div>`;
     paintQRs(out);
     $('sEdit').onclick=()=>openSelfEdit(reg,()=>($('searchForm').requestSubmit?$('searchForm').requestSubmit():$('sBtn').click()));
+    if(window.__autoEdit===m){window.__autoEdit='';setTimeout(()=>openSelfEdit(reg,()=>($('searchForm').requestSubmit?$('searchForm').requestSubmit():$('sBtn').click())),350)}
     $('sDl').onclick=()=>dlTicket(reg);
     $('sPoster').onclick=()=>{posterPrefill={name:reg.name,district:reg.district,key:'S'+reg.regNo};location.hash='#campaign/poster'};
     $('sMail').onclick=async ev=>{const bt=ev.currentTarget;bt.disabled=true;try{const x=await API.resend(m);if(x.ok){const [c]=mailMsg(x.status,x.email||r.email);toast(c==='f'?'ഇമെയിൽ അയയ്ക്കാനായില്ല':'✓ ഇമെയിൽ അയച്ചു',c==='f')}else toast(x.error==='wait'?'അൽപം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക (5 മിനിറ്റ്)':'അയയ്ക്കാനായില്ല',true)}catch(_){toast('സെർവറുമായി ബന്ധപ്പെടാനായില്ല',true)}finally{setTimeout(()=>bt.disabled=false,4000)}};
@@ -2848,15 +2910,15 @@ $('logoutBtn').addEventListener('click',()=>{SS.del('katf_admin');SS.del('katf_k
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('selfModal').hidden)closeSelf();if(!$('editModal').hidden)closeEdit();if(!$('crop').hidden)closeCrop();if(!$('loginModal').hidden)closeLogin();if(!$('lbox').hidden)closeLightbox();if(!$('reelV').hidden)closeReels();if(!$('vModal').hidden)closeVm();if(!$('addModal').hidden)closeAdd();if(!$('selCam').hidden)closeSelfie()});
 document.addEventListener('keydown',e=>{if($('lbox').hidden)return;if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
 function enterAdmin(){const a=isAdmin();$('adminBody').hidden=!a;$('adminLocked').hidden=a;$('logoutBtn').hidden=!a;$('refreshBtn').hidden=!a;if(!a){openLogin();return}if(!ROWS.length)loadRows();setTab(ATAB)}
-const PANELS=['dash','scan','gift','reports','design','content','settings'];
+const PANELS=['dash','scan','gift','reports','remind','design','content','settings'];
 function setTab(t){ATAB=t;document.querySelectorAll('.atabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));PANELS.forEach(k=>$('p-'+k).hidden=k!==t);
   if(t==='scan'||t==='gift'){const slot=$('p-'+t).querySelector('.scanslot');slot.appendChild($('scanBox'));$('optPrint').hidden=t!=='scan';$('optGift').hidden=t!=='gift';if(SMODE==='hw')hwSet(true)}else{stopCam();hwSet(false)}
-  if(t==='scan'||t==='design')ensureTemplate();if(t==='scan')renderPrinted();if(t==='reports')renderReport();if(t==='gift')renderGift();if(t==='content')renderCM();if(t==='settings')fillSettings()}
+  if(t==='scan'||t==='design')ensureTemplate();if(t==='scan')renderPrinted();if(t==='reports')renderReport();if(t==='remind')renderRemind();if(t==='gift')renderGift();if(t==='content')renderCM();if(t==='settings')fillSettings()}
 document.querySelectorAll('.atabs button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.t)));
 $('refreshBtn').addEventListener('click',()=>{loadRows();loadContent()});
 async function loadRows(){
   $('aload').hidden=false;
-  try{const r=await API.list();if(!r.ok){if(r.error==='auth'){SS.del('katf_admin');applyAdminUI();enterAdmin();toast('പാസ്‌വേഡ് സെർവറിൽ സ്ഥിരീകരിക്കാനായില്ല',true);return}throw new Error(r.error)}
+  try{const r=await API.list();if(r&&r.ok){SMSI=r.sms||null;DMAIL_ON=!!r.daysMail}if(!r.ok){if(r.error==='auth'){SS.del('katf_admin');applyAdminUI();enterAdmin();toast('പാസ്‌വേഡ് സെർവറിൽ സ്ഥിരീകരിക്കാനായില്ല',true);return}throw new Error(r.error)}
     ROWS=r.rows||[];applyStatus(r.open);setTimeout(renderPrinted,0);$('driveWarn').hidden=r.driveOk!==false;
     $('stQuota').textContent=r.mailQuota>=0?`(ഇന്ന് ബാക്കി: ${r.mailQuota})`:'';renderDash();renderReport();renderGift()}
   catch(e){toast('ഡാറ്റ ലഭിച്ചില്ല: '+e.message,true)}finally{$('aload').hidden=true}
@@ -2962,6 +3024,53 @@ $('edForm').addEventListener('submit',async e=>{e.preventDefault();if(!ED)return
     $('edSave').disabled=false;$('editModal').hidden=true;ED=null;renderDash();renderReport();renderGift();renderPrinted();
     toast('✓ '+(r.row?r.row.regNo:d.id)+' സേവ് ചെയ്തു'+(d.resend?' · QR മെയിൽ വീണ്ടും അയയ്ക്കും':''))}
   catch(err){$('edSave').disabled=false;bad('സേവ് ചെയ്യാനായില്ല: '+err.message)}});
+/* ---------- ദിവസം റിമൈൻഡർ ---------- */
+let SMSI=null,DMAIL_ON=false;
+const RM_ML='KATF 69-ആം സംസ്ഥാന സമ്മേളനം\nപ്രിയ {NAME}, താങ്കളുടെ രജിസ്ട്രേഷൻ ({ID}) പൂർത്തിയായിട്ടുണ്ട്. എന്നാൽ പങ്കെടുക്കുന്ന ദിവസം രേഖപ്പെടുത്തിയിട്ടില്ല. താഴെയുള്ള ലിങ്കിൽ ക്ലിക്ക് ചെയ്ത് ദിവസം രേഖപ്പെടുത്തണമെന്ന് അഭ്യർത്ഥിക്കുന്നു.\n{LINK}\n- KATF സംസ്ഥാന കമ്മിറ്റി';
+const RM_EN='KATF 69th State Conf: Reg {ID} done, but attending day not marked. Please mark it here: {LINK} -KATF State Committee';
+const rmBase=()=>location.origin+location.pathname;
+const rmLink=r=>rmBase()+'#e='+String(r.mobile).replace(/\D/g,'').slice(-10);
+const rmFill=(t,r)=>t.replace(/\{NAME\}/g,r.name).replace(/\{ID\}/g,r.regNo).replace(/\{LINK\}/g,rmLink(r));
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('rmTplMl').value=LS.get('katf_rm_ml',RM_ML);$('rmTplEn').value=LS.get('katf_rm_en',RM_EN);
+const rmLenUpd=()=>{const n=rmFill($('rmTplEn').value,{name:'X',regNo:'KATF69-0000',mobile:'9999999999'}).length;$('rmLen').textContent=`(${n} അക്ഷരം${n>160?' — 160-ൽ കൂടുതൽ: 2 SMS-ന്റെ വില':''})`;$('rmLen').style.color=n>160?'var(--red)':''};
+$('rmTplMl').addEventListener('input',()=>LS.set('katf_rm_ml',$('rmTplMl').value));
+$('rmTplEn').addEventListener('input',()=>{LS.set('katf_rm_en',$('rmTplEn').value);rmLenUpd()});
+$('rmTplReset').addEventListener('click',()=>{$('rmTplMl').value=RM_ML;$('rmTplEn').value=RM_EN;LS.set('katf_rm_ml',RM_ML);LS.set('katf_rm_en',RM_EN);rmLenUpd()});
+const noDays=r=>!String(r.days||'').trim();
+function rmList(){const d=$('rmDist').value,q=$('rmSearch').value.trim().toUpperCase(),only=$('rmOnlyNew').checked;
+  return ROWS.filter(r=>noDays(r)&&(d==='ALL'||r.district===d)&&(!only||!/SMS|WA/.test(r.rem||''))&&(!q||[r.name,r.regNo,r.mobile].join(' ').toUpperCase().includes(q)))}
+function renderRemind(){
+  if(!$('rmDist').options.length)$('rmDist').innerHTML='<option value="ALL">എല്ലാ ജില്ലകളും</option>'+DIST_KEYS.map(d=>`<option value="${d}">${d}</option>`).join('');
+  $('rmBase').textContent=rmBase()+'#e=<മൊബൈൽ>';rmLenUpd();
+  const pend=ROWS.filter(noDays);countUp($('rmPend'),pend.length);countUp($('rmDone'),ROWS.length-pend.length);
+  countUp($('rmSms'),pend.filter(r=>/SMS|WA/.test(r.rem||'')).length);countUp($('rmMail'),ROWS.filter(r=>/^SENT/.test(r.dmail||'')).length);
+  const s=SMSI||{};
+  $('rmSmsSt').textContent=!API.ok?' ഡെമോ മോഡ്':!s.provider?' സജ്ജമാക്കിയിട്ടില്ല — Code.gs-ലെ SMS_CONFIG പൂരിപ്പിക്കണം (താഴെയുള്ള SMS / WhatsApp ബട്ടണുകൾ ഇപ്പോഴും ഉപയോഗിക്കാം)'
+    :` ${s.provider==='fast2sms'?'Fast2SMS':'SMS Gateway (ഫോൺ)'} · ${s.on?'അയച്ചുകൊണ്ടിരിക്കുന്നു':'നിർത്തിയിരിക്കുന്നു'} · ഇന്ന് ${s.today||0}/${s.perDay} ${s.last?'· '+s.last:''}`;
+  $('rmSmsGo').disabled=!s.provider;$('rmSmsGo').hidden=!!s.on;$('rmSmsStop').hidden=!s.on;
+  $('rmMailSt').textContent=DMAIL_ON?' · ഓൺ — 10 മിനിറ്റ് ഇടവേളയിൽ അയച്ചുകൊണ്ടിരിക്കുന്നു':' · ഓഫ്';$('rmMailGo').hidden=DMAIL_ON;$('rmMailStop').hidden=!DMAIL_ON;
+  const list=rmList();$('rmCount').textContent=list.length+' പേർ';
+  $('rmRows').innerHTML=list.slice(0,1500).map((r,i)=>{const m=String(r.mobile).replace(/\D/g,'').slice(-10);return `<tr><td>${i+1}</td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td>${esc(r.district)}</td><td>${esc(m)}</td><td><small>${esc(r.rem||'')}</small></td>
+    <td class="rmact"><button type="button" class="rmb sms" data-rm="sms" data-id="${esc(r.regNo)}">💬 SMS</button><button type="button" class="rmb wa" data-rm="wa" data-id="${esc(r.regNo)}">WhatsApp</button><button type="button" class="rmb ok" data-rm="ok" data-id="${esc(r.regNo)}" title="അയച്ചു എന്ന് രേഖപ്പെടുത്തുക">✓</button></td></tr>`}).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--muted)">ഒന്നുമില്ല 🎉</td></tr>'}
+['rmDist','rmOnlyNew'].forEach(id=>$(id).addEventListener('change',renderRemind));$('rmSearch').addEventListener('input',renderRemind);
+async function rmMark(r,via){const st=(r.rem?r.rem+' · ':'')+via+' '+new Date().toLocaleString('en-IN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});r.rem=st;renderRemind();
+  try{if(API.ok){const x=await API.adm({action:'markRem',id:r.regNo,via});if(!x.ok)throw new Error(x.error)}else{const rows=API.demoRows(),i=rows.findIndex(z=>z.regNo===r.regNo);if(i>=0){rows[i].rem=st;LS.set('katf_demo_rows',rows)}}}catch(e){toast('രേഖപ്പെടുത്താനായില്ല: '+e.message,true)}}
+$('rmRows').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const r=ROWS.find(x=>x.regNo===b.dataset.id);if(!r)return;
+  const m=String(r.mobile).replace(/\D/g,'').slice(-10),txt=rmFill($('rmTplMl').value,r);
+  if(b.dataset.rm==='sms'){location.href='sms:+91'+m+(isIOS?'&':'?')+'body='+encodeURIComponent(txt);rmMark(r,'SMS')}
+  else if(b.dataset.rm==='wa'){window.open('https://wa.me/91'+m+'?text='+encodeURIComponent(txt),'_blank');rmMark(r,'WA')}
+  else rmMark(r,'SMS')});
+$('rmCsv').addEventListener('click',()=>{const list=rmList(),q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const csv='\ufeff'+['MOBILE,NAME,REG ID,DISTRICT,LINK,MESSAGE (MALAYALAM),MESSAGE (ENGLISH)'].concat(list.map(r=>[String(r.mobile).replace(/\D/g,'').slice(-10),r.name,r.regNo,r.district,rmLink(r),rmFill($('rmTplMl').value,r),rmFill($('rmTplEn').value,r)].map(q).join(','))).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='KATF69_day_not_marked_'+list.length+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)});
+$('rmCopy').addEventListener('click',async()=>{const t=rmList().map(r=>String(r.mobile).replace(/\D/g,'').slice(-10)).join(',');try{await navigator.clipboard.writeText(t);toast('✓ '+rmList().length+' നമ്പറുകൾ കോപ്പി ചെയ്തു')}catch(_){prompt('നമ്പറുകൾ:',t)}});
+$('rmSmsGo').addEventListener('click',async()=>{const n=ROWS.filter(r=>noDays(r)&&!/SMS/.test(r.rem||'')).length;
+  if(!confirm(n+' പേർക്ക് ഓട്ടോമാറ്റിക് SMS അയച്ചുതുടങ്ങട്ടെ?\n(ദിവസം '+((SMSI&&SMSI.perDay)||90)+' വീതം, 10 മിനിറ്റ് ഇടവേളയിൽ)'))return;
+  const b=$('rmSmsGo');b.disabled=true;try{const r=await API.adm({action:'remStart',base:rmBase(),msg:$('rmTplEn').value});if(!r.ok)throw new Error({noprovider:'SMS_CONFIG സജ്ജമാക്കിയിട്ടില്ല',base:'ലിങ്ക് ശരിയല്ല',msg:'സന്ദേശത്തിൽ {LINK} വേണം'}[r.error]||r.error);SMSI=r.sms;toast('✓ SMS തുടങ്ങി — ഇപ്പോൾ '+r.sent+' എണ്ണം അയച്ചു');loadRows()}catch(e){toast('സാധിച്ചില്ല: '+e.message,true)}finally{b.disabled=false;renderRemind()}});
+$('rmSmsStop').addEventListener('click',async()=>{try{const r=await API.adm({action:'remStop'});SMSI=r.sms;renderRemind();toast('SMS നിർത്തി')}catch(e){toast(e.message,true)}});
+async function rmMailSet(on){try{if(!API.ok){DMAIL_ON=on;renderRemind();return}const r=await API.adm({action:'mailRem',on,base:rmBase()});if(!r.ok)throw new Error(r.error);DMAIL_ON=!!r.on;renderRemind();toast(on?'✓ ഇമെയിൽ റിമൈൻഡർ തുടങ്ങി — 10 മിനിറ്റിനകം അയച്ചുതുടങ്ങും':'ഇമെയിൽ റിമൈൻഡർ നിർത്തി')}catch(e){toast('സാധിച്ചില്ല: '+e.message,true)}}
+$('rmMailGo').addEventListener('click',()=>rmMailSet(true));$('rmMailStop').addEventListener('click',()=>rmMailSet(false));
 const libCache={};
 const loadScript=src=>libCache[src]||(libCache[src]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{delete libCache[src];rej(new Error('ലൈബ്രറി ലോഡ് ആയില്ല (ഇന്റർനെറ്റ്?)'))};document.head.appendChild(s)}));
 const LIB={
