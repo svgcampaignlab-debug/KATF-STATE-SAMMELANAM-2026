@@ -1136,6 +1136,26 @@ button.stat{font:inherit;text-align:left;border:1px solid var(--line,#eee);curso
 .rmfil .inp select{width:100%;padding:10px 12px;border:1.5px solid #e2d6ef;border-radius:12px;font:inherit;font-weight:700;background:#fff}
 .rmfil .search{width:100%}
 
+/* ---- district secretary login & view ---- */
+.lgtabs{display:flex;gap:6px;background:#f2ecf9;border-radius:14px;padding:4px;margin:0 0 12px}
+.lgtabs button{flex:1;border:0;background:transparent;border-radius:11px;padding:9px 6px;font:inherit;font-weight:800;font-size:14px;color:#5a2a9a;cursor:pointer}
+.lgtabs button.on{background:#fff;color:#2b0a4a;box-shadow:0 2px 8px rgba(43,10,74,.12)}
+.dpass{position:relative;margin:4px 0 6px}
+.dpass input{width:100%;padding:14px 48px 14px 16px;border:2px solid #e2d6ef;border-radius:14px;font-family:var(--en);font-weight:800;font-size:22px;letter-spacing:3px;text-align:center;text-transform:uppercase;background:#fff;color:#2b0a4a}
+.dpass input:focus{outline:none;border-color:#7b1fa2;box-shadow:0 0 0 3px rgba(123,31,162,.15)}
+.dpass .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:20px;cursor:pointer;padding:6px}
+.dpass.shake{animation:shake .4s}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;margin-bottom:14px;background:linear-gradient(135deg,#2b0a4a,#7b1fa2);color:#fff}
+.dhead small{color:#f6d77e;font-weight:700}.dhead h3{margin:2px 0 0;font-family:var(--en);font-weight:900;font-size:24px;letter-spacing:1px;color:#fff}
+.dtot{text-align:right}.dtot b{display:block;font-family:var(--en);font-weight:900;font-size:34px;line-height:1;color:#ffd93b}.dtot span{font-weight:700;font-size:13px;color:#eadcf7}
+.dfil{grid-template-columns:1fr auto!important}
+.dsubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.dsb{border:1.5px solid #e6dcf2;background:#fff;border-radius:14px;padding:9px 12px;text-align:left;cursor:pointer;font:inherit}
+.dsb b{display:block;font-family:var(--en);font-weight:900;font-size:22px;color:#7b1fa2;line-height:1.1}.dsb span{font-weight:700;font-size:12.5px;color:#3a2a4a}
+.dsb.on{border-color:#7b1fa2;background:#f6effd;box-shadow:0 0 0 3px rgba(123,31,162,.12)}
+.dfil .inp .chev{left:auto!important;right:12px!important}
+.dfil .inp select{padding-left:14px!important;padding-right:38px!important}
+
 </style>
 </head>
 <body>
@@ -1727,6 +1747,16 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
         </form>
       </div>
     </div>
+    <div id="distBody" hidden>
+      <div class="card dhead"><div><small>ജില്ലാ ജനറൽ സെക്രട്ടറി</small><h3 id="dTitle"></h3></div><div class="dtot"><b id="dTotal">0</b><span>ആകെ രജിസ്ട്രേഷൻ</span></div></div>
+      <div class="card rfil dfil">
+        <div><label for="dSub">ഉപജില്ല</label><div class="inp"><select id="dSub"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+        <button class="btn pri pdf" type="button" id="dPdf">📄 PDF ഡൗൺലോഡ്</button>
+      </div>
+      <div class="dsubs" id="dSubs"></div>
+      <div class="rsum"><b id="dCount">0 പേർ</b><input class="search" id="dSearch" type="search" placeholder="പേര് / Reg ID / മൊബൈൽ തിരയുക"></div>
+      <div class="card tbl"><table><thead><tr><th>#</th><th>REG ID</th><th>NAME</th><th>SCHOOL</th><th>SUB DISTRICT</th><th>ദിവസം</th><th>MOBILE</th></tr></thead><tbody id="dRows"></tbody></table></div>
+    </div>
     <div class="empty" id="adminLocked">അഡ്മിൻ ഭാഗം കാണാൻ പാസ്‌വേഡ് നൽകുക.<br><br><button class="btn pri" id="openLogin" type="button" style="--c:#6a1b9a">🔐 ലോഗിൻ</button></div>
   </section>
   <div class="note" id="demoBar" hidden>⚙ ഡെമോ മോഡ്: Google Sheet ബന്ധിപ്പിച്ചിട്ടില്ല (SCRIPT_URL). രജിസ്ട്രേഷനുകളും മാറ്റങ്ങളും ഈ ഉപകരണത്തിൽ മാത്രം സൂക്ഷിക്കുന്നു.</div>
@@ -1756,8 +1786,10 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
 <div class="modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="lgT">
   <form class="mdl" id="loginForm">
     <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-    <h3 id="lgT">അഡ്മിൻ ലോഗിൻ</h3><p>6 അക്ക പാസ്‌വേഡ് നൽകുക</p>
-    <div class="pin" id="pin"><span></span><span></span><span></span><span></span><span></span><span></span><input id="pinIn" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="പാസ്‌വേഡ്"></div>
+    <div class="lgtabs" role="tablist"><button type="button" role="tab" data-lg="main" class="on" aria-selected="true">മെയിൻ അഡ്മിൻ</button><button type="button" role="tab" data-lg="dist" aria-selected="false">ജില്ലാ സെക്രട്ടറി</button></div>
+    <h3 id="lgT">അഡ്മിൻ ലോഗിൻ</h3><p id="lgP">6 അക്ക പാസ്‌വേഡ് നൽകുക</p>
+    <div class="dpass" id="lgDist" hidden><input id="dPass" type="password" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ഉദാ: TVM123" aria-label="ജില്ലാ പാസ്‌വേഡ്"><button type="button" class="eye" id="dEye" aria-label="പാസ്‌വേഡ് കാണിക്കുക">👁</button></div>
+    <div class="pin" id="pin" data-main><span></span><span></span><span></span><span></span><span></span><span></span><input id="pinIn" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="പാസ്‌വേഡ്"></div>
     <div class="pinerr" id="pinErr" role="alert"></div>
     <div class="acts"><button type="button" class="btn ghost" id="lgCancel">റദ്ദാക്കുക</button><button type="submit" class="btn pri" style="--c:#3a0d5c">പ്രവേശിക്കുക</button></div>
   </form>
@@ -1958,6 +1990,8 @@ const API={
   demoRows:()=>LS.get('katf_demo_rows',[]),
   async boot(){return this.ok?this.get({action:'boot'},30000):{ok:true,open:LS.get('katf_demo_open',true),settings:LS.get('katf_demo_settings',{}),...LS.get('katf_demo_content',{})}},
   async status(){return this.ok?this.get({action:'status'}):{ok:true,open:LS.get('katf_demo_open',true)}},
+  async dlogin(pw){if(!this.ok){await sleep(250);const d=DEMO_DPASS[String(pw).toUpperCase()];return d?{ok:true,district:d}:{ok:false,error:'auth'}}return this.get({action:'dlogin',dkey:pw})},
+  async dlist(){if(!this.ok){await sleep(200);const d=SS.get('katf_dist');return {ok:true,district:d,rows:this.demoRows().filter(r=>r.district===d).map(({regNo,name,school,district,sub,mobile,days,time})=>({regNo,name,school,district,sub,mobile,days,time}))}}return this.get({action:'dlist',dkey:SS.get('katf_dkey')||''},60000)},
   async login(pin){if(!this.ok){await sleep(250);return {ok:pin===LS.get('katf_demo_pin',ADMIN_PIN)}}return this.get({action:'login',key:pin})},
   async register(d){
     if(!this.ok){
@@ -2896,26 +2930,44 @@ function refreshBootCache(){if(API.ok){const c=LS.get('katf_boot',{});LS.set('ka
 /* ============================== ADMIN ============================== */
 let ROWS=[],ATAB='dash';
 const isAdmin=()=>SS.get('katf_admin')==='1';
+const isDist=()=>!isAdmin()&&!!SS.get('katf_dist')&&!!SS.get('katf_dkey');
+const DEMO_DPASS={TVM123:'THIRUVANANTHAPURAM',KLM123:'KOLLAM',PTA123:'PATHANAMTHITTA',ALP123:'ALAPPUZHA',KTM123:'KOTTAYAM',IDK123:'IDUKKI',EKM123:'ERNAKULAM',TSR123:'THRISSUR',PKD123:'PALAKKAD',MLP123:'MALAPPURAM',KKD123:'KOZHIKODE',WYD123:'WAYANAD',KNR123:'KANNUR',KSD123:'KASARAGOD'};
+let LGM='main';
+function setLgMode(m){LGM=m;document.querySelectorAll('.lgtabs button').forEach(b=>{const on=b.dataset.lg===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))});
+  $('pin').hidden=m!=='main';$('lgDist').hidden=m!=='dist';$('lgT').textContent=m==='main'?'അഡ്മിൻ ലോഗിൻ':'ജില്ലാ സെക്രട്ടറി ലോഗിൻ';
+  $('lgP').textContent=m==='main'?'6 അക്ക പാസ്‌വേഡ് നൽകുക':'ജില്ലയ്ക്ക് നൽകിയ പാസ്‌വേഡ് നൽകുക';$('pinErr').textContent='';
+  setTimeout(()=>(m==='main'?$('pinIn'):$('dPass')).focus(),60)}
+document.querySelectorAll('.lgtabs button').forEach(b=>b.addEventListener('click',()=>setLgMode(b.dataset.lg)));
+$('dEye').addEventListener('click',()=>{const i=$('dPass');i.type=i.type==='password'?'text':'password'});
+$('dPass').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');$('pinErr').textContent=''});
 function applyAdminUI(){const a=isAdmin();$$('[data-admin]').forEach(el=>el.hidden=!a);renderAllContent()}
-function openLogin(){$('loginModal').hidden=false;$('pinIn').value='';paintPin();$('pinErr').textContent='';setTimeout(()=>$('pinIn').focus(),60)}
+function openLogin(){$('loginModal').hidden=false;$('pinIn').value='';$('dPass').value='';paintPin();setLgMode(LGM)}
 function closeLogin(){$('loginModal').hidden=true}
 function paintPin(){const v=$('pinIn').value;document.querySelectorAll('#pin span').forEach((s,i)=>{s.textContent=v[i]?'●':'';s.classList.toggle('f',!!v[i]);s.classList.toggle('cur',i===v.length)})}
 $('pinIn').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);paintPin();$('pinErr').textContent='';if(e.target.value.length===6)($('loginForm').requestSubmit?$('loginForm').requestSubmit():$('loginForm').dispatchEvent(new Event('submit',{cancelable:true})))});
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const pin=$('pinIn').value;if(pin.length!==6)return;$('pinErr').textContent='';
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();
+  if(LGM==='dist'){const pw=$('dPass').value.trim();if(pw.length<3){$('pinErr').textContent='പാസ്‌വേഡ് നൽകുക';return}$('pinErr').textContent='';
+    let r=null;try{r=await API.dlogin(pw)}catch(_){$('pinErr').textContent='സെർവറുമായി ബന്ധപ്പെടാനായില്ല';return}
+    if(r&&r.ok&&r.district){SS.del('katf_admin');SS.del('katf_key');SS.set('katf_dist',r.district);SS.set('katf_dkey',pw);closeLogin();toast('സ്വാഗതം — '+r.district);applyAdminUI();DROWS=[];if(cur==='admin')enterAdmin();else location.hash='#admin'}
+    else{$('pinErr').textContent='പാസ്‌വേഡ് തെറ്റാണ്';$('dPass').value='';const p=$('lgDist');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')}
+    return}
+  const pin=$('pinIn').value;if(pin.length!==6)return;$('pinErr').textContent='';
   let ok=false;try{const r=await API.login(pin);ok=!!(r&&r.ok)}catch(_){$('pinErr').textContent='സെർവറുമായി ബന്ധപ്പെടാനായില്ല';return}
-  if(ok){SS.set('katf_admin','1');SS.set('katf_key',pin);closeLogin();toast('സ്വാഗതം, അഡ്മിൻ!');applyAdminUI();if(cur==='admin')enterAdmin()}
+  if(ok){SS.del('katf_dist');SS.del('katf_dkey');SS.set('katf_admin','1');SS.set('katf_key',pin);closeLogin();toast('സ്വാഗതം, അഡ്മിൻ!');applyAdminUI();if(cur==='admin')enterAdmin()}
   else{$('pinErr').textContent='പാസ്‌വേഡ് തെറ്റാണ്';const p=$('pin');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');$('pinIn').value='';setTimeout(paintPin,50)}});
-$('lgCancel').addEventListener('click',()=>{closeLogin();if(cur==='admin'&&!isAdmin())location.hash='#home'});$('openLogin').addEventListener('click',openLogin);
-$('logoutBtn').addEventListener('click',()=>{SS.del('katf_admin');SS.del('katf_key');stopCam();hwSet(false);applyAdminUI();enterAdmin();toast('ലോഗ് ഔട്ട് ചെയ്തു')});
+$('lgCancel').addEventListener('click',()=>{closeLogin();if(cur==='admin'&&!isAdmin()&&!isDist())location.hash='#home'});$('openLogin').addEventListener('click',openLogin);
+$('logoutBtn').addEventListener('click',()=>{SS.del('katf_admin');SS.del('katf_key');SS.del('katf_dist');SS.del('katf_dkey');DROWS=[];stopCam();hwSet(false);applyAdminUI();enterAdmin();toast('ലോഗ് ഔട്ട് ചെയ്തു')});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('selfModal').hidden)closeSelf();if(!$('editModal').hidden)closeEdit();if(!$('crop').hidden)closeCrop();if(!$('loginModal').hidden)closeLogin();if(!$('lbox').hidden)closeLightbox();if(!$('reelV').hidden)closeReels();if(!$('vModal').hidden)closeVm();if(!$('addModal').hidden)closeAdd();if(!$('selCam').hidden)closeSelfie()});
 document.addEventListener('keydown',e=>{if($('lbox').hidden)return;if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
-function enterAdmin(){const a=isAdmin();$('adminBody').hidden=!a;$('adminLocked').hidden=a;$('logoutBtn').hidden=!a;$('refreshBtn').hidden=!a;if(!a){openLogin();return}if(!ROWS.length)loadRows();setTab(ATAB)}
+function enterAdmin(){const a=isAdmin(),dd=isDist();$('adminBody').hidden=!a;$('distBody').hidden=!dd;$('adminLocked').hidden=a||dd;$('logoutBtn').hidden=!(a||dd);$('refreshBtn').hidden=!(a||dd);$('sheetLink').hidden=!a;
+  if(dd){stopCam();hwSet(false);loadDist();return}
+  if(!a){openLogin();return}if(!ROWS.length)loadRows();setTab(ATAB)}
 const PANELS=['dash','scan','gift','reports','remind','design','content','settings'];
 function setTab(t){ATAB=t;document.querySelectorAll('.atabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));PANELS.forEach(k=>$('p-'+k).hidden=k!==t);
   if(t==='scan'||t==='gift'){const slot=$('p-'+t).querySelector('.scanslot');slot.appendChild($('scanBox'));$('optPrint').hidden=t!=='scan';$('optGift').hidden=t!=='gift';if(SMODE==='hw')hwSet(true)}else{stopCam();hwSet(false)}
   if(t==='scan'||t==='design')ensureTemplate();if(t==='scan')renderPrinted();if(t==='reports')renderReport();if(t==='remind')renderRemind();if(t==='gift')renderGift();if(t==='content')renderCM();if(t==='settings')fillSettings()}
 document.querySelectorAll('.atabs button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.t)));
-$('refreshBtn').addEventListener('click',()=>{loadRows();loadContent()});
+$('refreshBtn').addEventListener('click',()=>{if(isDist()){loadDist();return}loadRows();loadContent()});
 async function loadRows(){
   $('aload').hidden=false;
   try{const r=await API.list();if(r&&r.ok){SMSI=r.sms||null;DMAIL_ON=!!r.daysMail}if(!r.ok){if(r.error==='auth'){SS.del('katf_admin');applyAdminUI();enterAdmin();toast('പാസ്‌വേഡ് സെർവറിൽ സ്ഥിരീകരിക്കാനായില്ല',true);return}throw new Error(r.error)}
@@ -3071,6 +3123,26 @@ $('rmSmsGo').addEventListener('click',async()=>{const n=ROWS.filter(r=>noDays(r)
 $('rmSmsStop').addEventListener('click',async()=>{try{const r=await API.adm({action:'remStop'});SMSI=r.sms;renderRemind();toast('SMS നിർത്തി')}catch(e){toast(e.message,true)}});
 async function rmMailSet(on){try{if(!API.ok){DMAIL_ON=on;renderRemind();return}const r=await API.adm({action:'mailRem',on,base:rmBase()});if(!r.ok)throw new Error(r.error);DMAIL_ON=!!r.on;renderRemind();toast(on?'✓ ഇമെയിൽ റിമൈൻഡർ തുടങ്ങി — 10 മിനിറ്റിനകം അയച്ചുതുടങ്ങും':'ഇമെയിൽ റിമൈൻഡർ നിർത്തി')}catch(e){toast('സാധിച്ചില്ല: '+e.message,true)}}
 $('rmMailGo').addEventListener('click',()=>rmMailSet(true));$('rmMailStop').addEventListener('click',()=>rmMailSet(false));
+/* ---------- ജില്ലാ സെക്രട്ടറി വ്യൂ (സ്വന്തം ജില്ല മാത്രം) ---------- */
+let DROWS=[];
+async function loadDist(){const d=SS.get('katf_dist');$('dTitle').textContent=d||'';
+  if(!$('dSub').dataset.d||$('dSub').dataset.d!==d){$('dSub').dataset.d=d;$('dSub').innerHTML='<option value="ALL">എല്ലാ ഉപജില്ലകളും</option>'+[...(DISTRICTS[d]||[])].sort().map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}
+  $('aload').hidden=false;
+  try{const r=await API.dlist();if(!r||!r.ok){if(r&&r.error==='auth'){SS.del('katf_dist');SS.del('katf_dkey');enterAdmin();toast('പാസ്‌വേഡ് സ്ഥിരീകരിക്കാനായില്ല — വീണ്ടും ലോഗിൻ ചെയ്യുക',true);return}throw new Error(r&&r.error)}
+    DROWS=(r.rows||[]).filter(x=>x.district===d);renderDist()}
+  catch(e){toast('ലിസ്റ്റ് ലോഡ് ചെയ്യാനായില്ല: '+(e.message==='UNREACHABLE'?'ഇന്റർനെറ്റ് പരിശോധിക്കുക':e.message),true)}finally{$('aload').hidden=true}}
+function dSel(){const s=$('dSub').value,q=$('dSearch').value.trim().toUpperCase();return DROWS.filter(r=>(s==='ALL'||r.sub===s)&&(!q||[r.name,r.regNo,r.mobile,r.school].join(' ').toUpperCase().includes(q)))}
+function renderDist(){const d=SS.get('katf_dist'),s=$('dSub').value,list=dSel();
+  countUp($('dTotal'),DROWS.length);$('dCount').textContent=list.length+' പേർ'+(s!=='ALL'?' · '+s:'');
+  const subs=[...(DISTRICTS[d]||[])].sort().map(k=>[k,DROWS.filter(r=>r.sub===k).length]);
+  $('dSubs').innerHTML=subs.map(([k,n])=>`<button type="button" class="dsb${s===k?' on':''}" data-sub="${esc(k)}"><b>${n}</b><span>${esc(k)}</span></button>`).join('');
+  $('dRows').innerHTML=list.slice(0,2000).map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td>${esc(r.school||'')}</td><td>${esc(r.sub)}</td><td style="white-space:nowrap">${esc(daysTxt(r.days))}</td><td>${esc(r.mobile)}</td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--muted)">ഒന്നുമില്ല</td></tr>'}
+$('dSub').addEventListener('change',renderDist);$('dSearch').addEventListener('input',renderDist);
+$('dSubs').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;$('dSub').value=$('dSub').value===b.dataset.sub?'ALL':b.dataset.sub;renderDist()});
+$('dPdf').addEventListener('click',async()=>{const b=$('dPdf'),old=b.innerHTML;const d=SS.get('katf_dist'),s=$('dSub').value;
+  const list=DROWS.filter(r=>s==='ALL'||r.sub===s);if(!list.length){toast('ഈ തിരഞ്ഞെടുപ്പിൽ രജിസ്ട്രേഷനുകൾ ഇല്ല',true);return}
+  const out=s==='ALL'?[...(DISTRICTS[d]||[])].sort().map(k=>({label:`DISTRICT: ${d}   |   SUB DISTRICT: ${k}`,short:k,list:list.filter(r=>r.sub===k)})).filter(g=>g.list.length):[{label:`DISTRICT: ${d}   |   SUB DISTRICT: ${s}`,short:s,list}];
+  b.disabled=true;b.innerHTML='<span class="spin w"></span>';try{await exportPdf({d,s,list,out})}catch(e){toast('ഡൗൺലോഡ് പരാജയപ്പെട്ടു: '+e.message,true)}finally{b.disabled=false;b.innerHTML=old}});
 const libCache={};
 const loadScript=src=>libCache[src]||(libCache[src]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{delete libCache[src];rej(new Error('ലൈബ്രറി ലോഡ് ആയില്ല (ഇന്റർനെറ്റ്?)'))};document.head.appendChild(s)}));
 const LIB={
