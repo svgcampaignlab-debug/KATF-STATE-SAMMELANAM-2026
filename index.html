@@ -1156,6 +1156,23 @@ button.stat{font:inherit;text-align:left;border:1px solid var(--line,#eee);curso
 .dfil .inp .chev{left:auto!important;right:12px!important}
 .dfil .inp select{padding-left:14px!important;padding-right:38px!important}
 
+/* ---------- ID കാർഡ് ഫുൾ ---------- */
+.rfil.idf-fil{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.idf-fil .inp .chev{left:auto;right:12px}
+.idf-fil .inp select{padding-right:38px;font-size:15.5px}
+.idf-btns{display:flex;gap:10px}.idf-btns .btn{flex:1;white-space:nowrap}
+.idf-prog{padding:14px 16px;margin-top:14px}
+.idf-ph{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#ifOut>*{margin-top:14px;margin-bottom:0}
+.idf-files{padding:14px 16px}.idf-files ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.idf-files li{display:flex;gap:10px;align-items:center;justify-content:space-between;overflow-wrap:anywhere;font-family:var(--en);font-weight:700;font-size:14px}
+.idf-files li .btn{flex:none}
+.idf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.idf-card{padding:10px;display:flex;flex-direction:column;gap:8px}
+.idf-pic{aspect-ratio:1000/1222;display:grid;place-items:center;background:#f3eef8;border-radius:10px;overflow:hidden;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.idf-pic img{width:100%;height:100%;object-fit:contain;display:block}
+.idf-card .btn{width:100%}
+@media(max-width:560px){.rfil.idf-fil{grid-template-columns:1fr 1fr}.idf-btns{grid-column:1/-1}.idf-grid{grid-template-columns:1fr 1fr;gap:10px}}
 </style>
 </head>
 <body>
@@ -1513,6 +1530,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
         <button role="tab" data-t="gift" style="--c:#d6338a" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 3.5 7 8 12 8zM12 8s1.5-5 4-4.5S17 8 12 8z"/></svg>GIFT COLLECTED</button>
         <button role="tab" data-t="reports" style="--c:#21a149" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>റിപ്പോർട്ടുകൾ</button>
         <button role="tab" data-t="remind" style="--c:#0f9d58" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>ദിവസം റിമൈൻഡർ</button>
+        <button role="tab" data-t="idfull" style="--c:#8e24aa" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="15" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/><circle cx="8" cy="12.5" r="1.8"/><path d="M12 12h3M6 16.5h9"/></svg>ID കാർഡ് ഫുൾ</button>
         <button role="tab" data-t="design" style="--c:#f08c2e" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M13 10h5M13 14h4M6 16h5"/></svg>ID കാർഡ് ഡിസൈൻ</button>
         <button role="tab" data-t="content" style="--c:#0b8aa6" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9v6l5-3z"/></svg>റീൽസ് · ഗ്യാലറി · ബൈറ്റ്സ്</button>
         <button role="tab" data-t="settings" style="--c:#3a0d5c" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>ക്രമീകരണങ്ങൾ</button>
@@ -1685,6 +1703,27 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
           <div class="tbl" style="max-height:560px;margin-top:10px"><table><thead><tr><th>#</th><th>REG ID</th><th>NAME</th><th>DISTRICT</th><th>MOBILE</th><th>അയച്ചത്</th><th>അയയ്ക്കുക</th></tr></thead><tbody id="rmRows"></tbody></table></div>
           <small class="lnote">💬 SMS / 🟢 WhatsApp അമർത്തിയാൽ നിങ്ങളുടെ ഫോണിലെ ആപ്പ് സന്ദേശം തയ്യാറാക്കി തുറക്കും — Send അമർത്തിയാൽ മതി. ആ വരി "അയച്ചു" എന്ന് തനിയെ രേഖപ്പെടുത്തും (മറ്റ് വോളന്റിയർമാർക്കും കാണാം).</small>
         </div>
+      </div>
+
+      <!-- ID card full (bulk) -->
+      <div class="apanel" id="p-idfull" hidden>
+        <div class="card rfil idf-fil">
+          <div><label for="ifDist">ജില്ല</label><div class="inp"><select id="ifDist"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+          <div><label for="ifSub">ഉപജില്ല</label><div class="inp"><select id="ifSub"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+          <div><label for="ifSort">ക്രമം</label><div class="inp"><select id="ifSort"><option value="name">പേര് (A–Z)</option><option value="reg">ID നമ്പർ</option><option value="school">സ്കൂൾ</option></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+          <div><label for="ifSplit">ഫയൽ</label><div class="inp"><select id="ifSplit"><option value="one">ഒറ്റ ഫയൽ</option><option value="dist">ജില്ല തിരിച്ച്</option><option value="sub">ഉപജില്ല തിരിച്ച്</option></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+          <div><label for="ifPage">PDF പേജ്</label><div class="inp"><select id="ifPage"><option value="card">പേജിൽ 1 കാർഡ്</option><option value="a4">A4 പേപ്പർ</option></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+          <div class="idf-btns"><button class="btn pri pdf" type="button" id="ifPdf">📄 PDF</button><button class="btn pri" type="button" id="ifZip" style="--c:#0b8aa6">🗜 JPG (ZIP)</button></div>
+        </div>
+        <div class="card idf-prog" id="ifProg" hidden>
+          <div class="idf-ph"><b id="ifPT"></b><button class="btn ghost sm" type="button" id="ifStop">✕ നിർത്തുക</button></div>
+          <div class="lprog"><i id="ifBar"></i></div>
+          <p class="mhint">പൂർത്തിയാകുന്നതുവരെ ഈ പേജ് തുറന്നു വെക്കുക.</p>
+        </div>
+        <div id="ifOut"></div>
+        <div class="rsum"><b id="ifCount">0 കാർഡ്</b><input class="search" id="ifSearch" type="search" placeholder="പേര് / Reg ID / മൊബൈൽ തിരയുക" aria-label="ID കാർഡ് തിരയുക"></div>
+        <div class="idf-grid" id="ifGrid"></div>
+        <div style="text-align:center;margin:14px 0"><button class="btn ghost" type="button" id="ifMore" hidden>കൂടുതൽ കാണിക്കുക</button></div>
       </div>
 
       <div class="apanel" id="p-design" hidden>
@@ -2962,17 +3001,17 @@ document.addEventListener('keydown',e=>{if($('lbox').hidden)return;if(e.key==='A
 function enterAdmin(){const a=isAdmin(),dd=isDist();$('adminBody').hidden=!a;$('distBody').hidden=!dd;$('adminLocked').hidden=a||dd;$('logoutBtn').hidden=!(a||dd);$('refreshBtn').hidden=!(a||dd);$('sheetLink').hidden=!a;
   if(dd){stopCam();hwSet(false);loadDist();return}
   if(!a){openLogin();return}if(!ROWS.length)loadRows();setTab(ATAB)}
-const PANELS=['dash','scan','gift','reports','remind','design','content','settings'];
+const PANELS=['dash','scan','gift','reports','remind','idfull','design','content','settings'];
 function setTab(t){ATAB=t;document.querySelectorAll('.atabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));PANELS.forEach(k=>$('p-'+k).hidden=k!==t);
   if(t==='scan'||t==='gift'){const slot=$('p-'+t).querySelector('.scanslot');slot.appendChild($('scanBox'));$('optPrint').hidden=t!=='scan';$('optGift').hidden=t!=='gift';if(SMODE==='hw')hwSet(true)}else{stopCam();hwSet(false)}
-  if(t==='scan'||t==='design')ensureTemplate();if(t==='scan')renderPrinted();if(t==='reports')renderReport();if(t==='remind')renderRemind();if(t==='gift')renderGift();if(t==='content')renderCM();if(t==='settings')fillSettings()}
+  if(t==='scan'||t==='design')ensureTemplate();if(t==='scan')renderPrinted();if(t==='reports')renderReport();if(t==='remind')renderRemind();if(t==='idfull')idfRender();if(t==='gift')renderGift();if(t==='content')renderCM();if(t==='settings')fillSettings()}
 document.querySelectorAll('.atabs button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.t)));
 $('refreshBtn').addEventListener('click',()=>{if(isDist()){loadDist();return}loadRows();loadContent()});
 async function loadRows(){
   $('aload').hidden=false;
   try{const r=await API.list();if(r&&r.ok){SMSI=r.sms||null;DMAIL_ON=!!r.daysMail}if(!r.ok){if(r.error==='auth'){SS.del('katf_admin');applyAdminUI();enterAdmin();toast('പാസ്‌വേഡ് സെർവറിൽ സ്ഥിരീകരിക്കാനായില്ല',true);return}throw new Error(r.error)}
     ROWS=r.rows||[];applyStatus(r.open);setTimeout(renderPrinted,0);$('driveWarn').hidden=r.driveOk!==false;
-    $('stQuota').textContent=r.mailQuota>=0?`(ഇന്ന് ബാക്കി: ${r.mailQuota})`:'';renderDash();renderReport();renderGift()}
+    $('stQuota').textContent=r.mailQuota>=0?`(ഇന്ന് ബാക്കി: ${r.mailQuota})`:'';renderDash();renderReport();renderGift();if(ATAB==='idfull')idfRender()}
   catch(e){toast('ഡാറ്റ ലഭിച്ചില്ല: '+e.message,true)}finally{$('aload').hidden=true}
 }
 function countUp(el,to){const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
@@ -3260,7 +3299,7 @@ function cardSize(){const b=cardBg()||BUILTIN_IMG;return b?[b.naturalWidth,b.nat
 /* opt.print=true → പശ്ചാത്തലം ഇല്ലാതെ (മുൻകൂട്ടി പ്രിന്റ് ചെയ്ത കാർഡിലേക്ക്) ; opt.crop={z,cx,cy} ഫോട്ടോ ക്രോപ്പ് */
 async function renderCard(data,photo,opt={}){
   await fontsReady();
-  const L=TPL.layout||DEF_LAYOUT,[W,H]=cardSize(),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const L=opt.layout||TPL.layout||DEF_LAYOUT,[W,H]=cardSize(),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   if(!opt.print){const bg=cardBg();if(bg)x.drawImage(bg,0,0,W,H);else{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.strokeStyle='#d9cbe8';x.lineWidth=3;x.setLineDash([14,10]);x.strokeRect(2,2,W-4,H-4);x.setLineDash([])}}
   const P=L.photo,px=P.x*W,py=P.y*H,pw=P.w*W,ph=P.h*H,r=P.shape==='circle'?Math.min(pw,ph)/2:P.shape==='rounded'?Math.min(pw,ph)*.14:0;
   const shape=()=>{if(P.shape==='circle'){x.beginPath();x.ellipse(px+pw/2,py+ph/2,pw/2,ph/2,0,0,7)}else rr(x,px,py,pw,ph,r)};
@@ -3564,6 +3603,154 @@ document.querySelectorAll('img[data-a]').forEach(i=>{if(!i.src)i.src=ASSETS[i.da
 /* start */
 renderMarquee();renderNotice();applyAdminUI();route();loadContent();
 API.status().then(r=>{if(r&&r.ok)applyStatus(r.open)}).catch(()=>{});
+
+
+/* ============================== ID കാർഡ് ഫുൾ (എല്ലാവരുടെയും കാർഡ് — PDF / JPG ZIP) ==============================
+   ഫ്രെയിം + ഫോട്ടോ + QR (ഫോട്ടോയുടെ ഇടത്) + ID നമ്പർ (ഫോട്ടോയുടെ വലത്) + പേര്, സ്കൂൾ, ജില്ല.
+   ഇവിടെ ഡൗൺലോഡ് ചെയ്യുന്നത് "പ്രിന്റ് ചെയ്തു" എന്ന് രേഖപ്പെടുത്തില്ല. */
+const IDF={photos:new Map(),shown:0,tok:0,busy:false,stop:false,PAGE:12,PART:300,POOL:4,urls:[],list:[]};
+$('ifDist').innerHTML='<option value="ALL">എല്ലാ ജില്ലകളും (ALL)</option>'+DIST_KEYS.map(d=>`<option value="${d}">${d}</option>`).join('');
+function idfSubs(){const d=$('ifDist').value,s=$('ifSub');s.innerHTML='<option value="ALL">എല്ലാ ഉപജില്ലകളും (ALL)</option>'+(d==='ALL'?'':[...DISTRICTS[d]].sort().map(x=>`<option value="${x}">${x}</option>`).join(''));s.disabled=d==='ALL'}
+idfSubs();
+function idfList(){
+  const d=$('ifDist').value,s=$('ifSub').value,q=$('ifSearch').value.trim().toUpperCase(),o=$('ifSort').value;
+  const nm=(a,b)=>String(a.name).localeCompare(String(b.name)),k=o==='reg'?(a,b)=>regNumC(a.regNo)-regNumC(b.regNo):o==='school'?(a,b)=>String(a.school||'').localeCompare(String(b.school||''))||nm(a,b):nm;
+  return ROWS.filter(r=>(d==='ALL'||r.district===d)&&(s==='ALL'||r.sub===s)&&(!q||[r.name,r.regNo,r.mobile,r.school].join(' ').toUpperCase().includes(q)))
+    .sort((a,b)=>dOrder(a.district)-dOrder(b.district)||String(a.sub).localeCompare(String(b.sub))||k(a,b));
+}
+/* സേവ് ചെയ്ത ഡിസൈൻ സ്ഥാനങ്ങൾ തന്നെ; QR ഇടത്തും ID-ക്ക് വലത്തും സ്ഥലമില്ലെങ്കിൽ മാത്രം ഡിഫോൾട്ട് */
+function idfLayout(){
+  const L=JSON.parse(JSON.stringify(TPL.layout||DEF_LAYOUT)),D=DEF_LAYOUT;
+  if(L.photo.x+L.photo.w>.84||L.qr.x+L.qr.w>L.photo.x+.02){L.photo={...L.photo,x:D.photo.x,y:D.photo.y,w:D.photo.w,h:D.photo.h};L.qr={...D.qr}}
+  const left=L.photo.x+L.photo.w,pad=Math.min(.035,(1-left)*.12);L.idno={x:left+pad,w:1-left-pad*2,cy:L.qr.y+L.qr.h/2};return L;
+}
+class IdfAuth extends Error{}
+/* ഫോട്ടോ: ഒരിക്കൽ എടുത്താൽ വീണ്ടും സെർവറിൽ നിന്ന് എടുക്കേണ്ടതില്ല (പുതുക്കുക / ലോഗ് ഔട്ട് വരെ) */
+async function idfPhoto(regNo,tries=3){
+  if(IDF.photos.has(regNo))return IDF.photos.get(regNo);
+  const store=IDF.photos;let err;
+  for(let i=0;i<tries;i++){
+    if(i)await sleep(1200*i);
+    try{const r=await API.card(regNo);
+      if(r&&r.error==='auth')throw new IdfAuth('പാസ്‌വേഡ് സ്ഥിരീകരിക്കാനായില്ല — വീണ്ടും ലോഗിൻ ചെയ്യുക');
+      if(!r||!r.ok)throw new Error(r&&r.error||'failed');
+      if(!r.found)throw new Error('സെർവറിൽ കണ്ടെത്തിയില്ല');
+      const u=r.card.photoData||'',b=u?await (await fetch(u)).blob():null;store.set(regNo,b);return b}
+    catch(e){if(e instanceof IdfAuth)throw e;err=e;if(IDF.stop&&IDF.busy)break}
+  }
+  throw err;
+}
+/* → {blob (JPG), noPhoto} */
+async function idfCard(row){
+  const pb=await idfPhoto(row.regNo);let ph=null;
+  if(pb){const u=URL.createObjectURL(pb);try{ph=await loadImg(u)}catch(_){}finally{URL.revokeObjectURL(u)}}
+  const L=idfLayout(),top=await renderCard(row,ph,{print:true,layout:L}),W=top.width,H=top.height;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);const bg=cardBg()||BUILTIN_IMG;if(bg)x.drawImage(bg,0,0,W,H);
+  if(!ph){const P=L.photo,X=P.x*W,Y=P.y*H,w=P.w*W,h=P.h*H;x.fillStyle='#eee6f5';if(P.shape==='circle'){x.beginPath();x.ellipse(X+w/2,Y+h/2,w/2,h/2,0,0,7)}else rr(x,X,Y,w,h,P.shape==='rounded'?Math.min(w,h)*.14:0);x.fill();
+    x.fillStyle='#a48bc0';x.font=`700 ${Math.round(w*.09)}px ${MLF}`;x.textAlign='center';x.textBaseline='middle';x.fillText('ഫോട്ടോ ഇല്ല',X+w/2,Y+h/2)}
+  x.drawImage(top,0,0);
+  const I=L.idno,cx=(I.x+I.w/2)*W,cy=I.cy*H,mw=I.w*W;x.textAlign='center';x.textBaseline='middle';
+  let s=W*.034;const f=()=>x.font=`800 ${s}px KPop, sans-serif`;f();while(x.measureText(row.regNo).width>mw&&s>8){s-=1;f()}
+  x.fillStyle='#2b0a4a';x.fillText(row.regNo,cx,cy+s*.35);
+  x.fillStyle='#7b1fa2';x.font=`700 ${Math.round(s*.62)}px KPop, sans-serif`;x.fillText('ID NO',cx,cy-s*.75);
+  const blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('image')),'image/jpeg',.92));
+  top.width=c.width=0;return {blob,noPhoto:!ph,w:W,h:H};
+}
+
+/* ---------- കാർഡുകളുടെ ലിസ്റ്റ് ---------- */
+const idfName=r=>`${r.regNo}_${String(r.name||'').trim().replace(/[^\p{L}\p{M}\p{N}]+/gu,'_').replace(/^_+|_+$/g,'').slice(0,50)}`;
+function idfRender(){
+  IDF.tok++;IDF.shown=0;IDF.urls.forEach(u=>URL.revokeObjectURL(u));IDF.urls=[];IDF.list=idfList();$('ifGrid').innerHTML='';
+  $('ifCount').textContent=IDF.list.length+' കാർഡ്';if(!IDF.busy)$('ifPdf').disabled=$('ifZip').disabled=!IDF.list.length;
+  if(!IDF.list.length){$('ifGrid').innerHTML='<div class="empty" style="grid-column:1/-1">ഈ തിരഞ്ഞെടുപ്പിൽ രജിസ്ട്രേഷനുകൾ ഇല്ല</div>';$('ifMore').hidden=true;return}
+  idfMore();
+}
+async function idfMore(){
+  const tok=IDF.tok,rows=IDF.list.slice(IDF.shown,IDF.shown+IDF.PAGE);IDF.shown+=rows.length;$('ifMore').hidden=IDF.shown>=IDF.list.length;
+  $('ifGrid').insertAdjacentHTML('beforeend',rows.map(r=>`<div class="card idf-card" data-id="${esc(r.regNo)}"><div class="idf-pic"><span class="spin"></span></div><button class="btn ghost sm" type="button" disabled>⬇ JPG</button></div>`).join(''));
+  const els=[...$('ifGrid').querySelectorAll('.idf-card')].slice(-rows.length);
+  try{await ensureTemplate()}catch(_){}
+  let i=0;const work=async()=>{while(i<rows.length&&tok===IDF.tok){const n=i++,el=els[n];
+    try{const o=await idfCard(rows[n]);if(tok!==IDF.tok)return;const u=URL.createObjectURL(o.blob);IDF.urls.push(u);
+      el.querySelector('.idf-pic').innerHTML=`<img src="${u}" alt="${esc(rows[n].regNo+' '+rows[n].name)}">`;const b=el.querySelector('.btn');b.disabled=false;b.onclick=()=>saveBlob(o.blob,idfName(rows[n])+'.jpg')}
+    catch(e){if(tok!==IDF.tok)return;el.querySelector('.idf-pic').textContent=rows[n].regNo+' — ലഭിച്ചില്ല';if(e instanceof IdfAuth){toast(e.message,true);return}}}};
+  await Promise.all([work(),work(),work()]);
+}
+
+/* ---------- ZIP (JPG ഇതിനകം കംപ്രസ് ചെയ്തതിനാൽ store മാത്രം) ---------- */
+const crc32=(()=>{const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}return u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}})();
+async function makeZip(files){
+  const te=new TextEncoder(),out=[],cen=[];let off=0,cs=0;const d=new Date(),tm=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1,dt=(d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate();
+  for(const f of files){
+    const nm=te.encode(f.name),crc=crc32(new Uint8Array(await f.blob.arrayBuffer())),z=f.blob.size;
+    const common=(v,o)=>{v.setUint16(o,20,true);v.setUint16(o+2,0x800,true);v.setUint16(o+4,0,true);v.setUint16(o+6,tm,true);v.setUint16(o+8,dt,true);v.setUint32(o+10,crc,true);v.setUint32(o+14,z,true);v.setUint32(o+18,z,true);v.setUint16(o+22,nm.length,true)};
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);common(h,4);out.push(h.buffer,nm,f.blob);
+    const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);common(e,6);e.setUint32(42,off,true);cen.push(e.buffer,nm);
+    off+=30+nm.length+z;cs+=46+nm.length}
+  const t=new DataView(new ArrayBuffer(22));t.setUint32(0,0x06054b50,true);t.setUint16(8,files.length,true);t.setUint16(10,files.length,true);t.setUint32(12,cs,true);t.setUint32(16,off,true);
+  return new Blob([...out,...cen,t.buffer],{type:'application/zip'});
+}
+/* ---------- PDF ---------- */
+async function idfPdf(items){
+  const {jsPDF}=window.jspdf,w=+(TPL.layout||DEF_LAYOUT).widthMM||100,h=w*items[0].h/items[0].w,G=4,cols=Math.floor((210-6+G)/(w+G)),rows=Math.floor((297-16+G)/(h+G));
+  const a4=$('ifPage').value==='a4'&&cols>0&&rows>0,opt=a4?{unit:'mm',format:'a4',orientation:'portrait'}:{unit:'mm',format:[w,h],orientation:h>=w?'portrait':'landscape'},doc=new jsPDF(opt);
+  const X0=(210-cols*w-(cols-1)*G)/2,Y0=(297-rows*h-(rows-1)*G)/2;let n=0,key=null;
+  for(const [i,it] of items.entries()){
+    const u=new Uint8Array(await it.blob.arrayBuffer()),r=it.row;
+    if(!a4){if(i)doc.addPage(opt.format,opt.orientation);doc.addImage(u,'JPEG',0,0,w,h,r.regNo,'NONE');continue}
+    const k=r.district+' / '+r.sub;if(k!==key||n===cols*rows){if(i)doc.addPage('a4','portrait');n=0;key=k;doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(90);doc.text(k,105,Math.min(6,Y0-2),{align:'center'})}
+    const x=X0+(n%cols)*(w+G),y=Y0+Math.floor(n/cols)*(h+G);doc.addImage(u,'JPEG',x,y,w,h,r.regNo,'NONE');doc.setDrawColor(170);doc.setLineWidth(.1);doc.rect(x,y,w,h);n++}
+  return doc.output('blob');
+}
+/* ---------- ഡൗൺലോഡ് ---------- */
+function idfFiles(list,kind){
+  const d=$('ifDist').value,s=$('ifSub').value,m=$('ifSplit').value,G=new Map();
+  list.forEach(r=>{const k=m==='one'?'':m==='dist'?r.district:r.district+'|'+r.sub;if(!G.has(k))G.set(k,[]);G.get(k).push(r)});
+  const out=[];G.forEach((rows,k)=>{const [gd,gs]=k?k.split('|'):[d,s],P=Math.ceil(rows.length/IDF.PART);
+    for(let p=0;p<P;p++)out.push({name:'ID_CARDS_'+fname(gd,gs||(gd===d?s:''),kind).replace(/(\.\w+)$/,P>1?`_PART_${p+1}_OF_${P}$1`:'$1'),rows:rows.slice(p*IDF.PART,(p+1)*IDF.PART)})});
+  return out;
+}
+async function idfExport(kind,only){
+  if(IDF.busy)return;const list=only||idfList();if(!list.length){toast('ഈ തിരഞ്ഞെടുപ്പിൽ രജിസ്ട്രേഷനുകൾ ഇല്ല',true);return}
+  IDF.busy=true;IDF.stop=false;$('ifPdf').disabled=$('ifZip').disabled=true;$('ifOut').innerHTML='';$('ifProg').hidden=false;$('ifBar').style.width='0';$('ifPT').textContent='തയ്യാറാക്കുന്നു…';
+  const files=idfFiles(list,kind).map(f=>only?{...f,name:f.name.replace(/(\.\w+)$/,'_BALANCE$1')}:f),bad=[],nop=[],made=[],total=list.length;let done=0,fatal=null,lock=null;
+  const leave=e=>{e.preventDefault();e.returnValue=''};addEventListener('beforeunload',leave);
+  try{lock=await navigator.wakeLock.request('screen')}catch(_){}
+  try{
+    if(kind==='pdf')await LIB.pdf();await ensureTemplate();
+    for(const f of files){
+      const res=new Array(f.rows.length);let i=0;
+      const work=async()=>{while(i<f.rows.length&&!IDF.stop&&!fatal){const n=i++,row=f.rows[n];
+        try{const o=await idfCard(row);res[n]={...o,row};if(o.noPhoto)nop.push(row)}catch(e){if(e instanceof IdfAuth){fatal=e;return}if(!IDF.stop)bad.push(row)}
+        done++;$('ifPT').textContent=`${done} / ${total} കാർഡ് തയ്യാറായി`;$('ifBar').style.width=done/total*100+'%'}};
+      await Promise.all(Array.from({length:IDF.POOL},work));
+      if(fatal)throw fatal;if(IDF.stop)break;
+      const items=res.filter(Boolean);if(!items.length)continue;
+      $('ifPT').textContent='ഫയൽ ഉണ്ടാക്കുന്നു… '+f.name;await sleep(30);
+      const blob=kind==='pdf'?await idfPdf(items):await makeZip(items.map(o=>({name:`${o.row.district}/${o.row.sub||'-'}/${idfName(o.row)}.jpg`,blob:o.blob})));
+      if(made.length)await sleep(1000);saveBlob(blob,f.name);made.push({name:f.name,blob,n:items.length});
+    }
+    if(IDF.stop)toast('ഡൗൺലോഡ് നിർത്തി');else if(made.length)toast('✓ ID കാർഡുകൾ ഡൗൺലോഡ് ചെയ്തു');
+  }catch(e){toast('ഡൗൺലോഡ് പരാജയപ്പെട്ടു: '+e.message,true)}
+  finally{
+    IDF.busy=false;removeEventListener('beforeunload',leave);try{lock&&lock.release()}catch(_){}
+    $('ifProg').hidden=true;$('ifPdf').disabled=$('ifZip').disabled=!IDF.list.length;
+    const ids=a=>a.map(r=>`<b>${esc(r.regNo)}</b> ${esc(r.name)}`).join(', ');
+    $('ifOut').innerHTML=(bad.length?`<div class="warnbox">⚠ ${bad.length} പേരുടെ വിവരം സെർവറിൽ നിന്ന് ലഭിച്ചില്ല; അവരുടെ കാർഡ് ഫയലിൽ ഇല്ല: ${ids(bad)}<br><button class="btn ghost sm" type="button" id="ifRetry" style="margin-top:8px">↻ ഇവരുടേത് മാത്രം വീണ്ടും എടുക്കുക</button></div>`:'')
+      +(nop.length?`<div class="warnbox">${nop.length} പേരുടെ ഫോട്ടോ ലഭ്യമല്ല; ഫോട്ടോ ഇല്ലാതെയാണ് കാർഡ്: ${ids(nop)}</div>`:'')
+      +(made.length?`<div class="card idf-files"><b>✓ തയ്യാറായ ഫയലുകൾ</b><p class="mhint">ഏതെങ്കിലും ഫയൽ തനിയെ ഡൗൺലോഡ് ആയില്ലെങ്കിൽ ഇവിടെ അമർത്തുക.</p><ul>${made.map((f,i)=>`<li><span>${esc(f.name)} · ${f.n} · ${(f.blob.size/1048576).toFixed(1)} MB</span><button class="btn ghost sm" type="button" data-f="${i}">⬇</button></li>`).join('')}</ul></div>`:'');
+    $('ifOut').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=made[+b.dataset.f];saveBlob(f.blob,f.name)});
+    if(bad.length)$('ifRetry').onclick=()=>idfExport(kind,bad);
+  }
+}
+$('ifPdf').addEventListener('click',()=>idfExport('pdf'));$('ifZip').addEventListener('click',()=>idfExport('zip'));
+$('ifStop').addEventListener('click',()=>{IDF.stop=true;$('ifPT').textContent='നിർത്തുന്നു…'});
+$('ifDist').addEventListener('change',()=>{idfSubs();idfRender()});$('ifSub').addEventListener('change',idfRender);$('ifSort').addEventListener('change',idfRender);
+{let t;$('ifSearch').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(idfRender,400)})}
+$('ifMore').addEventListener('click',idfMore);
+$('refreshBtn').addEventListener('click',()=>{IDF.photos=new Map()});
+$('logoutBtn').addEventListener('click',()=>{IDF.stop=true;IDF.photos=new Map();IDF.tok++;IDF.urls.forEach(u=>URL.revokeObjectURL(u));IDF.urls=[];$('ifGrid').innerHTML=$('ifOut').innerHTML=''});
 
 </script>
 </body>
