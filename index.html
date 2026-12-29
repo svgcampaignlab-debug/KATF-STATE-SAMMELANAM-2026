@@ -1177,6 +1177,29 @@ button.stat{font:inherit;text-align:left;border:1px solid var(--line,#eee);curso
 .idf-dlg canvas{display:block;width:min(260px,100%);height:auto;margin:12px auto 0;border-radius:14%/11.5%;cursor:grab;touch-action:none}
 .idf-z{display:flex;align-items:center;gap:8px;margin:10px 0 14px;font-weight:800}.idf-z input{flex:1;min-width:0}
 @media(max-width:560px){.rfil.idf-fil{grid-template-columns:1fr 1fr}.idf-btns{grid-column:1/-1}.idf-grid{grid-template-columns:1fr 1fr;gap:10px}}
+/* ---------- ചെക്കിൻ · മൊത്തം രേഖപ്പെടുത്തൽ ---------- */
+.ckin .gstat{background:linear-gradient(120deg,#fff,#eefaf2)}.ckin .gstat b{color:#1c8a3f}.ckin .gstat.pend b{color:var(--orange)}
+#p-checkin .gempty svg{color:#21a149}
+.xlive{display:flex;align-items:center;gap:8px;margin:0 4px 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.xlive i{width:9px;height:9px;border-radius:50%;background:#c9bfd4;flex:none}.xlive.on i{background:#21a149}.xlive.bad i{background:#e3141f}
+.xboard{padding:18px;margin-top:16px}
+.xbh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.xbh h3{margin:0;font-size:19px}.xbh p{margin:2px 0 0;font-size:13.5px;font-weight:600;color:var(--muted)}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.xt{--p:0%;border:1.5px solid var(--line);border-radius:16px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:9px}
+.xt.full{background:color-mix(in srgb,var(--k) 9%,#fff);border-color:color-mix(in srgb,var(--k) 40%,#fff)}
+.xt.none{opacity:.55}
+.xtn{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:baseline;gap:8px;width:100%;font-family:var(--en);font-weight:800;font-size:15px;line-height:1.25;color:var(--ink)}
+button.xtn{cursor:pointer}button.xtn:hover{color:var(--k)}button.xtn:focus-visible{outline:3px solid var(--k);outline-offset:3px;border-radius:6px}
+.xtn span:first-child{overflow-wrap:anywhere}.xtn span:last-child{flex:none;font-size:14px;color:var(--muted)}
+.xbar{height:8px;border-radius:9px;background:#efe8f5;overflow:hidden}.xbar i{display:block;height:100%;width:var(--p);background:var(--k);transition:width .5s}
+.xta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.xta .btn{flex:1 1 auto;padding:7px 10px;white-space:nowrap}
+.xok{flex:1 1 100%;text-align:center;font-weight:800;font-size:14px;color:var(--k);padding:8px 0}
+.xundo{flex:1 1 100%!important}
+@media(max-width:560px){.xboard{padding:14px}.xgrid{grid-template-columns:1fr 1fr;gap:9px}.xt{padding:10px}.xtn{flex-direction:column;gap:2px;font-size:13.5px}.xta .btn{font-size:13px;padding:7px 5px;white-space:normal}}
+.gfil .inp .chev{left:auto;right:12px}.gfil .inp select{padding-right:38px}
+.xlive:not(.on):not(.bad){display:none}
+.hw.flash{opacity:1!important}
 </style>
 </head>
 <body>
@@ -1530,6 +1553,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
     <div id="adminBody" hidden>
       <div class="atabs" role="tablist">
         <button role="tab" data-t="dash" style="--c:#6a1b9a" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>ഡാഷ്ബോർഡ്</button>
+        <button role="tab" data-t="checkin" style="--c:#1c8a3f" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7 1.600 0 3 .4 4.200 1.200M15 18l2.500 2.500L22 16"/></svg>ചെക്കിൻ</button>
         <button role="tab" data-t="scan" style="--c:#e3141f" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>QR സ്കാൻ · ID കാർഡ്</button>
         <button role="tab" data-t="gift" style="--c:#d6338a" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 3.5 7 8 12 8zM12 8s1.5-5 4-4.5S17 8 12 8z"/></svg>GIFT COLLECTED</button>
         <button role="tab" data-t="reports" style="--c:#21a149" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>റിപ്പോർട്ടുകൾ</button>
@@ -1595,9 +1619,33 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
           </div>
           <label class="hwopt" id="optPrint"><input type="checkbox" id="autoPrint"> സ്കാൻ ചെയ്താൽ ID കാർഡ് തനിയെ പ്രിന്റ് ചെയ്യുക</label>
           <label class="hwopt" id="optGift" hidden><input type="checkbox" id="autoGift"> സ്കാൻ ചെയ്താൽ തനിയെ "ഗിഫ്റ്റ് നൽകി" എന്ന് രേഖപ്പെടുത്തുക</label>
+          <label class="hwopt" id="optChk" hidden><input type="checkbox" id="autoChk" checked> സ്കാൻ ചെയ്താൽ / കണ്ടെത്തിയാൽ ഉടൻ തനിയെ ചെക്കിൻ ചെയ്യുക</label>
           <form class="manual" id="manualForm"><input id="manualId" placeholder="ID-യുടെ അവസാന 4 അക്കം (ഉദാ: 0001) / മൊബൈൽ" aria-label="രജിസ്ട്രേഷൻ ID-യുടെ അവസാന 4 അക്കം അല്ലെങ്കിൽ മൊബൈൽ നമ്പർ" inputmode="text" autocomplete="off"><button class="btn pri" type="submit" style="--c:#6a1b9a">🔍 കണ്ടെത്തുക</button></form>
           <p class="mhint">QR ഇല്ലെങ്കിൽ: രജിസ്ട്രേഷൻ ID-യുടെ അവസാന അക്കങ്ങൾ (ഉദാ: <b>0001</b> → KATF69-0001) അല്ലെങ്കിൽ 10 അക്ക മൊബൈൽ നമ്പർ നൽകി "കണ്ടെത്തുക" അമർത്തുക</p>
         </div>
+      </div>
+
+      <!-- check-in -->
+      <div class="apanel" id="p-checkin" hidden>
+        <div class="xold warnbox" hidden></div>
+        <div class="giftsum ckin">
+          <div class="card gstat"><span class="gring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#e2f3e8" stroke-width="6"/><circle class="f" id="cArc" cx="22" cy="22" r="18" fill="none" stroke="#21a149" stroke-width="6" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="113"/></svg></span><div><b id="cDone">0</b> / <span id="cTot">0</span><small>ചെക്കിൻ ചെയ്തു</small></div></div>
+          <div class="card gstat pend"><div><b id="cPend">0</b><small>ബാക്കി</small></div></div>
+        </div>
+        <p class="xlive"><i></i><span></span></p>
+        <div class="scanwrap">
+          <div class="scanslot"></div>
+          <div class="card cardout giftout"><div id="chkRes"></div></div>
+        </div>
+        <div class="card xboard" id="cBoard"></div>
+        <div class="card rfil gfil">
+          <div><label for="cDist">ജില്ല</label><div class="inp"><select id="cDist"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+          <div><label for="cSub">ഉപജില്ല</label><div class="inp"><select id="cSub"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+          <div><label for="cState">നില</label><div class="inp"><select id="cState"><option value="all">എല്ലാവരും</option><option value="done">ചെക്കിൻ ചെയ്തവർ</option><option value="pend">ബാക്കിയുള്ളവർ</option></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+        </div>
+        <div class="rsum"><b id="cCount">0 പേർ</b><input class="search" id="cSearch" type="search" placeholder="പേര് / Reg ID / മൊബൈൽ തിരയുക" aria-label="ചെക്കിൻ ലിസ്റ്റിൽ തിരയുക"></div>
+        <div class="card tbl"><table><thead><tr><th>#</th><th>REG ID</th><th>NAME</th><th>SCHOOL</th><th>SUB DISTRICT</th><th>DISTRICT</th><th>MOBILE</th><th class="gcol">CHECK IN</th></tr></thead><tbody id="cRows"></tbody></table></div>
+        <p class="hint" id="cMore" style="color:var(--muted);font-weight:600;margin:8px 4px"></p>
       </div>
 
       <!-- scan / ID card -->
@@ -1634,16 +1682,19 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
 
       <!-- gift collected -->
       <div class="apanel" id="p-gift" hidden>
+        <div class="xold warnbox" hidden></div>
         <div class="giftsum">
           <div class="card gstat"><span class="gring" id="gRing"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#f3e6f1" stroke-width="6"/><circle class="f" id="gArc" cx="22" cy="22" r="18" fill="none" stroke="#d6338a" stroke-width="6" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="113"/></svg></span><div><b id="gDone">0</b> / <span id="gTot">0</span><small>ഗിഫ്റ്റ് നൽകി</small></div></div>
           <div class="card gstat pend"><div><b id="gPend">0</b><small>ബാക്കി</small></div></div>
         </div>
+        <p class="xlive"><i></i><span></span></p>
         <div class="scanwrap">
           <div class="scanslot"></div>
           <div class="card cardout giftout">
             <div id="giftRes"><div class="gempty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 3.5 7 8 12 8zM12 8s1.5-5 4-4.5S17 8 12 8z"/></svg>രജിസ്ട്രേഷൻ QR സ്കാൻ ചെയ്യുക — ആളുടെ വിവരങ്ങളും ഗിഫ്റ്റ് നിലയും ഇവിടെ വരും</div></div>
           </div>
         </div>
+        <div class="card xboard" id="gBoard"></div>
         <div class="card rfil gfil">
           <div><label for="gDist">ജില്ല</label><div class="inp"><select id="gDist"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
           <div><label for="gSub">ഉപജില്ല</label><div class="inp"><select id="gSub"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
@@ -3012,17 +3063,17 @@ document.addEventListener('keydown',e=>{if($('lbox').hidden)return;if(e.key==='A
 function enterAdmin(){const a=isAdmin(),dd=isDist();$('adminBody').hidden=!a;$('distBody').hidden=!dd;$('adminLocked').hidden=a||dd;$('logoutBtn').hidden=!(a||dd);$('refreshBtn').hidden=!(a||dd);$('sheetLink').hidden=!a;
   if(dd){stopCam();hwSet(false);loadDist();return}
   if(!a){openLogin();return}if(!ROWS.length)loadRows();setTab(ATAB)}
-const PANELS=['dash','scan','gift','reports','remind','idfull','design','content','settings'];
+const PANELS=['dash','checkin','scan','gift','reports','remind','idfull','design','content','settings'];
 function setTab(t){ATAB=t;document.querySelectorAll('.atabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));PANELS.forEach(k=>$('p-'+k).hidden=k!==t);
-  if(t==='scan'||t==='gift'){const slot=$('p-'+t).querySelector('.scanslot');slot.appendChild($('scanBox'));$('optPrint').hidden=t!=='scan';$('optGift').hidden=t!=='gift';if(SMODE==='hw')hwSet(true)}else{stopCam();hwSet(false)}
-  if(t==='scan'||t==='design')ensureTemplate();if(t==='scan')renderPrinted();if(t==='reports')renderReport();if(t==='remind')renderRemind();if(t==='idfull')idfRender();if(t==='gift')renderGift();if(t==='content')renderCM();if(t==='settings')fillSettings()}
+  if(t==='scan'||t==='gift'||t==='checkin'){const slot=$('p-'+t).querySelector('.scanslot');slot.appendChild($('scanBox'));$('optPrint').hidden=t!=='scan';$('optGift').hidden=t!=='gift';$('optChk').hidden=t!=='checkin';if(SMODE==='hw')hwSet(true)}else{stopCam();hwSet(false)}
+  if(t==='scan'||t==='design')ensureTemplate();if(t==='scan')renderPrinted();if(t==='reports')renderReport();if(t==='remind')renderRemind();if(t==='idfull')idfRender();if(t==='checkin')renderChk();xSync();if(t==='gift')renderGift();if(t==='content')renderCM();if(t==='settings')fillSettings()}
 document.querySelectorAll('.atabs button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.t)));
 $('refreshBtn').addEventListener('click',()=>{if(isDist()){loadDist();return}loadRows();loadContent()});
 async function loadRows(){
   $('aload').hidden=false;
   try{const r=await API.list();if(r&&r.ok){SMSI=r.sms||null;DMAIL_ON=!!r.daysMail}if(!r.ok){if(r.error==='auth'){SS.del('katf_admin');applyAdminUI();enterAdmin();toast('പാസ്‌വേഡ് സെർവറിൽ സ്ഥിരീകരിക്കാനായില്ല',true);return}throw new Error(r.error)}
     ROWS=r.rows||[];applyStatus(r.open);setTimeout(renderPrinted,0);$('driveWarn').hidden=r.driveOk!==false;
-    $('stQuota').textContent=r.mailQuota>=0?`(ഇന്ന് ബാക്കി: ${r.mailQuota})`:'';renderDash();renderReport();renderGift();if(ATAB==='idfull')idfRender()}
+    $('stQuota').textContent=r.mailQuota>=0?`(ഇന്ന് ബാക്കി: ${r.mailQuota})`:'';renderDash();renderReport();renderGift();xLoaded(r);if(ATAB==='idfull')idfRender()}
   catch(e){toast('ഡാറ്റ ലഭിച്ചില്ല: '+e.message,true)}finally{$('aload').hidden=true}
 }
 function countUp(el,to){const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
@@ -3403,7 +3454,7 @@ $('camFlip').addEventListener('click',()=>{facing=facing==='environment'?'user':
 $('manualForm').addEventListener('submit',e=>{e.preventDefault();const v=$('manualId').value.trim();if(v)lookup(v)});
 /* QR / Reg ID / ID-യുടെ അവസാന അക്കങ്ങൾ (ഉദാ: 0001 അല്ലെങ്കിൽ 1) / 10 അക്ക മൊബൈൽ */
 const scanId=code=>{const s=String(code).trim().toUpperCase();const m=s.match(/KATF69-?(\d+)/);if(m)return 'KATF69-'+m[1].padStart(4,'0');const d=s.replace(/\D/g,'');if(d.length>=10)return d.slice(-10);if(d.length>=1&&d.length<=5&&/^[\d\s-]+$/.test(s))return 'KATF69-'+d.slice(-5).padStart(4,'0');return s};
-function lookup(code){return ATAB==='gift'?giftLookup(code):cardLookup(code)}
+function lookup(code){return ATAB==='checkin'?chkLookup(code):ATAB==='gift'?giftLookup(code):cardLookup(code)}
 /* Reg ID ക്രമ നമ്പർ — പഴയ പിശകുള്ള ID-കളും (KATF69-690002) ശരിയായി വായിക്കും */
 function regNumC(id){const s=String(id||'').trim().toUpperCase().replace(/\s+/g,'');let d='';const m=s.match(/^KATF69-?(\d+)$/);if(m)d=m[1];else if(/^\d{1,5}$/.test(s))d=s;else return -1;if(d.length>4&&/^(69)+\d{4}$/.test(d))d=d.slice(-4);return parseInt(d,10)}
 async function findCard(code){
@@ -3424,7 +3475,7 @@ async function cardLookup(code,opts={}){
     const row=ROWS.find(x=>x.regNo===CUR.regNo);if(row&&row.checkedIn&&!CUR.checkedIn)CUR.checkedIn=row.checkedIn;
     curPhoto=CUR.photoData?await loadImg(CUR.photoData).catch(()=>null):null;
     $('cardInfo').innerHTML=`<span class="rid">${esc(CUR.regNo)}</span><span class="cnm">${esc(CUR.name)}</span>`;
-    await drawCardPreview();
+    await cropToCounter();await drawCardPreview();
     if(opts.reprint&&CUR.checkedIn)allowReprint(true);else syncPrintState();
     $('cardActs').hidden=false;
     if(!curPhoto)msg.innerHTML+='<div class="warnbox">ഈ ആളുടെ ഫോട്ടോ ലഭ്യമല്ല</div>';
@@ -3485,6 +3536,7 @@ fillGSub();$('gDist').addEventListener('change',fillGSub);['gSub','gState'].forE
 function giftRows(){const d=$('gDist').value,s=$('gSub').value,st=$('gState').value,q=$('gSearch').value.trim().toUpperCase();
   return ROWS.filter(r=>(d==='ALL'||r.district===d)&&(s==='ALL'||r.sub===s)&&(st==='all'||(st==='done'?!!r.gift:!r.gift))&&(!q||[r.name,r.regNo,r.mobile,r.school].join(' ').toUpperCase().includes(q))).sort(byPlace)}
 function renderGift(){
+  boardRender('gift');
   const tot=ROWS.length,done=ROWS.filter(r=>r.gift).length;$('gDone').textContent=done;$('gTot').textContent=tot;$('gPend').textContent=tot-done;
   $('gArc').style.strokeDashoffset=String(113-113*(tot?done/tot:0));
   let list=giftRows();if(GHL){const i=list.findIndex(r=>r.regNo===GHL);if(i>0){const [x]=list.splice(i,1);list.unshift(x)}}
@@ -3548,8 +3600,8 @@ $('mCam').addEventListener('click',()=>setMode('cam'));$('mHw').addEventListener
 $('hwBtn').addEventListener('click',()=>hwSet(!HW_ON));
 $('autoPrint').checked=LS.get('katf_autoprint',false);$('autoPrint').addEventListener('change',e=>LS.set('katf_autoprint',e.target.checked));
 document.addEventListener('keydown',e=>{
-  if(!HW_ON||cur!=='admin'||(ATAB!=='scan'&&ATAB!=='gift')||!$('loginModal').hidden)return;
-  const t=e.target;if(t&&(t.id==='manualId'||t.id==='gSearch'||t.tagName==='SELECT'))return;
+  if(!HW_ON||cur!=='admin'||(ATAB!=='scan'&&ATAB!=='gift'&&ATAB!=='checkin')||!$('loginModal').hidden)return;
+  const t=e.target;if(t&&(t.id==='manualId'||t.id==='gSearch'||t.id==='cSearch'||t.tagName==='SELECT'))return;
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   const now=performance.now();
   if(e.key==='Enter'||e.key==='Tab'){if(hwBuf.length>=4){e.preventDefault();const code=hwBuf.trim();hwBuf='';hwHit(code)}else hwBuf='';return}
@@ -3669,17 +3721,16 @@ async function faceFind(im){
   const F=await faceReady(),look=async r=>{const c=turned(im,r,640),d=await F.detectAllFaces(c,new F.SsdMobilenetv1Options({minConfidence:.3,maxResults:12}));
     const L=d.map(o=>{const b=o.box,off=Math.hypot((b.x+b.width/2)/c.width-.5,(b.y+b.height/2)/c.height-.45);return {r,s:o.score,b,W:c.width,H:c.height,a:b.width*b.height,v:o.score*b.width*b.height*(1-.6*off)}}).sort((a,b)=>b.v-a.v);
     c.width=0;if(!L.length)return null;L[0].many=L.slice(1).some(o=>o.s>.6&&o.a>L[0].a*.5);return L[0]};
-  let best=await look(0);
-  if(!best||best.s<.92)for(const r of [1,3,2]){const o=await look(r);if(o&&(!best||o.s>best.s+.1))best=o}   // ചരിഞ്ഞു കിടക്കുന്ന ഫോട്ടോ
-  return best}
+  return look(0)}   // ഫോട്ടോ ഒരിക്കലും തനിയെ തിരിക്കില്ല: രജിസ്റ്റർ ചെയ്ത അതേ ദിശ
 /* → {r,cx,cy,w,ok} ; ok=false → നേരിട്ട് പരിശോധിക്കേണ്ടത് */
 function faceCrop(regNo,im,A){
   const run=async()=>{const f=await faceFind(im);
     if(!f){const W=im.naturalWidth,H=im.naturalHeight;return {...cropFit({r:0,cx:.5,cy:.42,w:1},W,H,A),ok:false}}
     const h=f.b.height/.47,cx=(f.b.x+f.b.width/2)/f.W,cy=(f.b.y+f.b.height/2+h*.015)/f.H;
-    return {...cropFit({r:f.r,cx,cy,w:h*A/f.W},f.W,f.H,A),ok:f.s>=.5&&!f.many&&!f.r}};
+    return {...cropFit({r:0,cx,cy,w:h*A/f.W},f.W,f.H,A),ok:f.s>=.5&&!f.many}};
   const p=faceQ.then(run);faceQ=p.catch(()=>{});return p}
-const cropSaved=(regNo,size)=>{const m=LS.get('katf_idcrop',{})[regNo];return m&&m.size===size?m:null};
+/* അവസാനം സേവ് ചെയ്ത ക്രോപ്പ്: അയയ്ക്കാൻ ബാക്കിയുള്ളത് → സെർവറിലേത് → (പഴയത്) ഈ ബ്രൗസറിലേത് */
+const cropSaved=(regNo,size)=>{const l=LS.get('katf_idcrop',{})[regNo],row=ROWS.find(r=>r.regNo===regNo),m=l&&l.pend?(l.auto?null:l):cropDec(row&&row.crop)||l;return m&&m.size===size?m:null};
 async function idfCrop(regNo,pb,im,A){
   const m=cropSaved(regNo,pb.size);if(m)return {...m,ok:true};
   const c=IDF.crops.get(regNo);if(c&&c.size===pb.size)return c;
@@ -3703,8 +3754,13 @@ $('ceRot').addEventListener('click',()=>{CE.c={r:(CE.c.r+1)%4,cx:.5,cy:.45,w:1};
 {const v=$('ceCv');let g=null;v.addEventListener('pointerdown',e=>{g={x:e.clientX,y:e.clientY,cx:CE.c.cx,cy:CE.c.cy};v.setPointerCapture(e.pointerId)});
   v.addEventListener('pointermove',e=>{if(!g)return;const k=CE.c.w*CE.src.width/v.getBoundingClientRect().width;CE.c.cx=g.cx-(e.clientX-g.x)*k/CE.src.width;CE.c.cy=g.cy-(e.clientY-g.y)*k/CE.src.height;cePaint()});
   const end=()=>g=null;v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end)}
-function ceDone(save){const m=LS.get('katf_idcrop',{}),id=CE.row.regNo;if(save)m[id]={...CE.c,size:CE.size};else delete m[id];
-  if(!LS.set('katf_idcrop',m)){toast('ഈ ബ്രൗസറിൽ സേവ് ചെയ്യാനായില്ല',true);return}$('ceDlg').close();const el=[...$('ifGrid').querySelectorAll('.idf-card')].find(x=>x.dataset.id===id);if(el)idfFill(el,CE.row,IDF.tok);toast(save?'✓ ക്രോപ്പ് സേവ് ചെയ്തു':'✓ ഓട്ടോ ക്രോപ്പ് തിരിച്ചു വന്നു')}
+async function ceDone(save){
+  const row=CE.row,id=row.regNo,c={...CE.c},size=CE.size,v=save?cropEnc(c,size):'',B=[$('ceOk'),$('ceAuto'),$('ceX')],o=$('ceOk').innerHTML;
+  const fill=()=>{const el=[...$('ifGrid').querySelectorAll('.idf-card')].find(x=>x.dataset.id===id);if(el)idfFill(el,row,IDF.tok)},m=LS.get('katf_idcrop',{});
+  B.forEach(b=>b.disabled=true);$('ceOk').innerHTML='<span class="spin w"></span>';
+  try{await xCall({action:'crop',id,c:v});(ROWS.find(r=>r.regNo===id)||row).crop=v;delete m[id];LS.set('katf_idcrop',m);toast(save?'✓ ക്രോപ്പ് എല്ലാ ഡിവൈസിലേക്കും സേവ് ചെയ്തു':'✓ ഓട്ടോ ക്രോപ്പ് തിരിച്ചു വന്നു')}
+  catch(e){m[id]=save?{...c,size,pend:1}:{auto:1,pend:1,size};const ok=LS.set('katf_idcrop',m);toast((ok?'ഇപ്പോൾ ഈ ഡിവൈസിൽ മാത്രം സേവ് ചെയ്തു; നെറ്റ് വന്ന് "പുതുക്കുക" അമർത്തിയാൽ എല്ലായിടത്തും എത്തും: ':'സേവ് ചെയ്യാനായില്ല: ')+e.message,true)}
+  finally{B.forEach(b=>b.disabled=false);$('ceOk').innerHTML=o;$('ceDlg').close();fill()}}
 $('ceOk').addEventListener('click',()=>ceDone(true));$('ceAuto').addEventListener('click',()=>ceDone(false));$('ceX').addEventListener('click',()=>$('ceDlg').close());
 
 /* → {blob (JPG), noPhoto, check} */
@@ -3812,7 +3868,7 @@ async function idfExport(kind,only){
     const ids=a=>a.map(r=>`<b>${esc(r.regNo)}</b> ${esc(r.name)}`).join(', ');
     $('ifOut').innerHTML=(bad.length?`<div class="warnbox">⚠ ${bad.length} പേരുടെ വിവരം സെർവറിൽ നിന്ന് ലഭിച്ചില്ല; അവരുടെ കാർഡ് ഫയലിൽ ഇല്ല: ${ids(bad)}<br><button class="btn ghost sm" type="button" id="ifRetry" style="margin-top:8px">↻ ഇവരുടേത് മാത്രം വീണ്ടും എടുക്കുക</button></div>`:'')
       +(nop.length?`<div class="warnbox">${nop.length} പേരുടെ ഫോട്ടോ ലഭ്യമല്ല; ഫോട്ടോ ഇല്ലാതെയാണ് കാർഡ്: ${ids(nop)}</div>`:'')
-      +(chk.length?`<div class="warnbox">${chk.length} പേരുടെ ഫോട്ടോ ഒന്നു നോക്കുക (മുഖം വ്യക്തമല്ല, ഒന്നിലധികം മുഖമുണ്ട്, അല്ലെങ്കിൽ ചരിഞ്ഞ ഫോട്ടോ തിരിച്ചതാണ്). ID തിരഞ്ഞ് "✂ ക്രോപ്പ്" അമർത്തി ശരിയാക്കുക: ${ids(chk)}</div>`:'')
+      +(chk.length?`<div class="warnbox">${chk.length} പേരുടെ ഫോട്ടോ ഒന്നു നോക്കുക (മുഖം വ്യക്തമല്ല, അല്ലെങ്കിൽ ഒന്നിലധികം മുഖമുണ്ട്). ID തിരഞ്ഞ് "✂ ക്രോപ്പ്" അമർത്തി ശരിയാക്കുക: ${ids(chk)}</div>`:'')
       +(made.length?`<div class="card idf-files"><b>✓ തയ്യാറായ ഫയലുകൾ</b><p class="mhint">ഏതെങ്കിലും ഫയൽ തനിയെ ഡൗൺലോഡ് ആയില്ലെങ്കിൽ ഇവിടെ അമർത്തുക.</p><ul>${made.map((f,i)=>`<li><span>${esc(f.name)} · ${f.n} · ${(f.blob.size/1048576).toFixed(1)} MB</span><button class="btn ghost sm" type="button" data-f="${i}">⬇</button></li>`).join('')}</ul></div>`:'');
     $('ifOut').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=made[+b.dataset.f];saveBlob(f.blob,f.name)});
     if(bad.length)$('ifRetry').onclick=()=>idfExport(kind,bad);
@@ -3825,6 +3881,158 @@ $('ifDist').addEventListener('change',()=>{idfSubs();idfRender()});$('ifSub').ad
 $('ifMore').addEventListener('click',idfMore);
 $('refreshBtn').addEventListener('click',()=>{IDF.photos=new Map();IDF.crops=new Map()});
 $('logoutBtn').addEventListener('click',()=>{IDF.stop=true;IDF.photos=new Map();IDF.crops=new Map();IDF.tok++;IDF.urls.forEach(u=>URL.revokeObjectURL(u));IDF.urls=[];$('ifGrid').innerHTML=$('ifOut').innerHTML=''});
+
+/* ============================== ചെക്കിൻ · മൊത്തം രേഖപ്പെടുത്തൽ · എല്ലാ ഡിവൈസിലും സിങ്ക് ============================== */
+var XB={gift:{f:'gift',el:'gBoard',col:'#d6338a',d:'',t:'ജില്ല / ഉപജില്ല മൊത്തമായി ഗിഫ്റ്റ് നൽകാൻ',did:'ഗിഫ്റ്റ് നൽകി',all:'🎁 മൊത്തം നൽകി'},
+  chk:{f:'chk',el:'cBoard',col:'#1c8a3f',d:'',t:'ജില്ല / ഉപജില്ല മൊത്തമായി ചെക്കിൻ ചെയ്യാൻ',did:'ചെക്കിൻ ചെയ്തു',all:'✓ മൊത്തം ചെക്കിൻ'}};
+var XS={srv:null,h:'',seq:0,pend:0,run:false,EVERY:20000,t:0};
+const X_OLD='Apps Script പുതുക്കിയിട്ടില്ല — പുതിയ Code.gs ചേർത്ത് New version Deploy ചെയ്യുക';
+/* സെർവറിൽ എഴുതുമ്പോൾ: ആ സമയത്ത് തുടങ്ങിയ സിങ്ക് പഴയ വിവരം തിരികെ കൊണ്ടുവരാതിരിക്കാൻ */
+async function xCall(p,timeout=60000){
+  XS.pend++;XS.seq++;
+  try{const r=API.ok?await API.get({...p,key:API.key()},timeout):xDemo(p);
+    if(!r||!r.ok){const e=r&&r.error;throw new Error(e==='unknown action'?X_OLD:e==='auth'?'വീണ്ടും ലോഗിൻ ചെയ്യുക':e==='UNREACHABLE'?'ഇന്റർനെറ്റ് പരിശോധിക്കുക':e==='notfound'?'രജിസ്ട്രേഷൻ കണ്ടെത്തിയില്ല':e||'failed')}return r}
+  catch(e){if(e.message==='UNREACHABLE')throw new Error('സെർവറുമായി ബന്ധപ്പെടാനായില്ല — ഇന്റർനെറ്റ് പരിശോധിക്കുക');throw e}
+  finally{XS.pend--;XS.seq++}
+}
+function xDemo(p){const rows=API.demoRows(),one=()=>rows.find(r=>r.regNo===p.id),at=new Date().toLocaleString('en-IN'),grp=()=>rows.filter(r=>r.district===p.district&&(!p.sub||r.sub===p.sub));let o={ok:true};
+  if(p.action==='chk'){const r=one();if(!r)return {ok:false,error:'notfound'};if(r.chk)return {ok:true,already:true,at:r.chk};r.chk=at;o={ok:true,at}}
+  else if(p.action==='unchk'){one().chk=''}
+  else if(p.action==='crop'){one().crop=p.c}
+  else if(p.action==='bulk'){const a=at+(p.sub?' · SUB DISTRICT':' · DISTRICT'),L=grp().filter(r=>!r[p.field]);L.forEach(r=>r[p.field]=a);o={ok:true,n:L.length,at:a,ids:L.map(r=>r.regNo)}}
+  else if(p.action==='unbulk'){const L=grp().filter(r=>r[p.field]===p.at);L.forEach(r=>r[p.field]='');o={ok:true,n:L.length,ids:L.map(r=>r.regNo)}}
+  LS.set('katf_demo_rows',rows);return o}
+
+/* ---------- സിങ്ക്: മറ്റു ഡിവൈസുകളിൽ ചെയ്തത് ഇവിടെയും ---------- */
+const X_TABS=['checkin','gift','scan','dash','idfull'];
+function xLive(st){$$('.xlive').forEach(p=>{p.className='xlive '+(st==='ok'?'on':st==='bad'?'bad':'');p.lastElementChild.textContent=st==='ok'?'ലൈവ് · എല്ലാ ഡിവൈസിലെയും വിവരം · '+new Date().toLocaleTimeString('en-IN'):st==='bad'?'സെർവറുമായി ബന്ധമില്ല — കാണിക്കുന്നത് പഴയ വിവരമാകാം':''})}
+function xRefresh(ch){
+  if(ATAB==='checkin')renderChk();else if(ATAB==='gift')renderGift();else if(ATAB==='dash')renderDash();else if(ATAB==='scan')renderPrinted();
+  if(ATAB==='idfull')ch.forEach(id=>{const el=[...$('ifGrid').querySelectorAll('.idf-card')].find(x=>x.dataset.id===id),row=ROWS.find(r=>r.regNo===id);if(el&&row)idfFill(el,row,IDF.tok)})}
+async function xSync(){
+  if(!XS||!API.ok||!isAdmin()||XS.run||XS.pend||XS.srv===false||!ROWS.length)return;
+  XS.run=true;const seq=XS.seq;
+  try{const r=await API.get({action:'sync',h:XS.h,key:API.key()},30000);if(!r||!r.ok)throw 0;
+    if(seq!==XS.seq||XS.pend)return;                       // ഇതിനിടെ ഇവിടെ മാറ്റം വന്നു; അടുത്ത തവണ
+    xLive('ok');if(r.same)return;
+    const M=new Map(ROWS.map(x=>[x.regNo,x]));let any=false;const crops=[];
+    if(r.rows.length!==ROWS.length||r.rows.some(a=>!M.has(a[0]))){loadRows();return}
+    r.rows.forEach(a=>{const x=M.get(a[0]);if((x.crop||'')!==a[4])crops.push(a[0]);if((x.chk||'')!==a[1]||(x.gift||'')!==a[2]||(x.checkedIn||'')!==a[3]||(x.crop||'')!==a[4])any=true;x.chk=a[1];x.gift=a[2];x.checkedIn=a[3];x.crop=a[4]});
+    XS.h=r.h;if(any)xRefresh(crops)}
+  catch(_){xLive('bad')}finally{XS.run=false}
+}
+setInterval(()=>{if(cur==='admin'&&!document.hidden&&X_TABS.includes(ATAB))xSync()},XS.EVERY);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur==='admin')xSync()});
+/* ലിസ്റ്റ് മുഴുവൻ വന്നപ്പോൾ */
+function xLoaded(r){XS.srv=!API.ok||r.x===1;XS.h='';$$('.xold').forEach(e=>{e.hidden=XS.srv;e.textContent='⚠ '+X_OLD});if(XS.srv)xLive('ok');renderChk();if(XS.srv)cropPush()}
+
+/* ---------- ജില്ല / ഉപജില്ല ബോർഡ് ---------- */
+const xTime=s=>{const m=String(s).match(/^(\d+)\/(\d+)\/(\d+),? (\d+):(\d+)(?::\d+)? ([AP])M/i);return m?Date.UTC(+m[3],m[2]-1,+m[1],m[4]%12+(/p/i.test(m[6])?12:0),+m[5]):0};
+function boardRender(k){
+  if(!XB||!XS)return;const B=XB[k],el=$(B.el);if(!el)return;
+  const inD=B.d?ROWS.filter(r=>r.district===B.d):ROWS,names=B.d?[...DISTRICTS[B.d]].sort():DIST_KEYS;
+  const G=new Map(names.map(n=>[n,[]]));inD.forEach(r=>{const g=G.get(B.d?r.sub:r.district);if(g)g.push(r)});
+  const tag=B.d?/ · SUB DISTRICT$/:/ · DISTRICT$/;
+  const tile=(n,L)=>{const done=L.filter(r=>r[B.f]),left=L.length-done.length,last=done.map(r=>r[B.f]).filter(s=>tag.test(s)).sort((a,b)=>xTime(b)-xTime(a))[0];
+    const nm=`<span>${esc(n)}${B.d?'':' ›'}</span><span>${done.length} / ${L.length}</span>`;
+    return `<div class="xt${L.length?left?'':' full':' none'}" style="--k:${B.col};--p:${L.length?done.length/L.length*100:0}%" data-n="${esc(n)}">${B.d?`<div class="xtn">${nm}</div>`:`<button type="button" class="xtn" data-x="open" title="ഉപജില്ലകൾ കാണുക">${nm}</button>`}<div class="xbar"><i></i></div>
+      <div class="xta">${!L.length?'<span class="xok" style="color:var(--muted)">രജിസ്ട്രേഷൻ ഇല്ല</span>':left?`<button type="button" class="btn pri sm" data-x="all" style="--c:${B.col}">${B.all} (${left})</button>`:`<span class="xok">✓ എല്ലാവരും ${B.did}</span>`}${B.d||!L.length?'':'<button type="button" class="btn ghost sm" data-x="open">ഉപജില്ലകൾ</button>'}${last?`<button type="button" class="btn ghost sm xundo" data-x="undo" data-at="${esc(last)}">↺ മൊത്തം റദ്ദാക്കുക</button>`:''}</div></div>`};
+  el.innerHTML=`<div class="xbh"><div><h3>${B.d?esc(B.d)+' · ഉപജില്ലകൾ':B.t}</h3><p>${B.d?'ഓരോ ഉപജില്ലയും വെവ്വേറെ രേഖപ്പെടുത്താം':'ജില്ല മൊത്തം ഒറ്റ ക്ലിക്കിൽ, അല്ലെങ്കിൽ ജില്ലയുടെ പേരിൽ അമർത്തി ഉപജില്ല തിരിച്ച്'}</p></div>${B.d?'<button type="button" class="btn ghost sm" data-x="back">← എല്ലാ ജില്ലകളും</button>':''}</div>
+    ${B.d?`<div class="xgrid" style="margin-bottom:12px">${tileDist(B,tile0(B))}</div>`:''}<div class="xgrid">${[...G].map(([n,L])=>tile(n,L)).join('')}</div>`;
+}
+/* ഉപജില്ലാ പേജിന്റെ മുകളിൽ: ജില്ല മൊത്തം */
+const tile0=B=>ROWS.filter(r=>r.district===B.d);
+function tileDist(B,L){const left=L.filter(r=>!r[B.f]).length;return `<div class="xt${L.length&&!left?' full':''}" style="--k:${B.col};--p:${L.length?(L.length-left)/L.length*100:0}%;grid-column:1/-1" data-w="1"><div class="xtn"><span>${esc(B.d)} ജില്ല മൊത്തം</span><span>${L.length-left} / ${L.length}</span></div><div class="xbar"><i></i></div>${left?`<div class="xta"><button type="button" class="btn pri sm" data-x="all" style="--c:${B.col}">${B.all} (${left})</button></div>`:''}</div>`}
+async function boardAct(k,e){
+  const b=e.target.closest('[data-x]');if(!b)return;const B=XB[k],a=b.dataset.x,t=b.closest('.xt');
+  if(a==='back'){B.d='';xFilter(k,'ALL','ALL');boardRender(k);return}
+  if(a==='open'){B.d=t.dataset.n;xFilter(k,B.d,'ALL');boardRender(k);return}
+  const whole=!B.d||t.dataset.w,d=B.d||t.dataset.n,s=whole?'':t.dataset.n,L=ROWS.filter(r=>r.district===d&&(!s||r.sub===s)),nm=s?`${s} ഉപജില്ല (${d})`:`${d} ജില്ല`;
+  let p;
+  if(a==='all'){const left=L.filter(r=>!r[B.f]).length;if(!confirm(`${nm} മൊത്തം\n\nആകെ: ${L.length}\nഇതിനകം ${B.did}: ${L.length-left}\nഇപ്പോൾ രേഖപ്പെടുത്തുന്നത്: ${left} പേർ\n\n"${B.did}" എന്ന് രേഖപ്പെടുത്തട്ടെ?`))return;p={action:'bulk'}}
+  else{const at=b.dataset.at,n=L.filter(r=>r[B.f]===at).length;if(!confirm(`${nm}\n${at}\n\nഅന്ന് മൊത്തമായി രേഖപ്പെടുത്തിയ ${n} പേരുടേത് റദ്ദാക്കണോ?\n(ഒറ്റയ്ക്ക് രേഖപ്പെടുത്തിയവർക്ക് മാറ്റമില്ല)`))return;p={action:'unbulk',at}}
+  $(B.el).querySelectorAll('button').forEach(x=>x.disabled=true);b.innerHTML='<span class="spin"></span>';
+  try{const r=await xCall({...p,field:B.f,district:d,sub:s}),S=new Set(r.ids);ROWS.forEach(x=>{if(S.has(x.regNo))x[B.f]=a==='all'?r.at:''});
+    if(a==='all'){chime();toast(r.n?`✓ ${nm}: ${r.n} പേർ — ${B.did}`:`✓ ${nm}: എല്ലാവരുടേതും നേരത്തെ രേഖപ്പെടുത്തിയിട്ടുണ്ട്`)}else toast(`↺ ${nm}: ${r.n} പേരുടേത് റദ്ദാക്കി`)}
+  catch(err){buzz();toast('രേഖപ്പെടുത്താനായില്ല: '+err.message,true)}
+  finally{k==='gift'?renderGift():renderChk();renderDash();XS.h='';setTimeout(xSync,300)}
+}
+function xFilter(k,d,s){if(k==='gift'){$('gDist').value=d;fillGSub();$('gSub').value=s;renderGift()}else{$('cDist').value=d;fillCSub();$('cSub').value=s;renderChk()}}
+$('cBoard').addEventListener('click',e=>boardAct('chk',e));$('gBoard').addEventListener('click',e=>boardAct('gift',e));
+
+/* ---------- ചെക്കിൻ ---------- */
+let CHL='',CLAST={id:'',t:0};
+const chkEmpty='<div class="gempty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7 1.6 0 3 .4 4.200 1.200M15 18l2.500 2.500L22 16"/></svg>QR സ്കാൻ ചെയ്യുക, അല്ലെങ്കിൽ ID നമ്പർ / മൊബൈൽ നൽകി കണ്ടെത്തുക</div>';
+$('chkRes').innerHTML=chkEmpty;
+$('cDist').innerHTML='<option value="ALL">എല്ലാ ജില്ലകളും</option>'+DIST_KEYS.map(d=>`<option value="${d}">${d}</option>`).join('');
+function fillCSub(){const d=$('cDist').value,s=$('cSub');s.innerHTML='<option value="ALL">എല്ലാ ഉപജില്ലകളും</option>'+(d==='ALL'?'':[...DISTRICTS[d]].sort().map(x=>`<option value="${x}">${x}</option>`).join(''));s.disabled=d==='ALL'}
+fillCSub();$('cDist').addEventListener('change',()=>{fillCSub();renderChk()});['cSub','cState'].forEach(i=>$(i).addEventListener('change',renderChk));$('cSearch').addEventListener('input',renderChk);
+function renderChk(){
+  const tot=ROWS.length,done=ROWS.filter(r=>r.chk).length;$('cDone').textContent=done;$('cTot').textContent=tot;$('cPend').textContent=tot-done;$('cArc').style.strokeDashoffset=String(113-113*(tot?done/tot:0));
+  const d=$('cDist').value,s=$('cSub').value,st=$('cState').value,q=$('cSearch').value.trim().toUpperCase();
+  const L=ROWS.filter(r=>(d==='ALL'||r.district===d)&&(s==='ALL'||r.sub===s)&&(st==='all'||(st==='done'?!!r.chk:!r.chk))&&(!q||[r.name,r.regNo,r.mobile,r.school].join(' ').toUpperCase().includes(q))).sort(byPlace);
+  if(CHL){const i=L.findIndex(r=>r.regNo===CHL);if(i>0)L.unshift(...L.splice(i,1))}
+  $('cCount').textContent=L.length+' പേർ';
+  $('cRows').innerHTML=L.slice(0,500).map((r,i)=>`<tr class="${r.regNo===CHL?'hl':''}"><td>${i+1}</td><td>${esc(r.regNo)}</td><td>${esc(r.name)}</td><td>${esc(r.school||'')}</td><td>${esc(r.sub)}</td><td>${esc(r.district)}</td><td>${esc(r.mobile)}</td><td class="gcell"><label class="gchk"><input type="checkbox" data-c="${esc(r.regNo)}" ${r.chk?'checked':''} aria-label="${esc(r.regNo)} ചെക്കിൻ">${r.chk?`<span>${esc(r.chk)}</span>`:''}</label>${r.chk?`<button type="button" class="ugbtn" data-uc="${esc(r.regNo)}">↺ റദ്ദാക്കുക</button>`:''}</td></tr>`).join('')||'<tr><td colspan="8" style="text-align:center;color:var(--muted)">ഒന്നുമില്ല</td></tr>';
+  $('cMore').textContent=L.length>500?'ആദ്യത്തെ 500 പേരെ മാത്രം കാണിക്കുന്നു — തിരയൽ / ഫിൽട്ടർ ഉപയോഗിക്കുക':'';
+  boardRender('chk');
+}
+$('cRows').addEventListener('change',async e=>{const c=e.target.closest('input[data-c]');if(!c)return;const id=c.dataset.c;if(c.checked){c.disabled=true;await markChk(id)}else{c.checked=true;await cancelChk(id)}});
+$('cRows').addEventListener('click',e=>{const b=e.target.closest('[data-uc]');if(b)cancelChk(b.dataset.uc)});
+async function markChk(id,p){
+  try{const r=await xCall({action:'chk',id}),row=ROWS.find(x=>x.regNo===id);if(row)row.chk=r.at;CHL=id;CLAST={id,t:Date.now()};
+    if(r.already){buzz();toast(`⚠ ${id} — നേരത്തെ ചെക്കിൻ ചെയ്തതാണ് (${r.at})`,true)}else{chime();toast(`✓ ${id} — ചെക്കിൻ ചെയ്തു`)}
+    renderChk();if(p)chkCard(p,r.at,!r.already)}
+  catch(err){buzz();toast('ചെക്കിൻ രേഖപ്പെടുത്താനായില്ല: '+err.message,true);renderChk();if(p)chkCard(p,'',false,err.message)}
+}
+async function cancelChk(id,p){const row=ROWS.find(r=>r.regNo===id);
+  if(!confirm(`${id}${row?' — '+row.name:''}\n\nചെക്കിൻ റദ്ദാക്കണോ?\n(തെറ്റായി രേഖപ്പെടുത്തിയതാണെങ്കിൽ മാത്രം)`))return;
+  try{await xCall({action:'unchk',id});if(row)row.chk='';CLAST={id:'',t:0};toast('↺ ചെക്കിൻ റദ്ദാക്കി');if(p)chkCard(p,'',false)}catch(err){toast('റദ്ദാക്കാനായില്ല: '+err.message,true)}renderChk()}
+let chkSeq=0;
+function chkCard(p,at,fresh,err){
+  const n=++chkSeq,ban=err?`<div class="gbanner dup"><big>NOT SAVED</big>${esc(err)}<button type="button" class="btn pri" id="cMark" style="--c:#1c8a3f">↻ വീണ്ടും ശ്രമിക്കുക</button></div>`:at?(fresh?`<div class="gbanner ok"><big>CHECKED IN ✓</big>${esc(at)}</div>`:`<div class="gbanner dup"><big>ALREADY CHECKED IN</big>${esc(at)}-ന് ചെക്കിൻ ചെയ്തിട്ടുണ്ട്</div>`)
+    :`<div class="gbanner ready"><big>READY</big>ഇതുവരെ ചെക്കിൻ ചെയ്തിട്ടില്ല<button type="button" class="btn pri" id="cMark" style="--c:#1c8a3f">✓ ചെക്കിൻ ചെയ്യുക</button></div>`;
+  $('chkRes').innerHTML=`<div class="gperson"><span class="gph" id="cPh" style="display:grid;place-items:center;font-size:40px">👤</span><div><span class="rid">${esc(p.regNo)}</span><b>${esc(p.name)}</b>${p.school?`<small>🏫 ${esc(p.school)}</small>`:''}<small>${esc(p.sub)} · ${esc(p.district)}</small><small>📱 ${esc(p.mobile||'')}</small>${p.days?`<small>📅 ${esc(daysTxt(p.days))}</small>`:''}</div></div>${ban}
+    <div class="tacts" style="justify-content:flex-start">${at?'<button type="button" class="btn danger sm" id="cUndo">↺ ചെക്കിൻ റദ്ദാക്കുക</button>':''}<button type="button" class="btn ghost sm" id="cNext">അടുത്തത് →</button></div>`;
+  const m=$('cMark');if(m)m.onclick=()=>{m.disabled=true;m.innerHTML='<span class="spin w"></span>';markChk(p.regNo,p)};
+  if($('cUndo'))$('cUndo').onclick=()=>cancelChk(p.regNo,p);
+  $('cNext').onclick=()=>{CHL='';$('chkRes').innerHTML=chkEmpty;$('manualId').value='';lastCode='';scanBusy=false;if(SMODE==='hw')hwSet(true);else if(!stream)startCam();renderChk()};
+  idfPhoto(p.regNo,1).then(b=>{if(!b||n!==chkSeq||!$('cPh'))return;const i=new Image();i.className='gph';i.alt='';i.onload=()=>URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(b);$('cPh').replaceWith(i)}).catch(()=>{});
+}
+async function chkLookup(code){
+  scanBusy=true;
+  try{const id=scanId(code),num=regNumC(id);let p=ROWS.find(r=>r.regNo===id)||(/^\d{10}$/.test(id)?ROWS.find(r=>r.mobile===id):num>0&&ROWS.find(r=>regNumC(r.regNo)===num));
+    if(p&&p.regNo===CLAST.id&&Date.now()-CLAST.t<15000)return;      // ഇപ്പോൾ സ്കാൻ ചെയ്ത അതേ QR ക്യാമറയ്ക്ക് മുന്നിൽ തന്നെ
+    if(!p){$('chkRes').innerHTML='<div class="gempty"><span class="spin"></span> തിരയുന്നു…</div>';const r=await findCard(code);if(!r.ok)throw new Error(r.error);
+      if(r.found){p={...r.card,photoData:undefined};ROWS.push(p)}
+      else{buzz();$('chkRes').innerHTML='<div class="gbanner dup"><big>NOT REGISTERED</big>ഈ QR / നമ്പറിൽ രജിസ്ട്രേഷൻ കണ്ടെത്താനായില്ല</div>';return}}
+    CHL=p.regNo;$('manualId').value='';
+    if(p.chk){buzz();chkCard(p,p.chk,false);CLAST={id:p.regNo,t:Date.now()};renderChk()}
+    else if($('autoChk').checked){chkCard(p,'',false);const m=$('cMark');if(m){m.disabled=true;m.innerHTML='<span class="spin w"></span>'}await markChk(p.regNo,p)}
+    else{chime();chkCard(p,'',false);renderChk()}
+  }catch(e){$('chkRes').innerHTML=`<div class="gempty" style="color:var(--red)">ലഭിച്ചില്ല: ${esc(e.message)}</div>`}
+  finally{setTimeout(()=>scanBusy=false,900);if(matchMedia('(max-width:900px)').matches&&SMODE!=='cam'){const t=$('chkRes').getBoundingClientRect().top+scrollY-($('hdr').offsetHeight+16);window.scrollTo({top:t,behavior:'smooth'})}}
+}
+$('autoChk').checked=LS.get('katf_autochk',true);$('autoChk').addEventListener('change',e=>LS.set('katf_autochk',e.target.checked));
+
+/* ---------- ഫോട്ടോ ക്രോപ്പ്: സെർവറിൽ (എല്ലാ ഡിവൈസിലും) ---------- */
+const cropEnc=(c,size)=>'c:'+[c.r,c.cx.toFixed(5),c.cy.toFixed(5),c.w.toFixed(5),size].join('|');
+function cropDec(s){const a=/^c:/.test(s||'')?s.slice(2).split('|').map(Number):[];return a.length===5&&a.every(isFinite)?{r:a[0],cx:a[1],cy:a[2],w:a[3],size:a[4]}:null}
+/* സെർവറിൽ എത്താത്തതും (നെറ്റ് ഇല്ലാതിരുന്നപ്പോൾ) മുമ്പ് ഈ ബ്രൗസറിൽ മാത്രം സേവ് ചെയ്തതും അയയ്ക്കുന്നു */
+let cropBusy=false;
+async function cropPush(){
+  if(cropBusy||!isAdmin())return;cropBusy=true;let n=0;
+  try{for(const id of Object.keys(LS.get('katf_idcrop',{}))){const c=LS.get('katf_idcrop',{})[id],row=ROWS.find(r=>r.regNo===id);if(!c||!row)continue;
+      if(c.pend||!row.crop){const v=c.auto?'':cropEnc(c,c.size);await xCall({action:'crop',id,c:v});row.crop=v;n++}
+      const m=LS.get('katf_idcrop',{});if(m[id]&&JSON.stringify(m[id])===JSON.stringify(c)){delete m[id];LS.set('katf_idcrop',m)}}
+    if(n)toast(`✓ ${n} ഫോട്ടോ ക്രോപ്പ് എല്ലാ ഡിവൈസിലേക്കും സേവ് ചെയ്തു`)}catch(_){}finally{cropBusy=false}
+}
+/* കൗണ്ടറിലെ ID കാർഡിലും ഇതേ തിരുത്തൽ */
+async function cropToCounter(){
+  try{const row=ROWS.find(r=>r.regNo===CUR.regNo);if(!curPhoto||!row)return;const b=await (await fetch(CUR.photoData)).blob(),c=cropSaved(CUR.regNo,b.size);if(!c)return;
+    if(c.r)curPhoto=turned(curPhoto,c.r);const L=TPL.layout.photo,[W,H]=cardSize(),A=L.w*W/(L.h*H),w=curPhoto.width,h=curPhoto.height,q=cropFit({...c},w,h,A);
+    CROP={z:Math.min(1,h*A/w)/q.w,cx:(.5-q.cx)/q.w,cy:(.5-q.cy)*A*h/w/q.w}}catch(_){}
+}
 
 </script>
 </body>
