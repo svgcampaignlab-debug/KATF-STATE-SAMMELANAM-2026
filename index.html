@@ -1762,6 +1762,7 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
 
       <!-- ID card full (bulk) -->
       <div class="apanel" id="p-idfull" hidden>
+        <div class="xold warnbox" data-crop="1" hidden></div>
         <div class="card rfil idf-fil">
           <div><label for="ifDist">ജില്ല</label><div class="inp"><select id="ifDist"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
           <div><label for="ifSub">ഉപജില്ല</label><div class="inp"><select id="ifSub"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
@@ -3758,8 +3759,8 @@ async function ceDone(save){
   const row=CE.row,id=row.regNo,c={...CE.c},size=CE.size,v=save?cropEnc(c,size):'',B=[$('ceOk'),$('ceAuto'),$('ceX')],o=$('ceOk').innerHTML;
   const fill=()=>{const el=[...$('ifGrid').querySelectorAll('.idf-card')].find(x=>x.dataset.id===id);if(el)idfFill(el,row,IDF.tok)},m=LS.get('katf_idcrop',{});
   B.forEach(b=>b.disabled=true);$('ceOk').innerHTML='<span class="spin w"></span>';
-  try{await xCall({action:'crop',id,c:v});(ROWS.find(r=>r.regNo===id)||row).crop=v;delete m[id];LS.set('katf_idcrop',m);toast(save?'✓ ക്രോപ്പ് എല്ലാ ഡിവൈസിലേക്കും സേവ് ചെയ്തു':'✓ ഓട്ടോ ക്രോപ്പ് തിരിച്ചു വന്നു')}
-  catch(e){m[id]=save?{...c,size,pend:1}:{auto:1,pend:1,size};const ok=LS.set('katf_idcrop',m);toast((ok?'ഇപ്പോൾ ഈ ഡിവൈസിൽ മാത്രം സേവ് ചെയ്തു; നെറ്റ് വന്ന് "പുതുക്കുക" അമർത്തിയാൽ എല്ലായിടത്തും എത്തും: ':'സേവ് ചെയ്യാനായില്ല: ')+e.message,true)}
+  try{await cropSend(id,v);(ROWS.find(r=>r.regNo===id)||row).crop=v;delete m[id];LS.set('katf_idcrop',m);toast(save?'✓ ക്രോപ്പ് എല്ലാ ഡിവൈസിലേക്കും സേവ് ചെയ്തു':'✓ ഓട്ടോ ക്രോപ്പ് തിരിച്ചു വന്നു')}
+  catch(e){m[id]=save?{...c,size,pend:1}:{auto:1,pend:1,size};const ok=LS.set('katf_idcrop',m);toast((ok?'ഈ ഡിവൈസിൽ സേവ് ചെയ്തു; മറ്റു ഡിവൈസിലേക്ക് തനിയെ വീണ്ടും അയയ്ക്കും. ':'സേവ് ചെയ്യാനായില്ല: ')+e.message,true)}
   finally{B.forEach(b=>b.disabled=false);$('ceOk').innerHTML=o;$('ceDlg').close();fill()}}
 $('ceOk').addEventListener('click',()=>ceDone(true));$('ceAuto').addEventListener('click',()=>ceDone(false));$('ceX').addEventListener('click',()=>$('ceDlg').close());
 
@@ -3892,13 +3893,13 @@ async function xCall(p,timeout=60000){
   XS.pend++;XS.seq++;
   try{const r=API.ok?await API.get({...p,key:API.key()},timeout):xDemo(p);
     if(!r||!r.ok){const e=r&&r.error;throw new Error(e==='unknown action'?X_OLD:e==='auth'?'വീണ്ടും ലോഗിൻ ചെയ്യുക':e==='UNREACHABLE'?'ഇന്റർനെറ്റ് പരിശോധിക്കുക':e==='notfound'?'രജിസ്ട്രേഷൻ കണ്ടെത്തിയില്ല':e||'failed')}return r}
-  catch(e){if(e.message==='UNREACHABLE')throw new Error('സെർവറുമായി ബന്ധപ്പെടാനായില്ല — ഇന്റർനെറ്റ് പരിശോധിക്കുക');throw e}
+  catch(e){if(e.message==='UNREACHABLE'||e.name==='TypeError'||e.name==='AbortError'||e.name==='SyntaxError')throw new Error('സെർവറുമായി ബന്ധപ്പെടാനായില്ല — ഇന്റർനെറ്റ് പരിശോധിക്കുക');throw e}
   finally{XS.pend--;XS.seq++}
 }
 function xDemo(p){const rows=API.demoRows(),one=()=>rows.find(r=>r.regNo===p.id),at=new Date().toLocaleString('en-IN'),grp=()=>rows.filter(r=>r.district===p.district&&(!p.sub||r.sub===p.sub));let o={ok:true};
   if(p.action==='chk'){const r=one();if(!r)return {ok:false,error:'notfound'};if(r.chk)return {ok:true,already:true,at:r.chk};r.chk=at;o={ok:true,at}}
   else if(p.action==='unchk'){one().chk=''}
-  else if(p.action==='crop'){one().crop=p.c}
+  else if(p.action==='setcrop'){one().crop=p.v}
   else if(p.action==='bulk'){const a=at+(p.sub?' · SUB DISTRICT':' · DISTRICT'),L=grp().filter(r=>!r[p.field]);L.forEach(r=>r[p.field]=a);o={ok:true,n:L.length,at:a,ids:L.map(r=>r.regNo)}}
   else if(p.action==='unbulk'){const L=grp().filter(r=>r[p.field]===p.at);L.forEach(r=>r[p.field]='');o={ok:true,n:L.length,ids:L.map(r=>r.regNo)}}
   LS.set('katf_demo_rows',rows);return o}
@@ -3914,7 +3915,7 @@ async function xSync(){
   XS.run=true;const seq=XS.seq;
   try{const r=await API.get({action:'sync',h:XS.h,key:API.key()},30000);if(!r||!r.ok)throw 0;
     if(seq!==XS.seq||XS.pend)return;                       // ഇതിനിടെ ഇവിടെ മാറ്റം വന്നു; അടുത്ത തവണ
-    xLive('ok');if(r.same)return;
+    xLive('ok');if(XS.crop&&Object.values(LS.get('katf_idcrop',{})).some(m=>m.pend))setTimeout(cropPush,0);if(r.same)return;
     const M=new Map(ROWS.map(x=>[x.regNo,x]));let any=false;const crops=[];
     if(r.rows.length!==ROWS.length||r.rows.some(a=>!M.has(a[0]))){loadRows();return}
     r.rows.forEach(a=>{const x=M.get(a[0]);if((x.crop||'')!==a[4])crops.push(a[0]);if((x.chk||'')!==a[1]||(x.gift||'')!==a[2]||(x.checkedIn||'')!==a[3]||(x.crop||'')!==a[4])any=true;x.chk=a[1];x.gift=a[2];x.checkedIn=a[3];x.crop=a[4]});
@@ -3924,7 +3925,7 @@ async function xSync(){
 setInterval(()=>{if(cur==='admin'&&!document.hidden&&X_TABS.includes(ATAB))xSync()},XS.EVERY);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur==='admin')xSync()});
 /* ലിസ്റ്റ് മുഴുവൻ വന്നപ്പോൾ */
-function xLoaded(r){XS.srv=!API.ok||r.x===1;XS.h='';$$('.xold').forEach(e=>{e.hidden=XS.srv;e.textContent='⚠ '+X_OLD});if(XS.srv)xLive('ok');renderChk();if(XS.srv)cropPush()}
+function xLoaded(r){XS.srv=!API.ok||r.x>=1;XS.crop=!API.ok||r.x>=2;XS.h='';$$('.xold').forEach(e=>{e.hidden=e.dataset.crop?XS.crop:XS.srv;e.textContent='⚠ '+X_OLD});if(XS.srv)xLive('ok');renderChk();if(XS.crop)cropPush()}
 
 /* ---------- ജില്ല / ഉപജില്ല ബോർഡ് ---------- */
 const xTime=s=>{const m=String(s).match(/^(\d+)\/(\d+)\/(\d+),? (\d+):(\d+)(?::\d+)? ([AP])M/i);return m?Date.UTC(+m[3],m[2]-1,+m[1],m[4]%12+(/p/i.test(m[6])?12:0),+m[5]):0};
@@ -4020,10 +4021,13 @@ const cropEnc=(c,size)=>'c:'+[c.r,c.cx.toFixed(5),c.cy.toFixed(5),c.w.toFixed(5)
 function cropDec(s){const a=/^c:/.test(s||'')?s.slice(2).split('|').map(Number):[];return a.length===5&&a.every(isFinite)?{r:a[0],cx:a[1],cy:a[2],w:a[3],size:a[4]}:null}
 /* സെർവറിൽ എത്താത്തതും (നെറ്റ് ഇല്ലാതിരുന്നപ്പോൾ) മുമ്പ് ഈ ബ്രൗസറിൽ മാത്രം സേവ് ചെയ്തതും അയയ്ക്കുന്നു */
 let cropBusy=false;
+/* സെർവറിലേക്ക്: നെറ്റ് തടസ്സമാണെങ്കിൽ വീണ്ടും ശ്രമിക്കും; സെർവർ അതേ വില തിരികെ നൽകിയാൽ മാത്രം "സേവ് ചെയ്തു" */
+async function cropSend(id,v){for(let i=0;;i++){try{const r=await xCall({action:'setcrop',id,v},30000);if(API.ok&&r.crop!==v)throw new Error(X_OLD);return}
+  catch(e){if(i>=2||!/ഇന്റർനെറ്റ്/.test(e.message))throw e;await sleep(1500*(i+1))}}}
 async function cropPush(){
   if(cropBusy||!isAdmin())return;cropBusy=true;let n=0;
   try{for(const id of Object.keys(LS.get('katf_idcrop',{}))){const c=LS.get('katf_idcrop',{})[id],row=ROWS.find(r=>r.regNo===id);if(!c||!row)continue;
-      if(c.pend||!row.crop){const v=c.auto?'':cropEnc(c,c.size);await xCall({action:'crop',id,c:v});row.crop=v;n++}
+      if(c.pend||!row.crop){const v=c.auto?'':cropEnc(c,c.size);await cropSend(id,v);row.crop=v;n++;xRefresh([id])}
       const m=LS.get('katf_idcrop',{});if(m[id]&&JSON.stringify(m[id])===JSON.stringify(c)){delete m[id];LS.set('katf_idcrop',m)}}
     if(n)toast(`✓ ${n} ഫോട്ടോ ക്രോപ്പ് എല്ലാ ഡിവൈസിലേക്കും സേവ് ചെയ്തു`)}catch(_){}finally{cropBusy=false}
 }
