@@ -1171,7 +1171,11 @@ button.stat{font:inherit;text-align:left;border:1px solid var(--line,#eee);curso
 .idf-card{padding:10px;display:flex;flex-direction:column;gap:8px}
 .idf-pic{aspect-ratio:1000/1222;display:grid;place-items:center;background:#f3eef8;border-radius:10px;overflow:hidden;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
 .idf-pic img{width:100%;height:100%;object-fit:contain;display:block}
-.idf-card .btn{width:100%}
+.idf-card .btn{padding:7px 6px}.idf-card .idf-btns{gap:6px;margin-top:auto}
+.idf-chk{color:#a15c00;font-weight:700;font-size:12.5px;line-height:1.35}
+.idf-dlg{width:min(380px,94vw);border:0;border-radius:20px;padding:16px;margin:auto;color:var(--ink)}.idf-dlg::backdrop{background:rgba(20,6,36,.6)}
+.idf-dlg canvas{display:block;width:min(260px,100%);height:auto;margin:12px auto 0;border-radius:14%/11.5%;cursor:grab;touch-action:none}
+.idf-z{display:flex;align-items:center;gap:8px;margin:10px 0 14px;font-weight:800}.idf-z input{flex:1;min-width:0}
 @media(max-width:560px){.rfil.idf-fil{grid-template-columns:1fr 1fr}.idf-btns{grid-column:1/-1}.idf-grid{grid-template-columns:1fr 1fr;gap:10px}}
 </style>
 </head>
@@ -1724,6 +1728,13 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
         <div class="rsum"><b id="ifCount">0 കാർഡ്</b><input class="search" id="ifSearch" type="search" placeholder="പേര് / Reg ID / മൊബൈൽ തിരയുക" aria-label="ID കാർഡ് തിരയുക"></div>
         <div class="idf-grid" id="ifGrid"></div>
         <div style="text-align:center;margin:14px 0"><button class="btn ghost" type="button" id="ifMore" hidden>കൂടുതൽ കാണിക്കുക</button></div>
+        <dialog class="idf-dlg" id="ceDlg" aria-labelledby="ceT">
+          <div class="idf-ph"><b id="ceT"></b><button class="btn ghost sm" type="button" id="ceX" aria-label="അടയ്ക്കുക">✕</button></div>
+          <canvas id="ceCv" aria-label="ഫോട്ടോ ക്രോപ്പ്"></canvas>
+          <p class="mhint">ഫോട്ടോ വലിച്ചു നീക്കുക · സ്ലൈഡർ കൊണ്ട് സൂം ചെയ്യുക</p>
+          <div class="idf-z">−<input id="ceZ" type="range" min="1" max="6" step="0.01" value="1" aria-label="സൂം">+<button class="btn ghost sm" type="button" id="ceRot">⟳ തിരിക്കുക</button></div>
+          <div class="idf-btns"><button class="btn ghost sm" type="button" id="ceAuto">↺ ഓട്ടോ</button><button class="btn pri sm" type="button" id="ceOk" style="--c:#6a1b9a">✓ സേവ് ചെയ്യുക</button></div>
+        </dialog>
       </div>
 
       <div class="apanel" id="p-design" hidden>
@@ -3608,7 +3619,7 @@ API.status().then(r=>{if(r&&r.ok)applyStatus(r.open)}).catch(()=>{});
 /* ============================== ID കാർഡ് ഫുൾ (എല്ലാവരുടെയും കാർഡ് — PDF / JPG ZIP) ==============================
    ഫ്രെയിം + ഫോട്ടോ + QR (ഫോട്ടോയുടെ ഇടത്) + ID നമ്പർ (ഫോട്ടോയുടെ വലത്) + പേര്, സ്കൂൾ, ജില്ല.
    ഇവിടെ ഡൗൺലോഡ് ചെയ്യുന്നത് "പ്രിന്റ് ചെയ്തു" എന്ന് രേഖപ്പെടുത്തില്ല. */
-const IDF={photos:new Map(),shown:0,tok:0,busy:false,stop:false,PAGE:12,PART:300,POOL:4,urls:[],list:[]};
+const IDF={photos:new Map(),crops:new Map(),shown:0,tok:0,busy:false,stop:false,PAGE:12,PART:300,POOL:4,urls:[],list:[]};
 $('ifDist').innerHTML='<option value="ALL">എല്ലാ ജില്ലകളും (ALL)</option>'+DIST_KEYS.map(d=>`<option value="${d}">${d}</option>`).join('');
 function idfSubs(){const d=$('ifDist').value,s=$('ifSub');s.innerHTML='<option value="ALL">എല്ലാ ഉപജില്ലകളും (ALL)</option>'+(d==='ALL'?'':[...DISTRICTS[d]].sort().map(x=>`<option value="${x}">${x}</option>`).join(''));s.disabled=d==='ALL'}
 idfSubs();
@@ -3625,6 +3636,7 @@ function idfLayout(){
   const left=L.photo.x+L.photo.w,pad=Math.min(.035,(1-left)*.12);L.idno={x:left+pad,w:1-left-pad*2,cy:L.qr.y+L.qr.h/2};return L;
 }
 class IdfAuth extends Error{}
+class IdfFace extends Error{}
 /* ഫോട്ടോ: ഒരിക്കൽ എടുത്താൽ വീണ്ടും സെർവറിൽ നിന്ന് എടുക്കേണ്ടതില്ല (പുതുക്കുക / ലോഗ് ഔട്ട് വരെ) */
 async function idfPhoto(regNo,tries=3){
   if(IDF.photos.has(regNo))return IDF.photos.get(regNo);
@@ -3640,10 +3652,67 @@ async function idfPhoto(regNo,tries=3){
   }
   throw err;
 }
-/* → {blob (JPG), noPhoto} */
-async function idfCard(row){
-  const pb=await idfPhoto(row.regNo);let ph=null;
+/* ---------- ഓട്ടോ ക്രോപ്പ്: മുഖം കണ്ടെത്തി പാസ്‌പോർട്ട് രൂപത്തിൽ (ഫ്രെയിമിന്റെ ആകൃതി മാറുന്നില്ല) ----------
+   ഫോട്ടോ ഈ ഉപകരണത്തിൽ തന്നെയാണ് പരിശോധിക്കുന്നത്; പുറത്തേക്ക് അയയ്ക്കുന്നില്ല.
+   ക്രോപ്പ് = {r: 90° തിരിക്കൽ (0-3), cx, cy, w} — തിരിച്ച ചിത്രത്തിന്റെ അംശങ്ങളായി */
+const FACE_CDN='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/';
+let faceP=null,faceQ=Promise.resolve();
+const faceReady=()=>faceP||(faceP=(async()=>{
+  await loadScript(FACE_CDN+'dist/face-api.js');const F=window.faceapi;
+  try{await F.tf.setBackend('webgl')}catch(_){await F.tf.setBackend('cpu')}await F.tf.ready();
+  await F.nets.ssdMobilenetv1.loadFromUri(FACE_CDN+'model');return F})().catch(e=>{faceP=null;throw new Error('മുഖം തിരിച്ചറിയുന്ന ഭാഗം ലോഡ് ആയില്ല (ഇന്റർനെറ്റ്?)')}));
+function turned(im,r,max){const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,k=Math.min(1,(max||1e9)/Math.max(W,H)),w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k)),c=document.createElement('canvas');
+  c.width=r%2?h:w;c.height=r%2?w:h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.translate(c.width/2,c.height/2);x.rotate(r*Math.PI/2);x.drawImage(im,-w/2,-h/2,w,h);return c}
+/* ഫ്രെയിം നിറയുന്ന രീതിയിൽ, ചിത്രത്തിന് പുറത്തു പോകാതെ */
+function cropFit(c,W,H,A){const full=Math.min(1,H*A/W);c.w=Math.max(full*.08,Math.min(full,c.w));const h=c.w*W/A/H;c.cx=Math.max(c.w/2,Math.min(1-c.w/2,c.cx));c.cy=Math.max(h/2,Math.min(1-h/2,c.cy));return c}
+async function faceFind(im){
+  const F=await faceReady(),look=async r=>{const c=turned(im,r,640),d=await F.detectAllFaces(c,new F.SsdMobilenetv1Options({minConfidence:.3,maxResults:12}));
+    const L=d.map(o=>{const b=o.box,off=Math.hypot((b.x+b.width/2)/c.width-.5,(b.y+b.height/2)/c.height-.45);return {r,s:o.score,b,W:c.width,H:c.height,a:b.width*b.height,v:o.score*b.width*b.height*(1-.6*off)}}).sort((a,b)=>b.v-a.v);
+    c.width=0;if(!L.length)return null;L[0].many=L.slice(1).some(o=>o.s>.6&&o.a>L[0].a*.5);return L[0]};
+  let best=await look(0);
+  if(!best||best.s<.92)for(const r of [1,3,2]){const o=await look(r);if(o&&(!best||o.s>best.s+.1))best=o}   // ചരിഞ്ഞു കിടക്കുന്ന ഫോട്ടോ
+  return best}
+/* → {r,cx,cy,w,ok} ; ok=false → നേരിട്ട് പരിശോധിക്കേണ്ടത് */
+function faceCrop(regNo,im,A){
+  const run=async()=>{const f=await faceFind(im);
+    if(!f){const W=im.naturalWidth,H=im.naturalHeight;return {...cropFit({r:0,cx:.5,cy:.42,w:1},W,H,A),ok:false}}
+    const h=f.b.height/.47,cx=(f.b.x+f.b.width/2)/f.W,cy=(f.b.y+f.b.height/2+h*.015)/f.H;
+    return {...cropFit({r:f.r,cx,cy,w:h*A/f.W},f.W,f.H,A),ok:f.s>=.5&&!f.many&&!f.r}};
+  const p=faceQ.then(run);faceQ=p.catch(()=>{});return p}
+const cropSaved=(regNo,size)=>{const m=LS.get('katf_idcrop',{})[regNo];return m&&m.size===size?m:null};
+async function idfCrop(regNo,pb,im,A){
+  const m=cropSaved(regNo,pb.size);if(m)return {...m,ok:true};
+  const c=IDF.crops.get(regNo);if(c&&c.size===pb.size)return c;
+  const n=await faceCrop(regNo,im,A);n.size=pb.size;IDF.crops.set(regNo,n);return n}
+function cropDraw(im,c,A,OW){const t=c.r?turned(im,c.r):im,W=t.naturalWidth||t.width,H=t.naturalHeight||t.height,q=cropFit({...c},W,H,A),sw=q.w*W,sh=sw/A,o=document.createElement('canvas');
+  o.width=OW;o.height=Math.round(OW/A);const x=o.getContext('2d');x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.drawImage(t,q.cx*W-sw/2,q.cy*H-sh/2,sw,sh,0,0,o.width,o.height);return o}
+const idfAspect=()=>{const P=idfLayout().photo,[W,H]=cardSize();return P.w*W/(P.h*H)};
+
+/* ---------- കൈകൊണ്ട് ക്രോപ്പ് തിരുത്തൽ (ആവശ്യമെങ്കിൽ മാത്രം) ---------- */
+const CE={row:null};
+async function cropOpen(row){
+  try{const pb=await idfPhoto(row.regNo);if(!pb){toast('ഫോട്ടോ ലഭ്യമല്ല',true);return}
+    const u=URL.createObjectURL(pb),im=await loadImg(u);URL.revokeObjectURL(u);const A=idfAspect();
+    let c;try{c=await idfCrop(row.regNo,pb,im,A)}catch(_){c={r:0,cx:.5,cy:.42,w:1}}
+    Object.assign(CE,{row,im,A,size:pb.size,c:{r:c.r,cx:c.cx,cy:c.cy,w:c.w},src:turned(im,c.r,1400)});
+    $('ceT').textContent=row.regNo+' · '+row.name;$('ceDlg').showModal();cePaint(true)}
+  catch(e){toast('ലഭിച്ചില്ല: '+e.message,true)}}
+function cePaint(z){const s=CE.src,full=Math.min(1,s.height*CE.A/s.width);cropFit(CE.c,s.width,s.height,CE.A);const o=cropDraw(s,{...CE.c,r:0},CE.A,480),v=$('ceCv');v.width=o.width;v.height=o.height;v.getContext('2d').drawImage(o,0,0);if(z)$('ceZ').value=Math.min(6,full/CE.c.w)}
+$('ceZ').addEventListener('input',e=>{CE.c.w=Math.min(1,CE.src.height*CE.A/CE.src.width)/+e.target.value;cePaint()});
+$('ceRot').addEventListener('click',()=>{CE.c={r:(CE.c.r+1)%4,cx:.5,cy:.45,w:1};CE.src=turned(CE.im,CE.c.r,1400);cePaint(true)});
+{const v=$('ceCv');let g=null;v.addEventListener('pointerdown',e=>{g={x:e.clientX,y:e.clientY,cx:CE.c.cx,cy:CE.c.cy};v.setPointerCapture(e.pointerId)});
+  v.addEventListener('pointermove',e=>{if(!g)return;const k=CE.c.w*CE.src.width/v.getBoundingClientRect().width;CE.c.cx=g.cx-(e.clientX-g.x)*k/CE.src.width;CE.c.cy=g.cy-(e.clientY-g.y)*k/CE.src.height;cePaint()});
+  const end=()=>g=null;v.addEventListener('pointerup',end);v.addEventListener('pointercancel',end)}
+function ceDone(save){const m=LS.get('katf_idcrop',{}),id=CE.row.regNo;if(save)m[id]={...CE.c,size:CE.size};else delete m[id];
+  if(!LS.set('katf_idcrop',m)){toast('ഈ ബ്രൗസറിൽ സേവ് ചെയ്യാനായില്ല',true);return}$('ceDlg').close();const el=[...$('ifGrid').querySelectorAll('.idf-card')].find(x=>x.dataset.id===id);if(el)idfFill(el,CE.row,IDF.tok);toast(save?'✓ ക്രോപ്പ് സേവ് ചെയ്തു':'✓ ഓട്ടോ ക്രോപ്പ് തിരിച്ചു വന്നു')}
+$('ceOk').addEventListener('click',()=>ceDone(true));$('ceAuto').addEventListener('click',()=>ceDone(false));$('ceX').addEventListener('click',()=>$('ceDlg').close());
+
+/* → {blob (JPG), noPhoto, check} */
+async function idfCard(row,strict){
+  const pb=await idfPhoto(row.regNo);let ph=null,check=false;
   if(pb){const u=URL.createObjectURL(pb);try{ph=await loadImg(u)}catch(_){}finally{URL.revokeObjectURL(u)}}
+  if(ph){const A=idfAspect();let c;try{c=await idfCrop(row.regNo,pb,ph,A)}catch(e){if(strict)throw new IdfFace(e.message);c={r:0,cx:.5,cy:.42,w:1,ok:false};if(!IDF.warned){IDF.warned=1;toast(e.message,true)}}
+    check=!c.ok;ph=cropDraw(ph,c,A,Math.round(idfLayout().photo.w*cardSize()[0]*1.5))}
   const L=idfLayout(),top=await renderCard(row,ph,{print:true,layout:L}),W=top.width,H=top.height;
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,W,H);const bg=cardBg()||BUILTIN_IMG;if(bg)x.drawImage(bg,0,0,W,H);
@@ -3655,7 +3724,7 @@ async function idfCard(row){
   x.fillStyle='#2b0a4a';x.fillText(row.regNo,cx,cy+s*.35);
   x.fillStyle='#7b1fa2';x.font=`700 ${Math.round(s*.62)}px KPop, sans-serif`;x.fillText('ID NO',cx,cy-s*.75);
   const blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('image')),'image/jpeg',.92));
-  top.width=c.width=0;return {blob,noPhoto:!ph,w:W,h:H};
+  top.width=c.width=0;return {blob,noPhoto:!ph,check,w:W,h:H};
 }
 
 /* ---------- കാർഡുകളുടെ ലിസ്റ്റ് ---------- */
@@ -3666,15 +3735,19 @@ function idfRender(){
   if(!IDF.list.length){$('ifGrid').innerHTML='<div class="empty" style="grid-column:1/-1">ഈ തിരഞ്ഞെടുപ്പിൽ രജിസ്ട്രേഷനുകൾ ഇല്ല</div>';$('ifMore').hidden=true;return}
   idfMore();
 }
+async function idfFill(el,row,tok){
+  try{const o=await idfCard(row);if(tok!==IDF.tok)return;const u=URL.createObjectURL(o.blob);IDF.urls.push(u);
+    el.querySelector('.idf-pic').innerHTML=`<img src="${u}" alt="${esc(row.regNo+' '+row.name)}">`;el.querySelector('.idf-chk').hidden=!o.check;
+    const b=el.querySelector('.dl');b.disabled=false;b.onclick=()=>saveBlob(o.blob,idfName(row)+'.jpg');const k=el.querySelector('.cr');k.disabled=o.noPhoto;k.onclick=()=>cropOpen(row)}
+  catch(e){if(tok!==IDF.tok)return;el.querySelector('.idf-pic').textContent=row.regNo+' — ലഭിച്ചില്ല';if(e instanceof IdfAuth){toast(e.message,true);return 'auth'}}
+}
 async function idfMore(){
   const tok=IDF.tok,rows=IDF.list.slice(IDF.shown,IDF.shown+IDF.PAGE);IDF.shown+=rows.length;$('ifMore').hidden=IDF.shown>=IDF.list.length;
-  $('ifGrid').insertAdjacentHTML('beforeend',rows.map(r=>`<div class="card idf-card" data-id="${esc(r.regNo)}"><div class="idf-pic"><span class="spin"></span></div><button class="btn ghost sm" type="button" disabled>⬇ JPG</button></div>`).join(''));
+  $('ifGrid').insertAdjacentHTML('beforeend',rows.map(r=>`<div class="card idf-card" data-id="${esc(r.regNo)}"><div class="idf-pic"><span class="spin"></span></div><small class="idf-chk" hidden>⚠ മുഖം ഉറപ്പില്ല; ക്രോപ്പ് നോക്കുക</small><div class="idf-btns"><button class="btn ghost sm cr" type="button" disabled>✂ ക്രോപ്പ്</button><button class="btn ghost sm dl" type="button" disabled>⬇ JPG</button></div></div>`).join(''));
   const els=[...$('ifGrid').querySelectorAll('.idf-card')].slice(-rows.length);
   try{await ensureTemplate()}catch(_){}
   let i=0;const work=async()=>{while(i<rows.length&&tok===IDF.tok){const n=i++,el=els[n];
-    try{const o=await idfCard(rows[n]);if(tok!==IDF.tok)return;const u=URL.createObjectURL(o.blob);IDF.urls.push(u);
-      el.querySelector('.idf-pic').innerHTML=`<img src="${u}" alt="${esc(rows[n].regNo+' '+rows[n].name)}">`;const b=el.querySelector('.btn');b.disabled=false;b.onclick=()=>saveBlob(o.blob,idfName(rows[n])+'.jpg')}
-    catch(e){if(tok!==IDF.tok)return;el.querySelector('.idf-pic').textContent=rows[n].regNo+' — ലഭിച്ചില്ല';if(e instanceof IdfAuth){toast(e.message,true);return}}}};
+    if(await idfFill(el,rows[n],tok)==='auth')return}};
   await Promise.all([work(),work(),work()]);
 }
 
@@ -3714,7 +3787,7 @@ function idfFiles(list,kind){
 async function idfExport(kind,only){
   if(IDF.busy)return;const list=only||idfList();if(!list.length){toast('ഈ തിരഞ്ഞെടുപ്പിൽ രജിസ്ട്രേഷനുകൾ ഇല്ല',true);return}
   IDF.busy=true;IDF.stop=false;$('ifPdf').disabled=$('ifZip').disabled=true;$('ifOut').innerHTML='';$('ifProg').hidden=false;$('ifBar').style.width='0';$('ifPT').textContent='തയ്യാറാക്കുന്നു…';
-  const files=idfFiles(list,kind).map(f=>only?{...f,name:f.name.replace(/(\.\w+)$/,'_BALANCE$1')}:f),bad=[],nop=[],made=[],total=list.length;let done=0,fatal=null,lock=null;
+  const files=idfFiles(list,kind).map(f=>only?{...f,name:f.name.replace(/(\.\w+)$/,'_BALANCE$1')}:f),bad=[],nop=[],chk=[],made=[],total=list.length;let done=0,fatal=null,lock=null;
   const leave=e=>{e.preventDefault();e.returnValue=''};addEventListener('beforeunload',leave);
   try{lock=await navigator.wakeLock.request('screen')}catch(_){}
   try{
@@ -3722,7 +3795,7 @@ async function idfExport(kind,only){
     for(const f of files){
       const res=new Array(f.rows.length);let i=0;
       const work=async()=>{while(i<f.rows.length&&!IDF.stop&&!fatal){const n=i++,row=f.rows[n];
-        try{const o=await idfCard(row);res[n]={...o,row};if(o.noPhoto)nop.push(row)}catch(e){if(e instanceof IdfAuth){fatal=e;return}if(!IDF.stop)bad.push(row)}
+        try{const o=await idfCard(row,true);res[n]={...o,row};if(o.check)chk.push(row);if(o.noPhoto)nop.push(row)}catch(e){if(e instanceof IdfAuth||e instanceof IdfFace){fatal=e;return}if(!IDF.stop)bad.push(row)}
         done++;$('ifPT').textContent=`${done} / ${total} കാർഡ് തയ്യാറായി`;$('ifBar').style.width=done/total*100+'%'}};
       await Promise.all(Array.from({length:IDF.POOL},work));
       if(fatal)throw fatal;if(IDF.stop)break;
@@ -3739,6 +3812,7 @@ async function idfExport(kind,only){
     const ids=a=>a.map(r=>`<b>${esc(r.regNo)}</b> ${esc(r.name)}`).join(', ');
     $('ifOut').innerHTML=(bad.length?`<div class="warnbox">⚠ ${bad.length} പേരുടെ വിവരം സെർവറിൽ നിന്ന് ലഭിച്ചില്ല; അവരുടെ കാർഡ് ഫയലിൽ ഇല്ല: ${ids(bad)}<br><button class="btn ghost sm" type="button" id="ifRetry" style="margin-top:8px">↻ ഇവരുടേത് മാത്രം വീണ്ടും എടുക്കുക</button></div>`:'')
       +(nop.length?`<div class="warnbox">${nop.length} പേരുടെ ഫോട്ടോ ലഭ്യമല്ല; ഫോട്ടോ ഇല്ലാതെയാണ് കാർഡ്: ${ids(nop)}</div>`:'')
+      +(chk.length?`<div class="warnbox">${chk.length} പേരുടെ ഫോട്ടോ ഒന്നു നോക്കുക (മുഖം വ്യക്തമല്ല, ഒന്നിലധികം മുഖമുണ്ട്, അല്ലെങ്കിൽ ചരിഞ്ഞ ഫോട്ടോ തിരിച്ചതാണ്). ID തിരഞ്ഞ് "✂ ക്രോപ്പ്" അമർത്തി ശരിയാക്കുക: ${ids(chk)}</div>`:'')
       +(made.length?`<div class="card idf-files"><b>✓ തയ്യാറായ ഫയലുകൾ</b><p class="mhint">ഏതെങ്കിലും ഫയൽ തനിയെ ഡൗൺലോഡ് ആയില്ലെങ്കിൽ ഇവിടെ അമർത്തുക.</p><ul>${made.map((f,i)=>`<li><span>${esc(f.name)} · ${f.n} · ${(f.blob.size/1048576).toFixed(1)} MB</span><button class="btn ghost sm" type="button" data-f="${i}">⬇</button></li>`).join('')}</ul></div>`:'');
     $('ifOut').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=made[+b.dataset.f];saveBlob(f.blob,f.name)});
     if(bad.length)$('ifRetry').onclick=()=>idfExport(kind,bad);
@@ -3749,8 +3823,8 @@ $('ifStop').addEventListener('click',()=>{IDF.stop=true;$('ifPT').textContent='�
 $('ifDist').addEventListener('change',()=>{idfSubs();idfRender()});$('ifSub').addEventListener('change',idfRender);$('ifSort').addEventListener('change',idfRender);
 {let t;$('ifSearch').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(idfRender,400)})}
 $('ifMore').addEventListener('click',idfMore);
-$('refreshBtn').addEventListener('click',()=>{IDF.photos=new Map()});
-$('logoutBtn').addEventListener('click',()=>{IDF.stop=true;IDF.photos=new Map();IDF.tok++;IDF.urls.forEach(u=>URL.revokeObjectURL(u));IDF.urls=[];$('ifGrid').innerHTML=$('ifOut').innerHTML=''});
+$('refreshBtn').addEventListener('click',()=>{IDF.photos=new Map();IDF.crops=new Map()});
+$('logoutBtn').addEventListener('click',()=>{IDF.stop=true;IDF.photos=new Map();IDF.crops=new Map();IDF.tok++;IDF.urls.forEach(u=>URL.revokeObjectURL(u));IDF.urls=[];$('ifGrid').innerHTML=$('ifOut').innerHTML=''});
 
 </script>
 </body>
