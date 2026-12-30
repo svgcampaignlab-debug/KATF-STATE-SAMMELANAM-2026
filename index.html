@@ -3722,11 +3722,24 @@ function turned(im,r,max){const W=im.naturalWidth||im.width,H=im.naturalHeight||
   c.width=r%2?h:w;c.height=r%2?w:h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.translate(c.width/2,c.height/2);x.rotate(r*Math.PI/2);x.drawImage(im,-w/2,-h/2,w,h);return c}
 /* ഫ്രെയിം നിറയുന്ന രീതിയിൽ, ചിത്രത്തിന് പുറത്തു പോകാതെ */
 function cropFit(c,W,H,A){const full=Math.min(1,H*A/W);c.w=Math.max(full*.08,Math.min(full,c.w));const h=c.w*W/A/H;c.cx=Math.max(c.w/2,Math.min(1-c.w/2,c.cx));c.cy=Math.max(h/2,Math.min(1-h/2,c.cy));return c}
+/* ഗ്രാഫിക്സ് ചിപ്പ് (WebGL) തളർന്നാൽ മുഖം കിട്ടാതാകും; അപ്പോൾ GPU ഇല്ലാത്ത WASM രീതിയിലേക്ക് മാറുന്നു */
+let faceSafe=null;
+const faceToSafe=()=>faceSafe||(faceSafe=(async()=>{const F=await faceReady();
+  F.tf.setWasmPaths('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/');if(!await F.tf.setBackend('wasm'))await F.tf.setBackend('cpu');await F.tf.ready();
+  await F.nets.ssdMobilenetv1.loadFromUri(FACE_CDN+'model');return F})().catch(e=>{faceSafe=null;throw e}));
+/* pad: ഫോട്ടോ ചെറുതാക്കി ചുറ്റും ഇടം വിട്ട് — മങ്ങിയതും ഫ്രെയിം നിറഞ്ഞതുമായ മുഖങ്ങൾ കിട്ടാൻ */
+async function faceLook(im,pad){
+  const F=await faceReady();let c=turned(im,0,pad?300:640);const W=c.width,H=c.height,X=pad?Math.round((640-W)/2):0,Y=pad?Math.round((640-H)/2):0;
+  if(pad){const p=document.createElement('canvas');p.width=p.height=640;const x=p.getContext('2d');x.fillStyle='#8a8a8a';x.fillRect(0,0,640,640);x.drawImage(c,X,Y);c.width=0;c=p}
+  try{const d=await F.detectAllFaces(c,new F.SsdMobilenetv1Options({minConfidence:.3,maxResults:12}));
+    const L=d.filter(o=>isFinite(o.score)&&o.box.width>4&&o.box.height>4).map(o=>{const b={x:o.box.x-X,y:o.box.y-Y,width:o.box.width,height:o.box.height},off=Math.hypot((b.x+b.width/2)/W-.5,(b.y+b.height/2)/H-.45);return {s:o.score,b,W,H,a:b.width*b.height,v:o.score*b.width*b.height*(1-.6*off)}}).sort((a,b)=>b.v-a.v);
+    if(!L.length)return null;L[0].many=L.slice(1).some(o=>o.s>.6&&o.a>L[0].a*.5);return L[0]}   // ഫോട്ടോ ഒരിക്കലും തനിയെ തിരിക്കില്ല
+  finally{c.width=0}}
 async function faceFind(im){
-  const F=await faceReady(),look=async r=>{const c=turned(im,r,640),d=await F.detectAllFaces(c,new F.SsdMobilenetv1Options({minConfidence:.3,maxResults:12}));
-    const L=d.map(o=>{const b=o.box,off=Math.hypot((b.x+b.width/2)/c.width-.5,(b.y+b.height/2)/c.height-.45);return {r,s:o.score,b,W:c.width,H:c.height,a:b.width*b.height,v:o.score*b.width*b.height*(1-.6*off)}}).sort((a,b)=>b.v-a.v);
-    c.width=0;if(!L.length)return null;L[0].many=L.slice(1).some(o=>o.s>.6&&o.a>L[0].a*.5);return L[0]};
-  return look(0)}   // ഫോട്ടോ ഒരിക്കലും തനിയെ തിരിക്കില്ല: രജിസ്റ്റർ ചെയ്ത അതേ ദിശ
+  let f=null,err=null;try{f=await faceLook(im)||await faceLook(im,1)}catch(e){if(!window.faceapi)throw e;err=e}
+  if(f||faceSafe&&!err)return f;
+  if(!faceSafe)try{await faceToSafe();return await faceLook(im)||await faceLook(im,1)}catch(e){if(!err)return null}
+  throw err}
 /* → {r,cx,cy,w,ok} ; ok=false → നേരിട്ട് പരിശോധിക്കേണ്ടത് */
 function faceCrop(regNo,im,A){
   const run=async()=>{const f=await faceFind(im);
@@ -3769,11 +3782,14 @@ async function ceDone(save){
 $('ceOk').addEventListener('click',()=>ceDone(true));$('ceAuto').addEventListener('click',()=>ceDone(false));$('ceX').addEventListener('click',()=>$('ceDlg').close());
 
 /* → {blob (JPG), noPhoto, check} */
+/* Ultra HD കാർഡിന് മെമ്മറി കൂടുതൽ വേണം: വലിയ ചിത്രം വരയ്ക്കുന്നത് ഒരു സമയം ഒരെണ്ണം; മുഖം കണ്ടെത്തലും AI-യും ഒപ്പം നടക്കും */
+let idfQ=Promise.resolve();
 async function idfCard(row,strict){
   const pb=await idfPhoto(row.regNo);let ph=null,check=false;
   if(pb){const u=URL.createObjectURL(pb);try{ph=await loadImg(u)}catch(_){}finally{URL.revokeObjectURL(u)}}
   if(ph){const A=idfAspect();let c;try{c=await idfCrop(row.regNo,pb,ph,A)}catch(e){if(strict)throw new IdfFace(e.message);c={r:0,cx:.5,cy:.42,w:1,ok:false};if(!IDF.warned){IDF.warned=1;toast(e.message,true)}}
     check=!c.ok;const pw=idfLayout().photo.w*hdSize()[0];if(hdOn()){const nat=Math.round(c.w*((c.r%2?ph.naturalHeight:ph.naturalWidth)));ph=await hdPhoto([row.regNo,pb.size,c.r,c.cx,c.cy,c.w,A.toFixed(3)].join('|'),cropDraw(ph,c,A,Math.max(144,Math.min(nat,Math.round(pw*1.5)))),Math.round(pw))}else ph=cropDraw(ph,c,A,Math.round(pw*1.5))}
+  const draw=async()=>{
   const L=idfLayout(),top=await renderCard(row,ph,{print:true,layout:L,size:hdSize()}),W=top.width,H=top.height;
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,W,H);x.imageSmoothingQuality='high';const bg=await hdBg();if(bg)x.drawImage(bg,0,0,W,H);
@@ -3785,7 +3801,8 @@ async function idfCard(row,strict){
   x.fillStyle='#2b0a4a';x.fillText(row.regNo,cx,cy+s*.35);
   x.fillStyle='#7b1fa2';x.font=`700 ${Math.round(s*.62)}px KPop, sans-serif`;x.fillText('ID NO',cx,cy-s*.75);
   const blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('image')),'image/jpeg',.92));
-  top.width=c.width=0;return {blob,noPhoto:!ph,check,w:W,h:H};
+  top.width=c.width=0;return {blob,noPhoto:!ph,check,w:W,h:H};};
+  const p=idfQ.then(draw);idfQ=p.catch(()=>{});return p;
 }
 
 /* ---------- കാർഡുകളുടെ ലിസ്റ്റ് ---------- */
@@ -4053,9 +4070,8 @@ async function hdBg(){const bg=cardBg()||BUILTIN_IMG;if(bg!==BUILTIN_IMG||!hdOn(
 const HD_WORKER=`
 const C='https://cdn.jsdelivr.net/npm/';importScripts(C+'@tensorflow/tfjs@4.11.0/dist/tf.min.js',C+'@tensorflow/tfjs-backend-wasm@4.11.0/dist/tf-backend-wasm.min.js');
 let M=null;
-const gpu=()=>{try{const g=new OffscreenCanvas(1,1).getContext('webgl2');if(!g)return false;const e=g.getExtension('WEBGL_debug_renderer_info'),n=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'';return !/swiftshader|llvmpipe|software|basic render/i.test(n)}catch(_){return false}};
 const load=()=>M||(M=(async()=>{tf.wasm.setWasmPaths(C+'@tensorflow/tfjs-backend-wasm@4.11.0/dist/');
-  let ok=false;if(gpu())try{ok=await tf.setBackend('webgl')}catch(_){}if(!ok)await tf.setBackend('wasm');await tf.ready();
+  await tf.setBackend('wasm');await tf.ready();   // GPU ഉപയോഗിക്കുന്നില്ല: ചില ഉപകരണങ്ങളിൽ ഫോട്ടോ കറുത്തുപോകും
   return tf.loadLayersModel(C+'@upscalerjs/esrgan-medium@1.0.0/models/x4/model.json')})().catch(e=>{M=null;throw e}));
 onmessage=async e=>{const {id,buf,w,h}=e.data;try{const m=await load();
   const y=tf.tidy(()=>{const P=6,rgb=tf.tensor3d(new Uint8Array(buf),[h,w,4],'int32').slice([0,0,0],[h,w,3]).toFloat(),p=tf.mirrorPad(rgb,[[P,P],[P,P],[0,0]],'symmetric').expandDims(0);
@@ -4083,22 +4099,26 @@ function realWidth(src){
 function polish(c,amt){
   const w=c.width,h=c.height,x=c.getContext('2d',{willReadFrequently:true}),im=x.getImageData(0,0,w,h),d=im.data,n=w*h,Y=new Float32Array(n),H=new Uint32Array(256);
   for(let i=0,j=0;i<n;i++,j+=4){Y[i]=d[j]*.299+d[j+1]*.587+d[j+2]*.114;H[Y[i]|0]++}
-  const pc=p=>{let s=0;for(let i=0;i<256;i++){s+=H[i];if(s>=n*p)return i}return 255},lo=pc(.005),hi=pc(.995),md=pc(.5);
-  const a=Math.min(18,lo)*.8,g=Math.min(1.22,Math.max(1,250/Math.max(60,hi-a))),gm=md<95?Math.max(.78,1-(95-md)/95*.4):1,T=new Float32Array(256);for(let i=0;i<256;i++)T[i]=255*Math.pow(Math.min(1,Math.max(0,(i-a)*g/255)),gm);
+  const pc=p=>{let s=0;for(let i=0;i<256;i++){s+=H[i];if(s>=n*p)return i}return 255},hi=pc(.995),md=pc(.5);
+  const g=Math.min(1.22,Math.max(1,250/Math.max(60,hi))),gm=md<95?Math.max(.78,1-(95-md)/95*.4):1,T=new Float32Array(256);for(let i=0;i<256;i++)T[i]=255*Math.pow(Math.min(1,Math.max(0,i*g/255)),gm);
   const R=Math.max(1,Math.round(w/500)),blur=(S,stX,stY,nX,nY)=>{const O=new Float32Array(n),k=2*R+1;for(let q=0;q<nY;q++){let o=q*stY,s=0;for(let i=-R;i<=R;i++)s+=S[o+Math.min(nX-1,Math.max(0,i))*stX];for(let i=0;i<nX;i++){O[o+i*stX]=s/k;s+=S[o+Math.min(nX-1,i+R+1)*stX]-S[o+Math.max(0,i-R)*stX]}}return O};
   let B=Y;for(let i=0;i<2;i++)B=blur(blur(B,1,w,w,h),w,1,h,w);
   for(let i=0,j=0;i<n;i++,j+=4){let e=Y[i]-B[i];e=Math.abs(e)<1.2?0:e;e=Math.max(-22,Math.min(22,e*amt));const y=Y[i],m=(T[y|0]+.5)/((y|0)+.5);d[j]=d[j]*m+e;d[j+1]=d[j+1]*m+e;d[j+2]=d[j+2]*m+e}
   x.putImageData(im,0,0);return c}
+/* മെച്ചപ്പെടുത്തിയത് യഥാർത്ഥ ഫോട്ടോ തന്നെയാണോ? കറുപ്പോ നിറവ്യത്യാസമോ വന്നാൽ false */
+function sameLook(a,b,up){const g=c=>resz(c,16,20).getContext('2d').getImageData(0,0,16,20).data,A=g(a),B=g(b);let bad=0,sum=0;
+  for(let i=0;i<A.length;i+=4){const x=A[i]*.3+A[i+1]*.59+A[i+2]*.11,y=B[i]*.3+B[i+1]*.59+B[i+2]*.11;sum+=y-x;if(B[i+3]<250||y<x-18||y>x+up)bad++}
+  return bad<=6&&sum/320>-6}
 /* ക്രോപ്പ് ചെയ്ത ഫോട്ടോ → അവസാന വലുപ്പത്തിൽ, വ്യക്തമാക്കിയത് */
 function hdPhoto(key,crop,OW){
   if(HD.cache.has(key))return loadBlob(HD.cache.get(key));
   const run=async()=>{
     const OH=Math.round(OW*crop.height/crop.width),rw=realWidth(crop);let c,ai=false;
     if(rw<=330&&HD.fail<2){const iw=rw<=150?144:rw<=230?208:272;
-      try{c=resz(await hdAsk(resz(crop,iw,iw*crop.height/crop.width)),OW,OH);ai=true;HD.fail=0}
-      catch(e){if(++HD.fail===2)toast('AI ഫോട്ടോ മെച്ചപ്പെടുത്തൽ ഈ ഉപകരണത്തിൽ ലഭ്യമല്ല; സാധാരണ രീതിയിൽ വ്യക്തമാക്കുന്നു',true)}}
+      try{c=resz(await hdAsk(resz(crop,iw,iw*crop.height/crop.width)),OW,OH);if(!sameLook(crop,c,18))throw new Error('look');ai=true;HD.fail=0}
+      catch(e){c=null;if(++HD.fail===2)toast('AI ഫോട്ടോ മെച്ചപ്പെടുത്തൽ ഈ ഉപകരണത്തിൽ ലഭ്യമല്ല; സാധാരണ രീതിയിൽ വ്യക്തമാക്കുന്നു',true)}}
     if(!c)c=resz(crop,OW,OH);
-    polish(c,rw<=150?1.5:rw<=330?1.1:rw<700?.8:.45);if(ai)HD.A++;
+    polish(c,rw<=150?1.5:rw<=330?1.1:rw<700?.8:.45);if(!sameLook(crop,c,70)){c=resz(crop,OW,OH);ai=false}if(ai)HD.A++;
     const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));if(HD.cache.size>1500)HD.cache.delete(HD.cache.keys().next().value);if(b)HD.cache.set(key,b);return c};
   const p=HD.q.then(run);HD.q=p.catch(()=>{});return p}
 async function loadBlob(b){const u=URL.createObjectURL(b);try{return await loadImg(u)}finally{URL.revokeObjectURL(u)}}
