@@ -1201,6 +1201,18 @@ button.xtn{cursor:pointer}button.xtn:hover{color:var(--k)}button.xtn:focus-visib
 .xlive:not(.on):not(.bad){display:none}
 .hw.flash{opacity:1!important}
 .xpdf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px}.xpdf span{font-size:13px;font-weight:600;color:var(--muted)}
+/* ---------- എന്റെ വിവരങ്ങൾ തിരുത്തുക ---------- */
+.xelab{display:block;font-weight:800;font-size:17px;margin-bottom:10px}#xeFM{margin:8px 2px 0;font-weight:700;font-size:14.5px;color:var(--red)}#xeFM:empty{display:none}
+.xeform{max-width:680px}.xeform[hidden]{display:none}
+.xehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 14px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.xehead small{display:block;color:var(--muted);font-weight:700;font-size:13px}.xehead b{display:block;white-space:nowrap;font-family:var(--en);font-weight:900;font-size:clamp(21px,6.2vw,27px);line-height:1.15;color:var(--red)}.xehead .btn{flex:none}.xehead span{font-family:var(--en);font-weight:700;font-size:14.5px;color:var(--ink2)}
+.xenote{margin:0 0 18px;padding:11px 14px;border-radius:14px;font-weight:700;line-height:1.5;background:#eefaf2;color:#17693a}.xenote.need{background:#fff4e0;color:#8a5200}
+.xech{font-style:normal;margin-left:auto;padding:2px 10px;border-radius:99px;background:#eadcf7;color:#5b1587;font-size:12px;font-weight:800}.xech[hidden]{display:none}
+.xeform .fld.bad .hint{color:var(--red)}.xeform .fld .hint:empty{min-height:0;margin:0}
+.xefoot{margin:14px 0 0;text-align:center;color:var(--muted);font-weight:600;font-size:14px}
+.xeok{max-width:560px;margin:0 auto;text-align:center}.xeok h3{margin:4px 0;font-size:24px;color:#17693a}.xeok p{margin:0;font-weight:700;color:var(--ink2)}
+.xshare p{margin:0 0 10px;font-weight:600;color:var(--ink2);line-height:1.55}.xurl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--soft)}.xurl code{flex:1 1 220px;overflow-wrap:anywhere;font-weight:700;font-size:14.5px}
+@media(max-width:560px){#xeFind .srow{flex-direction:column}#xeFind .srow .btn{width:100%}#xeFind .srow .inp{flex:none}}
 </style>
 </head>
 <body>
@@ -1424,6 +1436,38 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
     <div class="sres" id="sRes"></div>
   </section>
 
+
+  <!-- ============================ EDIT MY REGISTRATION (പൊതു ലിങ്ക്) ============================ -->
+  <section class="screen" id="s-edit" aria-label="രജിസ്ട്രേഷൻ വിവരങ്ങൾ തിരുത്തുക">
+    <div class="ph"><h2><span>EDIT REGISTRATION</span>എന്റെ വിവരങ്ങൾ തിരുത്തുക</h2></div>
+    <form class="card sbox" id="xeFind" novalidate>
+      <label for="xeMobile" class="xelab">രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ നൽകുക</label>
+      <div class="srow"><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span class="pref">+91</span><input id="xeMobile" class="mob" type="tel" inputmode="numeric" maxlength="10" placeholder="10 അക്ക നമ്പർ" autocomplete="tel-national"></div>
+        <button class="btn pri" type="submit" id="xeGo" style="--c:#6a1b9a">എന്റെ വിവരങ്ങൾ കാണുക</button></div>
+      <p class="hint" id="xeFM" role="alert"></p>
+    </form>
+    <form class="card form xeform" id="xeForm" novalidate autocomplete="off" hidden>
+      <div class="xehead"><div><small>രജിസ്ട്രേഷൻ ID</small><b id="xeReg"></b><span id="xeMob"></span></div><button type="button" class="btn ghost sm" id="xeOther">മറ്റൊരു നമ്പർ</button></div>
+      <p class="xenote" id="xeNote"></p>
+      <div class="fld" data-xf="days"><label>പങ്കെടുക്കുന്ന ദിവസം <small>Attending Day</small><span class="req">*</span><em class="xech" hidden>തിരുത്തി</em></label>
+        <div class="dayopts" role="radiogroup" aria-label="പങ്കെടുക്കുന്ന ദിവസം">
+          <label class="dopt"><input type="radio" name="xeDay" value="10"><span><b>10/01/2027</b><small>ഞായറാഴ്ച</small></span></label>
+          <label class="dopt"><input type="radio" name="xeDay" value="11"><span><b>11/01/2027</b><small>തിങ്കളാഴ്ച</small></span></label>
+          <label class="dopt both"><input type="radio" name="xeDay" value="10,11"><span><b>10 &amp; 11</b><small>രണ്ട് ദിവസവും (ഞായർ, തിങ്കൾ)</small></span></label>
+        </div><p class="hint"></p></div>
+          <div class="fld" data-xf="name"><label for="xe-name">മുഴുവൻ പേര് <small>Full Name</small><span class="req">*</span><em class="xech" hidden>തിരുത്തി</em></label><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><input id="xe-name" maxlength="50" spellcheck="false" class="up" type="text" autocapitalize="characters"></div><p class="hint"></p></div>
+          <div class="fld" data-xf="school"><label for="xe-school">സ്കൂളിന്റെ പേര് <small>School Name</small><span class="req">*</span><em class="xech" hidden>തിരുത്തി</em></label><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.500 2.700 3 6 3s6-1.500 6-3v-5"/></svg><input id="xe-school" maxlength="100" spellcheck="false" class="up" type="text" autocapitalize="characters"></div><p class="hint"></p></div>
+        <div class="two">
+          <div class="fld sel" data-xf="district"><label for="xe-district">ജില്ല <small>District</small><span class="req">*</span><em class="xech" hidden>തിരുത്തി</em></label><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><select id="xe-district"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div><p class="hint"></p></div>
+          <div class="fld sel" data-xf="sub"><label for="xe-sub">ഉപജില്ല <small>Sub District</small><span class="req">*</span><em class="xech" hidden>തിരുത്തി</em></label><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M10 21v-5h4v5"/></svg><select id="xe-sub"></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div><p class="hint"></p></div>
+        </div>
+          <div class="fld" data-xf="email"><label for="xe-email">ഇമെയിൽ <small>Email ID</small><span class="req">*</span><em class="xech" hidden>തിരുത്തി</em></label><div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg><input id="xe-email" maxlength="100" spellcheck="false" class="em" type="email" inputmode="email" autocapitalize="off"></div><p class="hint"></p></div>
+      <button type="submit" class="btn yel submit" id="xeSave">✓ സേവ് ചെയ്യുക</button>
+      <div class="ferr" id="xeErr" role="alert" hidden></div>
+      <p class="xefoot">മൊബൈൽ നമ്പർ മാറ്റണമെങ്കിൽ സംഘാടകരെ ബന്ധപ്പെടുക.</p>
+    </form>
+    <div id="xeDone" hidden></div>
+  </section>
 
   <!-- ============================ LOCATION ============================ -->
   <section class="screen" id="s-location" aria-label="സമ്മേളന നഗരി">
@@ -1737,6 +1781,14 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
             <div class="ls" style="--c:#0b8aa6"><b id="rmSms">0</b><span>SMS / WhatsApp അയച്ചവർ</span></div>
             <div class="ls" style="--c:#f08c2e"><b id="rmMail">0</b><span>ഇമെയിൽ റിമൈൻഡർ അയച്ചവർ</span></div>
           </div>
+        </div>
+
+        <div class="card remmsg xshare">
+          <h4>👥 WhatsApp ഗ്രൂപ്പുകളിലേക്ക്: എല്ലാവർക്കും ഒരേ ലിങ്ക്</h4>
+          <p>ലിങ്കിൽ അമർത്തി സ്വന്തം മൊബൈൽ നമ്പർ നൽകിയാൽ അവരവരുടെ വിവരങ്ങൾ തെളിയും. ദിവസം ചേർക്കാനും പേര്, സ്കൂൾ, ജില്ല, ഉപജില്ല, ഇമെയിൽ എന്നിവ തിരുത്താനും കഴിയും.</p>
+          <div class="xurl"><code id="xsUrl"></code><button type="button" class="btn ghost sm" id="xsCopyL">🔗 ലിങ്ക് മാത്രം കോപ്പി</button></div>
+          <label>ഗ്രൂപ്പിൽ അയയ്ക്കാനുള്ള സന്ദേശം <small>({LINK} എന്നിടത്ത് ലിങ്ക് വരും)</small><textarea id="xsMsg" rows="7"></textarea></label>
+          <div class="rmbtns" style="margin-top:10px"><button type="button" class="btn pri sm" id="xsWa" style="--c:#1c8a3f">🟢 WhatsApp-ൽ അയയ്ക്കുക</button><button type="button" class="btn pri sm" id="xsCopy" style="--c:#6a1b9a">📋 സന്ദേശം കോപ്പി</button><button type="button" class="btn ghost sm" id="xsReset">↺ പഴയ സന്ദേശം</button></div>
         </div>
 
         <div class="card remmsg">
@@ -2252,7 +2304,7 @@ function tick(){const now=Date.now(),d=Math.max(0,EVENT-now),p=n=>String(n).padS
 tick();setInterval(tick,1000);
 
 /* ============================== router ============================== */
-const PAGES={home:['KATF','69-ആം സംസ്ഥാന സമ്മേളനം'],register:['REGISTRATION','സംസ്ഥാന സമ്മേളന രജിസ്ട്രേഷൻ'],location:['LOCATION','സമ്മേളന നഗരി · ട്രേഡ് സെന്റർ'],done:['REGISTRATION','രജിസ്ട്രേഷൻ പൂർത്തിയായി'],search:['SEARCH REGISTRATION','സെർച്ച് രജിസ്ട്രേഷൻ'],
+const PAGES={home:['KATF','69-ആം സംസ്ഥാന സമ്മേളനം'],register:['REGISTRATION','സംസ്ഥാന സമ്മേളന രജിസ്ട്രേഷൻ'],location:['LOCATION','സമ്മേളന നഗരി · ട്രേഡ് സെന്റർ'],done:['REGISTRATION','രജിസ്ട്രേഷൻ പൂർത്തിയായി'],search:['SEARCH REGISTRATION','സെർച്ച് രജിസ്ട്രേഷൻ'],edit:['EDIT REGISTRATION','വിവരങ്ങൾ തിരുത്തുക'],
   selfie:['SELFIE POINT','സെൽഫി പോയിന്റ്'],reels:['REELS VIDEO','റീൽസ് വീഡിയോ'],gallery:['PHOTO GALLERY','ഫോട്ടോ ഗ്യാലറി'],bytes:['REELS VIDEO','നേതാക്കളുടെ ബൈറ്റുകൾ'],
   campaign:['CAMPAIGN POSTER','ക്യാമ്പയിൻ പോസ്റ്റർ'],dp:['PROFILE PICTURE','പ്രൊഫൈൽ ഫോട്ടോ ഫ്രെയിം'],poster:['I WILL PARTICIPATE','ഞാനും പങ്കെടുക്കും'],admin:['ADMIN PANEL','അഡ്മിൻ']};
 const PARENT={done:'register',search:'register',dp:'campaign',poster:'campaign'};
@@ -2273,7 +2325,7 @@ function route(){
   $('segNew').classList.toggle('on',id==='register');
   cur=id;try{window.scrollTo({top:0,behavior:'instant'})}catch(_){window.scrollTo(0,0)}
   document.title=(id==='home'?'':en+' · ')+'KATF 69-ആം സംസ്ഥാന സമ്മേളനം';
-  if(id==='poster')enterPoster();if(id==='admin')enterAdmin();if(id==='register')validate(false);if(id==='dp')dpEnter();if(id==='location')enterLocation();
+  if(id==='poster')enterPoster();if(id==='admin')enterAdmin();if(id==='register')validate(false);if(id==='dp')dpEnter();if(id==='location')enterLocation();if(id==='edit')editEnter();
 }
 window.addEventListener('hashchange',route);
 $('backBtn').addEventListener('click',()=>{location.hash='#'+(PARENT[cur]==='campaign'?'campaign':PARENT[cur]||'home')});
@@ -4154,6 +4206,60 @@ async function listPdf(k,pend){
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setDrawColor(231,223,240);doc.line(22,H-30,W-22,H-30);doc.setTextColor(117,104,138);katf('69th State Conference · '+ti+' · '+new Date().toLocaleString('en-IN').toUpperCase(),22,H-17,8.5,1);doc.text(`Page ${i} of ${n}`,W-22,H-17,{align:'right'})}
   saveBlob(doc.output('blob'),K.n[+pend]+'_'+fname(d,s,'pdf'));toast('✓ PDF ഡൗൺലോഡ് ചെയ്തു');
 }
+
+/* ============================== എന്റെ വിവരങ്ങൾ തിരുത്തുക — എല്ലാവർക്കും ഒരേ ലിങ്ക് (#edit) ============================== */
+var XE={r:null,n:0};
+const XE_K=['days','name','school','district','sub','email'],xeM=v=>String(v||'').replace(/\D/g,'').slice(-10),xeF=k=>document.querySelector(`[data-xf="${k}"]`),xeC=v=>String(v||'').trim().replace(/\s+/g,' ');
+$('xe-district').innerHTML='<option value="">ജില്ല തിരഞ്ഞെടുക്കുക</option>'+Object.keys(DISTRICTS).sort().map(d=>`<option value="${d}">${d}</option>`).join('');
+function xeSubs(sel){const d=$('xe-district').value,L=DISTRICTS[d]?[...DISTRICTS[d]].sort():[];$('xe-sub').innerHTML='<option value="">ഉപജില്ല തിരഞ്ഞെടുക്കുക</option>'+L.map(x=>`<option value="${x}">${x}</option>`).join('');$('xe-sub').value=L.includes(sel)?sel:''}
+const xeVal=()=>({days:(document.querySelector('input[name=xeDay]:checked')||{}).value||'',name:xeC($('xe-name').value),school:xeC($('xe-school').value),district:$('xe-district').value,sub:$('xe-sub').value,email:$('xe-email').value.trim().toLowerCase()});
+const xeOld=k=>k==='days'?String(XE.r.days||'').replace(/\s/g,''):k==='email'?String(XE.r.email||'').trim().toLowerCase():xeC(XE.r[k]);
+const XE_BAD={days:v=>v?'':'പങ്കെടുക്കുന്ന ദിവസം തിരഞ്ഞെടുക്കുക',name:v=>v.replace(/[^A-Z]/g,'').length<2?'പേര് ഇംഗ്ലീഷിൽ ശരിയായി നൽകുക':'',school:v=>v.replace(/[^A-Z]/g,'').length<3?'സ്കൂളിന്റെ പേര് ഇംഗ്ലീഷിൽ നൽകുക':'',
+  district:v=>v?'':'ജില്ല തിരഞ്ഞെടുക്കുക',sub:v=>v?'':'ഉപജില്ല തിരഞ്ഞെടുക്കുക',email:v=>/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(v)?'':'ഇമെയിൽ വിലാസം ശരിയല്ല'};
+function xeMark(show){const v=xeVal();let first=null;XE_K.forEach(k=>{const f=xeF(k),b=XE_BAD[k](v[k]),ch=v[k]!==xeOld(k);if(b&&!first)first=f;f.querySelector('.xech').hidden=!ch||!!b;
+    if(!b||show){f.classList.toggle('bad',!!b);f.querySelector('.hint').textContent=b||(k==='email'&&ch?'സേവ് ചെയ്താൽ പുതിയ ഇമെയിലിലേക്ക് QR ടിക്കറ്റ് അയയ്ക്കും':'')}});return first}
+function xeShow(w){$('xeFind').hidden=w!=='find';$('xeForm').hidden=w!=='form';$('xeDone').hidden=w!=='done'}
+/* പേജ് തുറക്കുമ്പോൾ: ഈ ഫോണിൽ രജിസ്റ്റർ ചെയ്തവരുടെ വിവരം നേരിട്ട് */
+function editEnter(){setTimeout(()=>{XE.r=null;xeShow('find');$('xeFM').textContent='';const m=xeM((LS.get('katf_reg',null)||{}).mobile);$('xeMobile').value=m;if(/^[6-9]\d{9}$/.test(m))xeLoad(m)},0)}
+async function xeLoad(m){
+  const n=++XE.n,b=$('xeGo'),msg=$('xeFM');b.disabled=true;b.innerHTML='<span class="spin w"></span> തിരയുന്നു…';msg.textContent='';
+  try{const r=await API.find(m);if(n!==XE.n)return;if(!r||!r.ok)throw new Error(r&&r.error||'failed');
+    if(!r.found){msg.innerHTML='ഈ നമ്പറിൽ രജിസ്ട്രേഷൻ കണ്ടെത്താനായില്ല. രജിസ്റ്റർ ചെയ്തപ്പോൾ നൽകിയ നമ്പർ തന്നെയാണോ എന്ന് നോക്കുക.'+(REG_OPEN?' <a href="#register">പുതിയ രജിസ്ട്രേഷൻ</a>':'');return}
+    xeFill({regNo:r.regNo,name:r.name,district:r.district,sub:r.sub,school:r.school,days:r.days||'',mobile:m,email:r.email})}
+  catch(_){if(n===XE.n)msg.textContent='വിവരങ്ങൾ ലഭിച്ചില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.'}
+  finally{if(n===XE.n){b.disabled=false;b.textContent='എന്റെ വിവരങ്ങൾ കാണുക'}}
+}
+function xeFill(r){XE.r=r;$('xeReg').textContent=r.regNo;$('xeMob').textContent='📱 '+r.mobile;$('xe-name').value=r.name||'';$('xe-school').value=r.school||'';$('xe-district').value=DISTRICTS[r.district]?r.district:'';xeSubs(r.sub);$('xe-email').value=r.email||'';
+  $$('input[name=xeDay]').forEach(x=>x.checked=x.value===xeOld('days'));$('xeErr').hidden=true;XE_K.forEach(k=>{const f=xeF(k);f.classList.remove('bad');f.querySelector('.hint').textContent=''});xeMark(false);
+  const need=!xeOld('days');$('xeNote').className='xenote'+(need?' need':'');$('xeNote').textContent=need?'പങ്കെടുക്കുന്ന ദിവസം ഇതുവരെ തിരഞ്ഞെടുത്തിട്ടില്ല. അത് തിരഞ്ഞെടുക്കുക; മറ്റു വിവരങ്ങളിൽ തെറ്റുണ്ടെങ്കിൽ അതും തിരുത്തുക.':'ഇവയാണ് നിങ്ങൾ നൽകിയ വിവരങ്ങൾ. തെറ്റുള്ളത് തിരുത്തി താഴെ സേവ് ചെയ്യുക.';
+  xeShow('form');try{window.scrollTo({top:0,behavior:'smooth'})}catch(_){}}
+digitsOnly($('xeMobile'));
+$('xeFind').addEventListener('submit',e=>{e.preventDefault();if($('xeGo').disabled)return;const m=$('xeMobile').value;if(!/^[6-9]\d{9}$/.test(m)){$('xeFM').textContent='10 അക്ക മൊബൈൽ നമ്പർ ശരിയായി നൽകുക';return}xeLoad(m)});
+$('xeOther').addEventListener('click',()=>{if($('xeSave').disabled)return;XE.r=null;XE.n++;$('xeMobile').value='';$('xeFM').textContent='';xeShow('find');$('xeMobile').focus()});
+['xe-name','xe-school'].forEach(i=>$(i).addEventListener('input',e=>{const t=e.target,p=t.selectionStart;t.value=t.value.toUpperCase().replace(/[^A-Z0-9 .,&()'\/-]/g,'');try{t.setSelectionRange(p,p)}catch(_){}}));
+$('xe-district').addEventListener('change',()=>xeSubs(''));
+$('xeForm').addEventListener('input',()=>{if(XE.r){xeMark(false);$('xeErr').hidden=true}});$('xeForm').addEventListener('change',()=>{if(XE.r)xeMark(false)});
+$('xeForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('xeSave'),S=XE.r;if(!S||b.disabled)return;const err=t=>{$('xeErr').textContent=t;$('xeErr').hidden=false};
+  const first=xeMark(true);if(first){first.scrollIntoView({block:'center',behavior:'smooth'});return}
+  const v=xeVal();if(XE_K.every(k=>v[k]===xeOld(k)))return err('മാറ്റങ്ങളൊന്നും വരുത്തിയിട്ടില്ല');
+  b.disabled=true;b.innerHTML='<span class="spin"></span> സേവ് ചെയ്യുന്നു…';$('xeErr').hidden=true;
+  try{const r=await API.selfUpdate({id:S.regNo,mobile:S.mobile,...v});
+    if(!r||!r.ok)throw new Error({verify:'ഈ രജിസ്ട്രേഷൻ സ്ഥിരീകരിക്കാനായില്ല. മൊബൈൽ നമ്പർ വീണ്ടും നൽകി ശ്രമിക്കുക',notfound:'രജിസ്ട്രേഷൻ കണ്ടെത്താനായില്ല',name:'പേര് ശരിയല്ല',email:'ഇമെയിൽ ശരിയല്ല',district:'ജില്ല / ഉപജില്ല ശരിയല്ല',school:'സ്കൂൾ ശരിയല്ല',days:'പങ്കെടുക്കുന്ന ദിവസം തിരഞ്ഞെടുക്കുക'}[r&&r.error]||'അൽപം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക');
+    const nr={...S,...v,...(r.row||{}),mobile:S.mobile},me=LS.get('katf_reg',null);if(me&&me.regNo===nr.regNo){LS.set('katf_reg',{...me,...nr});renderNotice()}
+    if(XE.r===S)xeFinish(nr,r.mailed)}
+  catch(x){err('സേവ് ചെയ്യാനായില്ല: '+(x.message==='UNREACHABLE'?'ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക':x.message))}
+  finally{b.disabled=false;b.textContent='✓ സേവ് ചെയ്യുക'}});
+function xeFinish(r,mailed){const o=$('xeDone');o.innerHTML=`<div class="xeok"><h3>✓ വിവരങ്ങൾ സേവ് ചെയ്തു</h3><p>${mailed?'പുതിയ ഇമെയിലിലേക്ക് QR ടിക്കറ്റ് അയച്ചു.':'പുതുക്കിയ വിവരങ്ങൾ താഴെ കാണാം.'}</p>${ticketHTML(r)}<div class="tacts"><button class="btn pri" type="button" data-xd="dl" style="--c:#6a1b9a">⬇ QR ടിക്കറ്റ് ഡൗൺലോഡ്</button><button class="btn ghost" type="button" data-xd="ed">✎ വീണ്ടും തിരുത്തുക</button></div></div>`;
+  paintQRs(o);o.querySelector('[data-xd=dl]').onclick=()=>dlTicket(r);o.querySelector('[data-xd=ed]').onclick=()=>xeFill(r);xeShow('done');try{window.scrollTo({top:0,behavior:'smooth'})}catch(_){}}
+
+/* ---------- അഡ്മിൻ: ഗ്രൂപ്പിൽ പങ്കിടാനുള്ള ലിങ്ക് ---------- */
+const xsUrl=()=>rmBase()+'#edit',XS_DEF='*KATF 69-ആം സംസ്ഥാന സമ്മേളനം*\n\nസമ്മേളനത്തിന് രജിസ്റ്റർ ചെയ്തവരുടെ ശ്രദ്ധയ്ക്ക്:\nപങ്കെടുക്കുന്ന ദിവസം തിരഞ്ഞെടുക്കാത്തവർ താഴെയുള്ള ലിങ്കിൽ അമർത്തി അത് രേഖപ്പെടുത്തുക. പേര്, സ്കൂൾ, ജില്ല, ഉപജില്ല, ഇമെയിൽ എന്നിവയിൽ തെറ്റുണ്ടെങ്കിൽ തിരുത്തുകയും ചെയ്യാം.\n\n👉 {LINK}\n\nരജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ നൽകിയാൽ നിങ്ങളുടെ വിവരങ്ങൾ കാണാം.';
+$('xsUrl').textContent=xsUrl();$('xsMsg').value=LS.get('katf_xsmsg','')||XS_DEF;$('xsMsg').addEventListener('change',e=>LS.set('katf_xsmsg',e.target.value));
+const xsText=()=>{const t=$('xsMsg').value.trim();return t.includes('{LINK}')?t.split('{LINK}').join(xsUrl()):t+'\n'+xsUrl()};
+async function xsCopy(t){try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){toast('കോപ്പി ചെയ്യാനായില്ല',true);return}}toast('✓ കോപ്പി ചെയ്തു')}
+$('xsCopyL').addEventListener('click',()=>xsCopy(xsUrl()));$('xsCopy').addEventListener('click',()=>xsCopy(xsText()));
+$('xsWa').addEventListener('click',()=>window.open('https://wa.me/?text='+encodeURIComponent(xsText()),'_blank','noopener'));
+$('xsReset').addEventListener('click',()=>{$('xsMsg').value=XS_DEF;LS.set('katf_xsmsg','')});
 
 </script>
 </body>
