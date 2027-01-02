@@ -1247,6 +1247,7 @@ button.xtn{cursor:pointer}button.xtn:hover{color:var(--k)}button.xtn:focus-visib
 .ivsum{grid-template-columns:repeat(3,1fr)}.ivbox{padding:18px;margin-bottom:14px}.ivbox h3{margin:0 0 4px;font-size:18.5px}.ivbox p{margin:0 0 12px;font-weight:600;color:var(--ink2);line-height:1.55}#ivProg{margin-top:12px}#ivOut>*{margin-top:12px}
 .ivt{display:flex;flex-wrap:wrap;gap:10px}.ivt .search{flex:1 1 190px}.ivacc{display:grid;gap:7px;margin-bottom:12px}.ivacc div{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:14.5px}.ivacc div::before{content:"";width:10px;height:10px;border-radius:50%;background:#21a149}.ivacc .off::before{background:#e3141f}.ivacc b{flex:1 1 190px;font-family:var(--en);overflow-wrap:anywhere}.ivacc span{color:var(--muted)}
 .ivgrid .idf-pic{aspect-ratio:1240/1754}.ivgrid small{font-weight:700}@media(max-width:560px){.ivsum{grid-template-columns:repeat(3,1fr);gap:8px}.ivsum .gstat{padding:10px 8px}}
+.ivone{display:flex;gap:18px;margin-top:16px;align-items:flex-start}.ivone img{display:block;width:230px;border-radius:12px;border:1px solid var(--line)}.ivone>div{flex:1;min-width:0}.ivone b{display:block;font-size:21px}.ivone small{display:block;font-weight:600;color:var(--ink2)}.ivone .ml{margin-top:6px;font-size:16px;font-weight:800;color:#0b7a75;overflow-wrap:anywhere}.ivone p{margin:10px 0;font-weight:700}.ivone details{margin-top:14px}.ivone summary{cursor:pointer;font-weight:700;color:var(--muted);margin-bottom:8px}@media(max-width:560px){.ivone{flex-direction:column}.ivone img{width:100%}.ivone>div{width:100%}}
 </style>
 </head>
 <body>
@@ -1951,7 +1952,8 @@ const COOP_TTF="AAEAAAARAQAABAAQR0RFRgARAAYAABoIAAAAFkdQT1OA45tBAAAaIAAAAJBHU1VC
           <div class="tacts" style="justify-content:flex-start"><button type="button" class="btn yel" id="ivGo">🖼 പോസ്റ്റർ തയ്യാറാക്കുക</button><button type="button" class="btn ghost sm" id="ivStop" hidden>✕ നിർത്തുക</button></div>
           <div id="ivProg" hidden><b id="ivPT"></b><div class="lprog"><i id="ivBar"></i></div><p class="mhint">തീരുന്നതുവരെ ഈ പേജ് തുറന്നു വെക്കുക. ഇടയ്ക്ക് നിർത്തിയാലും ബാക്കി പിന്നീട് തുടരാം.</p></div><div id="ivOut"></div></div>
         <div class="card ivbox"><h3>2. മെയിൽ അക്കൗണ്ടുകൾ</h3><p id="ivMailT"></p><div id="ivMail"></div><button type="button" class="btn ghost sm" id="ivMailR">↻ വീണ്ടും പരിശോധിക്കുക</button></div>
-        <form class="card ivbox" id="ivTest" novalidate><h3>3. ടെസ്റ്റ് മെയിൽ</h3><p>പോസ്റ്റർ തയ്യാറായ ഒരാളുടെ ക്ഷണക്കത്ത് നിങ്ങളുടെ ഇമെയിലിലേക്ക് മാത്രം അയച്ചു നോക്കാം.</p><div class="ivt"><input class="search" id="ivTId" type="text" placeholder="Reg ID (ഉദാ: 111)" aria-label="Reg ID"><input class="search" id="ivTMail" type="email" placeholder="നിങ്ങളുടെ ഇമെയിൽ" aria-label="ഇമെയിൽ"><button class="btn pri sm" type="submit" id="ivTGo" style="--c:#0b7a75">✉ അയയ്ക്കുക</button></div></form>
+        <div class="card ivbox" id="ivOne"><h3>3. ഒരാൾക്ക് മാത്രം അയയ്ക്കുക (സാമ്പിൾ)</h3><p>ID നമ്പർ അടിച്ച് പോസ്റ്റർ കണ്ട് ഉറപ്പാക്കിയ ശേഷം അയയ്ക്കാം. ആ ഒരാൾക്ക് മാത്രമേ പോകൂ; ബാക്കിയെല്ലാം തനിയെ പോകും.</p>
+          <form class="ivt" id="ivFind" novalidate><input class="search" id="ivTId" type="text" autocomplete="off" placeholder="ID നമ്പർ (ഉദാ: 111)" aria-label="ID നമ്പർ"><button class="btn pri sm" type="submit" id="ivFGo" style="--c:#0b7a75">🔍 കണ്ടെത്തുക</button></form><div id="ivOneRes"></div></div>
         <div class="rsum"><b id="ivCount"></b><input class="search" id="ivSearch" type="search" placeholder="പേര് / Reg ID / മൊബൈൽ തിരയുക" aria-label="പോസ്റ്റർ തിരയുക"></div>
         <div class="idf-grid ivgrid" id="ivGrid"></div>
         <div style="text-align:center;margin:14px 0"><button class="btn ghost" type="button" id="ivMore" hidden>കൂടുതൽ കാണിക്കുക</button></div>
@@ -4578,9 +4580,24 @@ $('ivGo').addEventListener('click',async()=>{
   await up;IV.busy=false;removeEventListener('beforeunload',leave);try{lock&&lock.release()}catch(_){}$('ivStop').hidden=true;$('ivProg').hidden=true;ivStats();ivRender();
   const ids=a=>a.slice(0,60).map(r=>`<b>${esc(r.regNo)}</b> ${esc(r.name)}`).join(', ')+(a.length>60?' …':'');
   $('ivOut').innerHTML=(fatal?`<div class="warnbox">⚠ ${esc(fatal)}</div>`:IV.stop?'':`<div class="okbox">✓ പൂർത്തിയായി</div>`)+(bad.length?`<div class="warnbox">⚠ ${bad.length} പേരുടേത് ആയില്ല; വീണ്ടും ബട്ടൺ അമർത്തുക: ${ids(bad)}</div>`:'')+(fr.length?`<div class="warnbox">${fr.length} പേരുടെ ഫോട്ടോ വെട്ടിയെടുക്കാൻ പറ്റാത്തതിനാൽ ഫ്രെയിമിൽ വെച്ചു / ഫോട്ടോ ഇല്ല: ${ids(fr)}</div>`:'')});
-$('ivTest').addEventListener('submit',async e=>{e.preventDefault();const b=$('ivTGo'),id=scanId($('ivTId').value.trim()),m=$('ivTMail').value.trim(),n=regNumC(id),r=ROWS.find(q=>q.regNo===id)||ROWS.find(q=>n>0&&regNumC(q.regNo)===n);
-  if(!r)return toast('Reg ID കണ്ടെത്തിയില്ല',true);if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return toast('ഇമെയിൽ ശരിയല്ല',true);b.disabled=true;
-  try{if(!ivOk(r)){const o=await ivRun(r,!!IV.style[r.regNo]);await ivUpload(r,o.blob);ivStats()}const a=await API.adm({action:'invtest',id:r.regNo,email:m});toast(/^SENT/.test(a.status)?'✓ ടെസ്റ്റ് മെയിൽ അയച്ചു':'അയച്ചില്ല: '+(a.status==='QUEUED'?'ഇന്നത്തെ ക്വാട്ട തീർന്നു':a.status),!/^SENT/.test(a.status))}catch(x){toast('അയയ്ക്കാനായില്ല: '+ivMsg(x),true)}finally{b.disabled=false}});
+/* ഒരാൾക്ക് മാത്രം: ID → പോസ്റ്റർ കാണുക → അയയ്ക്കുക */
+let ivOneN=0;
+$('ivFind').addEventListener('submit',async e=>{e.preventDefault();const o=$('ivOneRes'),t=++ivOneN,id=scanId($('ivTId').value.trim()),n=regNumC(id),r=ROWS.find(q=>q.regNo===id)||(/^\d{10}$/.test(id)?ROWS.find(q=>q.mobile===id):n>0&&ROWS.find(q=>regNumC(q.regNo)===n));
+  if(!r){o.innerHTML='<div class="warnbox">ഈ ID-യിൽ രജിസ്ട്രേഷൻ കണ്ടെത്തിയില്ല</div>';return}
+  const mail=String(r.email||'').trim(),good=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);o.innerHTML='<p style="margin:14px 0 0"><span class="spin"></span> പോസ്റ്റർ തയ്യാറാക്കുന്നു…</p>';let p;
+  try{p=await ivRun(r,!!IV.style[r.regNo])}catch(x){if(t===ivOneN)o.innerHTML=`<div class="warnbox">⚠ പോസ്റ്റർ ഉണ്ടാക്കാനായില്ല: ${esc(ivMsg(x))}</div>`;return}
+  if(t!==ivOneN)return;const u=URL.createObjectURL(p.blob),sent=ivSentR(r);
+  o.innerHTML=`<div class="ivone"><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(r.regNo)} ക്ഷണക്കത്ത്"></a><div><span class="rid">${esc(r.regNo)}</span><b>${esc(ivName(r))}</b><small>${esc(r.name)}</small><small>${esc(r.sub)} · ${esc(r.district)}</small><small class="ml">✉ ${esc(mail||'ഇമെയിൽ ഇല്ല')}</small>
+    <p id="ivOneS">${sent?'✓ നേരത്തെ അയച്ചിട്ടുണ്ട്: '+esc(r.invite):''}</p><button type="button" class="btn pri" id="ivOneGo" style="--c:#0b7a75" ${good?'':'disabled'}>✉ ${sent?'ഇയാൾക്ക് വീണ്ടും അയയ്ക്കുക':'ഇയാൾക്ക് മാത്രം അയയ്ക്കുക'}</button>
+    <details><summary>മറ്റൊരു ഇമെയിലിൽ ടെസ്റ്റ് ചെയ്യണോ?</summary><form class="ivt" id="ivTest" novalidate><input class="search" id="ivTMail" type="email" placeholder="നിങ്ങളുടെ ഇമെയിൽ" aria-label="ഇമെയിൽ"><button class="btn ghost sm" type="submit" id="ivTGo">ടെസ്റ്റ് അയയ്ക്കുക</button></form></details></div></div>`;
+  const save=async()=>{if(!ivOk(r)){await ivUpload(r,p.blob);ivStats()}},g=$('ivOneGo'),st=$('ivOneS');
+  g.onclick=async()=>{const again=ivSentR(r);if(again&&!confirm(`${r.regNo} — ${r.name}\n\nഇയാൾക്ക് ക്ഷണക്കത്ത് നേരത്തെ അയച്ചതാണ്. വീണ്ടും അയയ്ക്കണോ?`))return;
+    const l=g.innerHTML;g.disabled=true;g.innerHTML='<span class="spin w"></span> അയയ്ക്കുന്നു…';st.textContent='';
+    try{await save();const a=await API.adm({action:'invone',id:r.regNo,again:again?1:0}),row=ROWS.find(q=>q.regNo===r.regNo)||r;row.invite=r.invite=a.status;chime();st.textContent='✓ അയച്ചു: '+mail;toast(`✓ ${r.regNo} — ക്ഷണക്കത്ത് അയച്ചു`);g.innerHTML='✉ ഇയാൾക്ക് വീണ്ടും അയയ്ക്കുക';ivStats()}
+    catch(x){buzz();g.innerHTML=l;st.textContent='⚠ അയച്ചില്ല: '+ivOneErr(x);toast('അയയ്ക്കാനായില്ല: '+ivOneErr(x),true)}finally{g.disabled=false}};
+  $('ivTest').onsubmit=async e=>{e.preventDefault();const b=$('ivTGo'),m=$('ivTMail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return toast('ഇമെയിൽ ശരിയല്ല',true);b.disabled=true;
+    try{await save();const a=await API.adm({action:'invtest',id:r.regNo,email:m});toast(/^SENT/.test(a.status)?'✓ ടെസ്റ്റ് മെയിൽ അയച്ചു':'അയച്ചില്ല: '+(a.status==='QUEUED'?'ഇന്നത്തെ ക്വാട്ട തീർന്നു':a.status),!/^SENT/.test(a.status))}catch(x){toast('അയയ്ക്കാനായില്ല: '+ivMsg(x),true)}finally{b.disabled=false}}});
+const ivOneErr=x=>({sent:'നേരത്തെ അയച്ചതാണ്. പേജ് പുതുക്കുക',busy:'ഇപ്പോൾ തനിയെ അയച്ചുകൊണ്ടിരിക്കുന്നു',poster:'പോസ്റ്റർ സേവ് ആയില്ല; വീണ്ടും ശ്രമിക്കുക',quota:'ഈ അക്കൗണ്ടിലെ ഇന്നത്തെ ക്വാട്ട തീർന്നു',email:'ഇമെയിൽ വിലാസം ശരിയല്ല',notfound:'രജിസ്ട്രേഷൻ കണ്ടെത്തിയില്ല'})[x.message]||ivMsg(x);
 
 </script>
 </body>
